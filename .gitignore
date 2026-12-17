@@ -7,3 +7,4 @@ models/
 build/
 *.gguf
 tools/
+data/private/

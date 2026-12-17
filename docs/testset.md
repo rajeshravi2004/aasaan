@@ -1,0 +1,47 @@
+# Real-exam test set
+
+Questions taken from the textbook exercises, with the textbook's own answers, used only to
+evaluate the tutor. These are copyrighted textbook text: the files live in
+`data/private/testset/` (gitignored) and are never published or used for training.
+
+The generated training data must not contain them. `dataset.py` checks for overlap.
+
+## Files
+
+One JSON-lines file per book:
+- `tn-maths.jsonl`
+- `tn-science.jsonl`
+- `ncert-maths.jsonl`
+- `ncert-science.jsonl`
+
+## Record
+
+```json
+{
+  "id": "ncert-maths-5.1-2-iii",
+  "board": "ncert",
+  "subject": "maths",
+  "unit": 5,
+  "source": "Exercise 5.1, Q2 (iii), answers appendix p. 252",
+  "kind": "numerical",
+  "question": "Find the 10th term of the AP 2, 7, 12, ...",
+  "choices": null,
+  "answer": "47",
+  "gold": [47],
+  "marks": 2
+}
+```
+
+Fields:
+- `board`: `tn` or `ncert`.
+- `subject`: `maths` or `science`.
+- `unit`: the unit or chapter number. It matches `aasaan/curriculum.py`.
+- `kind`:
+  - `numerical`: graded automatically with `gold`.
+  - `mcq`: graded by `answer`, the letter of the correct choice.
+  - `theory`: graded by a judge model against `answer`.
+- `question`: the complete question as a student would read it. It includes any data the question needs, such as the AP or the measurements. Maths is written in plain Unicode (x², √3, π, ½, 3/5, θ, ×, ÷), with no LaTeX. A question that depends on a figure is excluded unless the figure's data is fully stated in words.
+- `choices`: only for `mcq`, as a list of 4 strings without their letters.
+- `answer`: the textbook's official answer, cleaned up. For `mcq`, the letter `a` to `d`. For `theory`, the key points from the book's own text in that chapter.
+- `gold`: for `numerical` only. It lists every number the final answer must contain, without units: `[3, 0.5]` for roots 3 and ½, and `[50, 20]` for two ages. It must satisfy `aasaan.grading.numeric_correct("**Answer:** " + answer, gold)`.
+- `marks`: the board's mark value if the book states it, otherwise the best estimate (TN Maths 1/2/5/8, TN Science 1/2/4/7, NCERT 1/2/3/5).
