@@ -43,3 +43,10 @@ def numeric_correct(answer_text: str, gold: list[float]) -> bool:
         return False
     candidates = numbers_in(line)
     return all(_matches(g, candidates) for g in gold)
+
+
+def number_signature_ok(original: str, translated: str) -> bool:
+    """A translation keeps every number of the original, and adds none."""
+    def values(text):
+        return sorted(round(v, 6) for v, _ in numbers_in(text))
+    return values(original) == values(translated)
