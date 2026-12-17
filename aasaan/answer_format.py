@@ -39,6 +39,9 @@ LABELS = {
               "verdict": "निर्णय", "mistake": "गलती", "correct": "सही हल"},
 }
 
+# Check mode: the verdict starts with exactly one of these words.
+VERDICT_WORDS = {"english": ("Correct", "Wrong"), "tamil": ("சரி", "தவறு"), "hindi": ("सही", "गलत")}
+
 BOARD_NAMES = {"tn": "Tamil Nadu", "ncert": "NCERT"}
 
 
@@ -101,3 +104,16 @@ def has_structure(text: str, language: str, mode: str = "explain") -> bool:
     else:
         needed = [labels["step"], labels["answer"]]
     return all(f"**{label}" in text for label in needed)
+
+
+def verdict(text: str, language: str) -> bool | None:
+    """Check mode: True if the answer says the student is right, False if wrong, None if unclear."""
+    label = re.escape(LABELS[language]["verdict"])
+    match = re.search(rf"\*\*{label}\s*[:：]?\*\*\s*[:：]?\s*(\S+)", text or "")
+    if not match:
+        return None
+    first = match.group(1).strip("*:.,!।")
+    right, wrong = VERDICT_WORDS[language]
+    if first.startswith(wrong):
+        return False
+    return True if first == right or first.startswith(right + " ") else None

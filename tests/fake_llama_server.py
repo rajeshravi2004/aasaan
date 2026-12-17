@@ -13,6 +13,32 @@ ANSWER = ("**Understand:** We need the sum.\n**Step 1:** a = 3, d = 4, n = 20.\n
           "**Remember:** S = n/2 [2a + (n − 1)d]")
 
 
+QUESTIONS = json.dumps([
+    {"question": "Find the sum of the first 20 terms of the AP 3, 7, 11, ...", "kind": "numerical",
+     "marks": 5, "answer": "820"},
+    {"question": "Find the sum of the first 20 terms of the AP 3, 7, 11, ...", "kind": "numerical",
+     "marks": 5, "answer": "820"},  # duplicate: the pipeline must drop it
+    {"question": "Why is the sum of an AP useful? Explain briefly.", "kind": "theory", "marks": 2,
+     "answer": "adds many terms quickly"},
+])
+CHECK = ("**Verdict:** Wrong at step 2.\n**Mistake:** used n instead of n − 1.\n"
+         "**Correct working:** «10 × (6 + 76) = 820»\n**Answer:** 820")
+
+
+def reply_for(messages: list[dict]) -> str:
+    """Answer like the teacher would, by kind of request."""
+    text = "\n".join(m["content"] for m in messages)
+    if "Return only a JSON array" in text:
+        return "Here are the questions:\n" + QUESTIONS
+    if "student's working" in text:
+        return "S = 20/2 × (2×3 + 20×4) = 860"
+    if "Write a short passage" in text:
+        return "The sum of the first n terms of an AP is S = n/2 [2a + (n − 1)d]."
+    if "CHECK MODE" in text:
+        return CHECK
+    return ANSWER
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -33,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
         request = json.loads(self.rfile.read(length))
         assert request["chat_template_kwargs"] == {"enable_thinking": False}
         self._send(200, {
-            "choices": [{"message": {"role": "assistant", "content": ANSWER}}],
+            "choices": [{"message": {"role": "assistant", "content": reply_for(request["messages"])}}],
             "usage": {"completion_tokens": 60, "prompt_tokens": 100},
             "timings": {"predicted_per_second": 42.0},
         })

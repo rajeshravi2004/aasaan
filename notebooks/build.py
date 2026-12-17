@@ -14,8 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "notebooks" / "src"
 PACKAGE = ROOT / "aasaan"
-EMBED = ("__init__", "answer_format", "calc", "curriculum", "grading", "language", "pilot", "serving",
-         "teacher_prompts")
+
 
 
 def _cell(kind: str, lines: list[str]) -> dict:
@@ -32,9 +31,9 @@ def _cell(kind: str, lines: list[str]) -> dict:
 
 def _embed_cells() -> list[dict]:
     cells = [_cell("code", ["!mkdir -p aasaan"])]
-    for name in EMBED:
-        text = (PACKAGE / f"{name}.py").read_text(encoding="utf-8")
-        cells.append(_cell("code", [f"%%writefile aasaan/{name}.py", *text.splitlines()]))
+    for module in sorted(PACKAGE.glob("*.py")):  # the whole package, so nothing can be left out
+        text = module.read_text(encoding="utf-8")
+        cells.append(_cell("code", [f"%%writefile aasaan/{module.name}", *text.splitlines()]))
     return cells
 
 

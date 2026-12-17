@@ -3,7 +3,7 @@
 The student model only ever sees answer_format.SYSTEM_PROMPT; it has to learn the
 style below from examples. The teacher gets the full guide.
 """
-from .answer_format import LABELS
+from .answer_format import LABELS, VERDICT_WORDS
 from .curriculum import BOARDS
 
 STYLE_GUIDE = """You write model answers for Aasaan, an offline tutor for Class 10 students in India.
@@ -60,7 +60,8 @@ End with **{answer}:** in every case."""
 
 CHECK_RULES = """CHECK MODE
 The student shows their own working. Mark it like a kind teacher.
-**{verdict}:** correct, or which step is wrong.
+**{verdict}:** start with exactly "{right}" if all the working is right, or "{wrong}" followed by
+the step that is wrong.
 **{mistake}:** quote the wrong step and explain the mistake simply (skip if correct).
 **{correct}:** the correct working from the first wrong step, with «» calculations.
 **{answer}:** the correct final answer.
@@ -73,5 +74,6 @@ def teacher_system_prompt(language: str, board: str, mode: str = "explain", mark
     if mode == "exam":
         parts.append(EXAM_RULES.format(board=BOARDS[board].name, marks=marks, **labels))
     elif mode == "check":
-        parts.append(CHECK_RULES.format(**labels))
+        right, wrong = VERDICT_WORDS[language]
+        parts.append(CHECK_RULES.format(right=right, wrong=wrong, **labels))
     return "\n\n".join(parts)
