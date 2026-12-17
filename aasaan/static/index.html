@@ -177,10 +177,37 @@ function setMode(next) {
 function escapeHtml(s) {
   return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
+// Models not trained on Aasaan's format write LaTeX and markdown headings; show them as plain text.
+const TEX_SYMBOLS = { theta: "θ", alpha: "α", beta: "β", pi: "π", times: "×", div: "÷", cdot: "·", pm: "±",
+  degree: "°", circ: "°", le: "≤", leq: "≤", ge: "≥", geq: "≥", ne: "≠", neq: "≠", approx: "≈", infty: "∞",
+  Delta: "Δ", lambda: "λ", mu: "μ", Omega: "Ω", rightarrow: "→", to: "→", quad: " ", sin: "sin", cos: "cos",
+  tan: "tan", sec: "sec", cot: "cot", log: "log", angle: "∠", triangle: "△", therefore: "∴", sqrt: "√" };
+const SUPERSCRIPT = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻" };
+function plainTex(s) {
+  for (let n = 0; n < 4; n++) {  // nested braces, innermost first
+    s = s.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, a, b) =>
+          (/^[\w.]+$/.test(a) ? a : `(${a})`) + "/" + (/^[\w.]+$/.test(b) ? b : `(${b})`))
+         .replace(/\\sqrt\{([^{}]*)\}/g, (_, a) => /^[\w.]+$/.test(a) ? `√${a}` : `√(${a})`)
+         .replace(/\\(?:text|mathrm|mathbf|operatorname)\{([^{}]*)\}/g, "$1");
+  }
+  return s.replace(/\^\{?(-?\d+)\}?/g, (_, d) => [...d].map(c => SUPERSCRIPT[c]).join(""))
+    .replace(/\\([A-Za-z]+)/g, (m, name) => TEX_SYMBOLS[name] ?? name)
+    .replace(/\\[,;! ]/g, " ").replace(/[{}]/g, "").replace(/\\\\/g, "");
+}
+function tidy(text) {
+  return text
+    .replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => plainTex(m.trim()))
+    .replace(/\\\[([\s\S]+?)\\\]/g, (_, m) => plainTex(m.trim()))
+    .replace(/\$([^$\n]+?)\$/g, (_, m) => plainTex(m))
+    .replace(/\\\((.+?)\\\)/g, (_, m) => plainTex(m))
+    .replace(/^#{1,6}\s+(.+)$/gm, "**$1**")
+    .replace(/^\s*-{3,}\s*$/gm, "")
+    .replace(/^(\s*)\*\s+/gm, "$1• ");
+}
 // Bold labels and «calculations»; checks (when known) mark each calculation in order.
 function render(text, checks) {
   let i = 0;
-  return escapeHtml(text)
+  return escapeHtml(tidy(text))
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/«([^«»]+?)»/g, (_, body) => {
       const check = checks ? checks[i++] : null;

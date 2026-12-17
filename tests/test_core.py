@@ -22,6 +22,14 @@ class CalcTest(unittest.TestCase):
         self.assertTrue(calc.check_tag("6/8 = 3/4 = 0.75").ok)
         self.assertFalse(calc.check_tag("6/8 = 0.75 = 0.9").ok)
 
+    def test_named_results_and_brackets(self):
+        self.assertTrue(calc.check_tag("d = 7 - 3 = 4").ok)
+        self.assertTrue(calc.check_tag("Sum = 10 × [6 + 76] = 820").ok)
+        self.assertTrue(calc.check_tag("S = 20/2 × [2(3) + (20 - 1)4] = 820").ok)
+        self.assertTrue(calc.check_tag("பரப்பளவு = 22/7 × 7 × 7 = 154").ok)
+        self.assertFalse(calc.check_tag("Area = 22/7 × 7 × 7 = 150").ok)
+        self.assertIsNone(calc.check_tag("a = 3").ok)  # just naming a value: nothing to check
+
     def test_refuses_anything_but_arithmetic(self):
         for tag in ["__import__('os').system('dir') = 0", "x + 2 = 5", "2 ** 999999 = 1", "1/0 = 1"]:
             with self.subTest(tag=tag):

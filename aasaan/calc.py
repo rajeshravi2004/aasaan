@@ -46,7 +46,9 @@ def normalize(text: str) -> str:
     for symbol, replacement in _SYMBOLS.items():
         text = text.replace(symbol, replacement)
     text = re.sub(r"(\d),(\d{3})(?!\d)", r"\1\2", text)          # 1,000 -> 1000
+    text = text.replace("[", "(").replace("]", ")").replace("{", "(").replace("}", ")")
     text = re.sub(r"(\d|\))\s*(\(|sqrt|pi|sin|cos|tan)", r"\1*\2", text)  # 2(3) / 2pi -> 2*(3) / 2*pi
+    text = re.sub(r"\)\s*(\d)", r")*\1", text)                     # (20 - 1)4 -> (20 - 1)*4
     text = re.sub(r"(\d)%", r"(\1/100)", text)                     # 5% -> (5/100)
     return text.strip()
 
@@ -118,6 +120,8 @@ class Check:
 
 
 _NUMBER = r"[-−]?\d+(?:[.,]\d+)*(?:\.\d+)?"
+# A name before the first "=" ("Area", "d", "மொத்தம்"): words only, no digits or operators.
+_LABEL = re.compile(r"[^\d+\-−*/×÷^√()\[\]{}.,'\"]+")
 
 
 def check_tag(tag_text: str) -> Check:
@@ -125,6 +129,8 @@ def check_tag(tag_text: str) -> Check:
     ≈ before the result allows rounding."""
     approximate = "≈" in tag_text
     parts = [p.strip() for p in re.split(r"[=≈]", tag_text) if p.strip()]
+    while len(parts) > 1 and _LABEL.fullmatch(parts[0]):
+        parts = parts[1:]  # "Sum = 10 × 82 = 820": the name is not part of the arithmetic
     if len(parts) < 2:
         return Check(tag_text, None, None, "no '=' in calculation")
     # The stated result is the last part; units after the number are allowed ("= 44 cm").
