@@ -1,4 +1,4 @@
-"""Class 10 Maths and Science syllabus for the boards Vidya covers.
+"""Class 10 Maths and Science syllabus for the boards Aasaan covers.
 
 Unit and section names follow the official textbooks:
 - Tamil Nadu State Board (Samacheer Kalvi), 2024-25 / 2025-26 editions, tntextbooks.in
@@ -21,7 +21,7 @@ class Unit:
 class Board:
     key: str                      # "tn" or "ncert"
     name: str
-    languages: tuple[str, ...]    # mediums the board publishes in that Vidya supports
+    languages: tuple[str, ...]    # mediums the board publishes in that Aasaan supports
     marks: dict                   # subject -> question mark values used in its exams
 
 

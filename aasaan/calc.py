@@ -1,6 +1,6 @@
 """Check the arithmetic inside a tutor answer.
 
-Vidya writes every calculation as «expression = result», for example
+Aasaan writes every calculation as «expression = result», for example
 «2 × 22/7 × 7 = 44». This module evaluates each expression with a small, safe
 evaluator (Python's ast with a whitelist; no eval) and says whether the stated
 result is right. The app shows a tick or a warning next to each step, and the

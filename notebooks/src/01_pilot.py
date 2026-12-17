@@ -1,5 +1,5 @@
 # %% [markdown]
-# # Vidya pilot: choose the teacher and student models
+# # Aasaan pilot: choose the teacher and student models
 #
 # Runs four open models on 16 hand-written Class 10 questions (Tamil, Hindi, English, Hinglish;
 # explain, exam and check modes) and measures:
@@ -17,14 +17,14 @@
 # %%
 !nvidia-smi --query-gpu=name,memory.total --format=csv
 
-# %% embed vidya
+# %% embed aasaan
 
 # %%
 import json, os, time
 from huggingface_hub import hf_hub_download
 
-from vidya import pilot
-from vidya.serving import Server, build_llama_cpp
+from aasaan import pilot
+from aasaan.serving import Server, build_llama_cpp
 
 WORK = "/kaggle/working"
 MODELS_DIR = "/tmp/models"

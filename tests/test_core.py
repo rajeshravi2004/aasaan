@@ -1,8 +1,8 @@
 import unittest
 
-from vidya import calc, language
-from vidya.answer_format import Request, final_answer, has_structure
-from vidya.curriculum import SYLLABUS, topics
+from aasaan import calc, language
+from aasaan.answer_format import Request, final_answer, has_structure
+from aasaan.curriculum import SYLLABUS, topics
 
 
 class CalcTest(unittest.TestCase):
@@ -70,7 +70,7 @@ class FormatTest(unittest.TestCase):
 
 class GradingTest(unittest.TestCase):
     def test_numeric_answers(self):
-        from vidya.grading import numeric_correct
+        from aasaan.grading import numeric_correct
         self.assertTrue(numeric_correct("**Answer:** x = 3 or x = 1/2", [3, 0.5]))
         self.assertTrue(numeric_correct("**उत्तर:** x = 3, x = ½", [3, 0.5]))
         self.assertTrue(numeric_correct("**விடை:** ௫ மீ/வி²", [5]))

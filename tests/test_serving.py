@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vidya import pilot
-from vidya.serving import Server
+from aasaan import pilot
+from aasaan.serving import Server
 
 FAKE = Path(__file__).with_name("fake_llama_server.py")
 

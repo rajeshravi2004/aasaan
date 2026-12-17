@@ -1,4 +1,4 @@
-"""Instructions for the teacher model that writes Vidya's training examples.
+"""Instructions for the teacher model that writes Aasaan's training examples.
 
 The student model only ever sees answer_format.SYSTEM_PROMPT; it has to learn the
 style below from examples. The teacher gets the full guide.
@@ -6,7 +6,7 @@ style below from examples. The teacher gets the full guide.
 from .answer_format import LABELS
 from .curriculum import BOARDS
 
-STYLE_GUIDE = """You write model answers for Vidya, an offline tutor for Class 10 students in India.
+STYLE_GUIDE = """You write model answers for Aasaan, an offline tutor for Class 10 students in India.
 
 AUDIENCE
 A Class 10 student, often studying alone without a tutor, sometimes weak in the subject.

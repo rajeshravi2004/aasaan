@@ -1,8 +1,8 @@
 """Build Kaggle notebooks from readable Python sources in notebooks/src/.
 
 Cells are separated by "# %%" lines; "# %% [markdown]" starts a markdown cell
-(each line prefixed with "# "). The line "# %% embed vidya" becomes one
-%%writefile cell per module of the vidya package, so a notebook runs on Kaggle
+(each line prefixed with "# "). The line "# %% embed aasaan" becomes one
+%%writefile cell per module of the aasaan package, so a notebook runs on Kaggle
 with no access to this repository.
 
     python notebooks/build.py            # builds every notebook
@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "notebooks" / "src"
-PACKAGE = ROOT / "vidya"
+PACKAGE = ROOT / "aasaan"
 EMBED = ("__init__", "answer_format", "calc", "curriculum", "grading", "language", "pilot", "serving",
          "teacher_prompts")
 
@@ -31,10 +31,10 @@ def _cell(kind: str, lines: list[str]) -> dict:
 
 
 def _embed_cells() -> list[dict]:
-    cells = [_cell("code", ["!mkdir -p vidya"])]
+    cells = [_cell("code", ["!mkdir -p aasaan"])]
     for name in EMBED:
         text = (PACKAGE / f"{name}.py").read_text(encoding="utf-8")
-        cells.append(_cell("code", [f"%%writefile vidya/{name}.py", *text.splitlines()]))
+        cells.append(_cell("code", [f"%%writefile aasaan/{name}.py", *text.splitlines()]))
     return cells
 
 
@@ -44,7 +44,7 @@ def build(source: Path) -> Path:
         if line.startswith("# %%"):
             if kind:
                 cells.append(_cell(kind, lines))
-            if line.strip() == "# %% embed vidya":
+            if line.strip() == "# %% embed aasaan":
                 cells.extend(_embed_cells())
                 kind, lines = None, []
             else:

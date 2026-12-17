@@ -1,13 +1,13 @@
-# Vidya
+# Aasaan
 
-Vidya (வித்யா / विद्या, "learning") is an **offline Class 10 tutor for Maths and Science** that explains textbook questions step by step **in Tamil, Hindi or English**.
+Aasaan (ஆசான், "teacher") is an **offline Class 10 tutor for Maths and Science** that explains textbook questions step by step **in Tamil, Hindi or English**.
 - It is built for students who have no tutor and no reliable internet.
 - It runs on a laptop, and as a model file in free Android chat apps.
 
 > Status: **in development.** Foundations and the model-selection pilot are built. No results yet.
 
 ## What it does
-| Mode | The student gives | Vidya returns |
+| Mode | The student gives | Aasaan returns |
 |---|---|---|
 | **Explain** | Any question, typed in Tamil, Hindi, English or Tanglish/Hinglish | Step-by-step explanation in the student's language, ending with the answer and one key idea to remember |
 | **Exam** | A question plus its marks (e.g. 5 marks) | The answer as it should be written in the board exam for those marks |
@@ -17,15 +17,15 @@ Vidya (வித்யா / विद्या, "learning") is an **offline Clas
 - **Subjects:** Class 10 Maths and Science.
 
 ## Design choices
-- **Arithmetic is checked by code, not trusted.** Vidya writes every calculation as `«2 × 22/7 × 7 = 44»`. A safe evaluator ([vidya/calc.py](vidya/calc.py)) recomputes each one:
+- **Arithmetic is checked by code, not trusted.** Aasaan writes every calculation as `«2 × 22/7 × 7 = 44»`. A safe evaluator ([aasaan/calc.py](aasaan/calc.py)) recomputes each one:
   - The app marks each step as verified or wrong.
   - The training-data pipeline drops teacher answers with arithmetic mistakes.
   - Rounding rules match Class 10 practice: `22/7 = 3.14` is accepted, `7/2 = 3` is not, and `√200 ≈ 14` is accepted only because `≈` marks it as approximate.
 - **Small model, trained to explain like a teacher.** A ~4B open model is fine-tuned on step-by-step answers written by a large open "teacher" model, then quantized so it runs offline.
 - **Textbook-grounded, without copying textbooks.**
   - The app can look up the relevant section of the student's own textbook PDF and cite it.
-  - The Tamil- and Hindi-medium PDFs use legacy font encodings, so their text extracts as garbage. Vidya therefore searches the clean English-medium edition, which has the same unit and section numbers, and answers in Tamil or Hindi.
-  - No textbook text is redistributed. Training questions are written by the teacher model from the syllabus topics in [vidya/curriculum.py](vidya/curriculum.py).
+  - The Tamil- and Hindi-medium PDFs use legacy font encodings, so their text extracts as garbage. Aasaan therefore searches the clean English-medium edition, which has the same unit and section numbers, and answers in Tamil or Hindi.
+  - No textbook text is redistributed. Training questions are written by the teacher model from the syllabus topics in [aasaan/curriculum.py](aasaan/curriculum.py).
 - **Measured honestly.** For each model:
   - Exact final-answer accuracy on numerical questions.
   - Arithmetic correctness.
@@ -48,7 +48,7 @@ All models are open (Apache-2.0) and run with llama.cpp: on Kaggle's T4 GPUs for
 
 ## Code layout
 ```
-vidya/
+aasaan/
   curriculum.py      Class 10 syllabus: boards, units and topics (names only)
   answer_format.py   input/output contract shared by data, training, evaluation and the app
   calc.py            safe checker for «expression = result» calculations
@@ -59,7 +59,7 @@ vidya/
   pilot.py           hand-written pilot questions and the pilot run
 notebooks/
   src/*.py           readable notebook sources ("# %%" cells)
-  build.py           builds the .ipynb files, embedding the vidya package
+  build.py           builds the .ipynb files, embedding the aasaan package
 tests/               unit tests, plus an end-to-end test against a fake llama-server
 ```
 
@@ -68,7 +68,7 @@ tests/               unit tests, plus an end-to-end test against a fake llama-se
 python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt
 python -m unittest discover -s tests -t .
-python notebooks/build.py        # rebuild notebooks after changing vidya/
+python notebooks/build.py        # rebuild notebooks after changing aasaan/
 ```
 
 ## Sources
