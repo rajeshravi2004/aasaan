@@ -13,7 +13,11 @@ For each question it:
 2. looks up the closest passage in the English edition of the student's textbook (asking
    the model for English search words first when the question is in Tamil or Hindi),
 3. streams the answer,
-4. recomputes every «calculation» in it and marks each right or wrong.
+4. recomputes every «calculation» in it and marks each right or wrong,
+5. asks the model for a few related things to learn next, which the page shows as buttons.
+
+A follow-up question carries the last two questions and answers, so "explain that step again"
+works.
 """
 import argparse
 import json
@@ -36,6 +40,19 @@ MAX_QUESTION_CHARS = 4000
 KEYWORDS_PROMPT = ("Give 3 to 8 English keywords a student would look up in an English Class 10 {subject} "
                    "textbook to answer this question. Reply with the keywords only, separated by spaces.\n\n"
                    "Question: {question}")
+# Keyword search alone matches pages that share words but not the topic; the model confirms the match.
+RELEVANCE_PROMPT = ("Question: {question}\n\nTextbook passage: {passage}\n\nDoes this passage explain the topic "
+                    "or method needed to answer the question? Answer yes or no.")
+# A short prompt of its own: re-reading the whole conversation would take several seconds longer.
+NEXT_STEPS_PROMPT = ("A Class 10 {subject} student asked a tutor:\n{question}\n\nThe tutor answered:\n{answer}\n\n"
+                     "Suggest 3 things the student could ask next to keep learning: a related idea the answer used, "
+                     "the topic that comes next in this chapter, or a common mistake to avoid. Name the actual idea "
+                     "in each one (say \"Explain the area of a sector\", not \"Explain the next topic\"). Write each "
+                     "as a short request from the student to the tutor, under 12 words, in {language}. "
+                     "Reply with a JSON array of 3 strings and nothing else.")
+NEXT_STEPS_ANSWER_CHARS = 1500
+HISTORY_TURNS = 2           # earlier questions and answers sent with a follow-up
+HISTORY_ANSWER_CHARS = 2000
 
 
 class LlamaClient:
@@ -87,6 +104,7 @@ class Question:
     unit: int | None = None
     student_answer: str | None = None
     use_textbook: bool = True
+    history: tuple = ()           # earlier (question, answer) pairs in this conversation, oldest first
 
     @classmethod
     def from_json(cls, data: dict) -> "Question":
@@ -104,7 +122,40 @@ class Question:
         if mode == "check" and not student_answer:
             raise ValueError("Paste your working to have it checked.")
         return cls(text, board, subject, mode, marks, lang, _int(data.get("unit")), student_answer,
-                   bool(data.get("use_textbook", True)))
+                   bool(data.get("use_textbook", True)), _history(data.get("history")))
+
+
+def _history(raw) -> tuple:
+    if not isinstance(raw, list):
+        return ()
+    turns = []
+    for turn in raw[-20:]:
+        if isinstance(turn, dict) and str(turn.get("question") or "").strip() and str(turn.get("answer") or "").strip():
+            turns.append((str(turn["question"]).strip()[:MAX_QUESTION_CHARS],
+                          str(turn["answer"]).strip()[:HISTORY_ANSWER_CHARS]))
+    return tuple(turns[-HISTORY_TURNS:])
+
+
+def parse_next_steps(reply: str, lang: str, limit: int = 3) -> list[str]:
+    """The model's suggestions as short strings in the answer's language; [] if unusable."""
+    match = re.search(r"\[.*\]", reply or "", re.S)
+    items = None
+    if match:
+        try:
+            items = json.loads(match.group(0))
+        except json.JSONDecodeError:
+            items = None
+    if not isinstance(items, list):  # several small arrays, or quoted strings, or one suggestion per line
+        items = (re.findall(r'"([^"\n]{3,})"', reply or "")
+                 or [re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", line) for line in (reply or "").splitlines()])
+    steps = []
+    for item in items:
+        if not isinstance(item, str):
+            continue
+        item = item.strip().strip('"').strip()
+        if 3 <= len(item) <= 120 and language.detect(item) == lang and item not in steps:
+            steps.append(item)
+    return steps[:limit]
 
 
 def _int(value) -> int | None:
@@ -119,11 +170,13 @@ class Tutor:
         self.llm, self.index, self.min_score = llm, index, min_score
 
     def search_words(self, q: Question, lang: str) -> str:
-        if lang == "english":
-            return q.text
+        # A follow-up ("explain that step again") is about the question before it.
+        text = f"{q.history[-1][0]}\n{q.text}" if q.history else q.text
+        if lang == "english" and language.detect(text) == "english":
+            return text
         try:
             words = self.llm.complete([{"role": "user", "content": KEYWORDS_PROMPT.format(
-                subject=q.subject, question=q.text)}])
+                subject=q.subject, question=text)}])
         except (urllib.error.URLError, TimeoutError, OSError):
             return ""
         latin = re.findall(r"[A-Za-z][A-Za-z-]+", words)
@@ -134,9 +187,16 @@ class Tutor:
             return None
         query = self.search_words(q, lang)
         hits = self.index.search(query, q.board, q.subject, unit=q.unit, k=1) if query else []
-        if hits and hits[0][0] >= self.min_score:
-            return hits[0][1]
-        return None
+        if not (hits and hits[0][0] >= self.min_score):
+            return None
+        passage = hits[0][1]
+        try:
+            verdict = self.llm.complete([{"role": "user", "content": RELEVANCE_PROMPT.format(
+                question=q.text if not q.history else f"{q.history[-1][0]}\n{q.text}", passage=passage.text)}],
+                max_tokens=3)
+        except (urllib.error.URLError, TimeoutError, OSError, KeyError, ValueError):
+            return passage
+        return None if re.match(r"\W*no\b", verdict.strip().lower()) else passage
 
     def answer(self, q: Question):
         """Events for the page: passage, text pieces, then the calculation checks."""
@@ -149,12 +209,28 @@ class Tutor:
                           textbook=passage.text if passage else None,
                           textbook_ref=f"Unit {passage.unit}" if passage else None,
                           student_answer=q.student_answer)
+        messages = chat_messages(request)
+        earlier = [turn for question, answer in q.history
+                   for turn in ({"role": "user", "content": question}, {"role": "assistant", "content": answer})]
+        messages = messages[:1] + earlier + messages[1:]
         text = ""
-        for piece in self.llm.stream(chat_messages(request)):
+        for piece in self.llm.stream(messages):
             text += piece
             yield dict(type="text", text=piece)
         checks = [dict(tag=c.tag, ok=c.ok, note=c.note) for c in calc.check_answer(text)]
         yield dict(type="done", language=lang, checks=checks)
+        steps = self.next_steps(q, text, lang)
+        if steps:
+            yield dict(type="next", steps=steps)
+
+    def next_steps(self, q: Question, answer: str, lang: str) -> list[str]:
+        """Short follow-up requests the student can click, related to the answer just given."""
+        prompt = NEXT_STEPS_PROMPT.format(subject=q.subject, question=q.text, language=lang.capitalize(),
+                                          answer=answer.strip()[:NEXT_STEPS_ANSWER_CHARS])
+        try:
+            return parse_next_steps(self.llm.complete([{"role": "user", "content": prompt}], max_tokens=200), lang)
+        except (urllib.error.URLError, TimeoutError, OSError, KeyError, ValueError):
+            return []
 
 
 def _unit_name(board: str, subject: str, number: int) -> str:
@@ -196,11 +272,19 @@ def make_handler(tutor: Tutor):
             self.send_header("Content-Type", "text/event-stream; charset=utf-8")
             self.send_header("Cache-Control", "no-cache")
             self.end_headers()
+            events = tutor.answer(question)
             try:
-                for event in tutor.answer(question):
+                for event in events:
                     self._event(event)
-            except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
-                self._event(dict(type="error", error=f"The model is not answering ({exc}). Is llama-server running?"))
+            except ConnectionError:
+                pass  # the student pressed Stop or closed the page; closing `events` stops the model too
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                try:
+                    self._event(dict(type="error", error=f"The model is not answering ({exc})."))
+                except OSError:
+                    pass
+            finally:
+                events.close()
 
         def _event(self, event: dict):
             self.wfile.write(f"data: {json.dumps(event, ensure_ascii=False)}\n\n".encode())

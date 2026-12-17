@@ -34,6 +34,9 @@ def reply_for(messages: list[dict]) -> str:
         return "S = 20/2 × (2×3 + 20×4) = 860"
     if "Write a short passage" in text:
         return "The sum of the first n terms of an AP is S = n/2 [2a + (n − 1)d]."
+    if "Suggest 3 things" in messages[-1]["content"]:
+        return ('Here you go: ["கூட்டுத் தொடர்வரிசையின் n-ஆவது உறுப்பு எப்படி?", "Explain in English", '
+                '"பொது வித்தியாசம் என்றால் என்ன?", "பொது வித்தியாசம் என்றால் என்ன?"]')
     if "English keywords" in text:
         return "keywords: arithmetic progression sum terms"
     if "CHECK MODE" in text:

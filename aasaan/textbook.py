@@ -117,7 +117,8 @@ class Index:
 
     def search(self, query: str, board: str, subject: str, unit: int | None = None,
                k: int = 2) -> list[tuple[float, Passage]]:
-        terms = set(tokens(query))
+        # Numbers in a question are its data, not its topic: "radius 14 cm" must not match "questions 12, 13, 14".
+        terms = {t for t in tokens(query) if not t.isdigit()}
         scored = []
         for i, passage in enumerate(self.passages):
             if (passage.board, passage.subject) != (board, subject) or (unit and passage.unit != unit):

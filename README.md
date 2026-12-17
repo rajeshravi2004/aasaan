@@ -82,7 +82,16 @@ tests/               unit tests, plus an end-to-end test against a fake llama-se
    llama-server -m aasaan-qwen3.5-4b-Q4_K_M.gguf --jinja --port 8080
    python -m aasaan.app
    ```
+   If those ports are taken, pick others: `llama-server ... --port 8090` and
+   `python -m aasaan.app --port 8770 --llm http://127.0.0.1:8090`.
 4. Open http://127.0.0.1:8000. Nothing leaves the computer.
+
+Each answer is written on a notebook page: calculations are re-checked (✓ / ✗), the final answer is
+underlined, and the textbook page used is linked below it. Under every answer, "Learn next" offers
+related things to ask (from the model), a similar practice question, and the same question as an
+exam answer; follow-ups carry the last two questions and answers. The conversation is kept in the
+browser until "New chat". Until the fine-tuned model exists, the base Qwen3.5-4B GGUF works too;
+the page turns its LaTeX into plain text.
 
 ## Run the tests
 ```
