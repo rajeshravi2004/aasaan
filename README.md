@@ -4,7 +4,7 @@ Aasaan (ஆசான், "teacher") is an **offline Class 10 tutor for Maths and
 - It is built for students who have no tutor and no reliable internet.
 - It runs on a laptop, and as a model file in free Android chat apps.
 
-> Status: **in development.** Foundations and the model-selection pilot are built. No results yet.
+> Status: **in development.** The whole pipeline is built and tested locally against a fake model server: pilot, data generation, training, evaluation and the laptop app. The Kaggle GPU runs have not been done yet, so there are no results.
 
 ## What it does
 | Mode | The student gives | Aasaan returns |
@@ -33,16 +33,20 @@ Aasaan (ஆசான், "teacher") is an **offline Class 10 tutor for Maths and
   - Answer format.
   - A judge's rubric score for theory answers.
 
-  The base model, the fine-tuned model and the large teacher model are compared on held-out questions.
+  The base model, the fine-tuned model and the large teacher model are compared on **real exam questions** taken from the textbooks' own exercises, graded against the books' answers ([docs/testset.md](docs/testset.md)).
+  - Each question is asked in English and in Tamil or Hindi.
+  - A translation is used only if every number in it is unchanged.
+  - The test set is kept private and is checked for overlap with the training data.
 
 ## Pipeline
 | Step | Where | What |
 |---|---|---|
 | 1. Pilot | Kaggle T4 x2 ([notebooks/01_pilot.ipynb](notebooks/01_pilot.ipynb)) | 2 teacher candidates (Gemma 4 26B-A4B, Qwen3.6-35B-A3B) and 2 student candidates (Qwen3.5-4B, Gemma 4 E4B) answer 16 hand-written questions; measures accuracy, arithmetic, language, format and speed |
-| 2. Generate | Kaggle | The teacher writes exam-style questions per syllabus topic and step-by-step answers. Answers are kept only if their arithmetic checks out and two independent solutions agree |
-| 3. Train | Kaggle | QLoRA fine-tune of the student; export to GGUF |
-| 4. Evaluate | Kaggle + local | Base vs fine-tuned vs teacher on held-out questions |
-| 5. App | Laptop | Local web app with llama.cpp, textbook search and calculation checks |
+| 2. Generate | Kaggle ([notebooks/02_generate.ipynb](notebooks/02_generate.ipynb)) | The teacher writes about 4,900 exam-style questions across every syllabus topic, weighted towards Tamil and Hindi. It answers each in explain, exam or check mode. Answers are kept only if their arithmetic checks out, the final answer matches the one written with the question, the language and format are right, and check-mode verdicts match the planted mistake. The run resumes across sessions |
+| 3. Dataset | Laptop (`python -m aasaan.dataset`) | Builds the student chats, removes near-duplicates and anything matching a test question, and splits by question |
+| 4. Train | Kaggle ([notebooks/03_train.ipynb](notebooks/03_train.ipynb)) | Unsloth LoRA (16-bit for Qwen3.5, QLoRA for Gemma 4). Checks that the training text matches the inference prompt, exports a Q4_K_M GGUF and runs a smoke test |
+| 5. Evaluate | Kaggle ([notebooks/04_evaluate.ipynb](notebooks/04_evaluate.ipynb)) | Base vs fine-tuned vs teacher on the real-exam test set |
+| 6. App | Laptop (`python -m aasaan.app`) | Local web app: textbook search, streamed answers, a tick or cross on every calculation |
 
 All models are open (Apache-2.0) and run with llama.cpp: on Kaggle's T4 GPUs for generation, and on laptops and phones for the tutor.
 
@@ -57,11 +61,28 @@ aasaan/
   teacher_prompts.py style guide for the teacher model
   serving.py         llama-server wrapper (Kaggle and local)
   pilot.py           hand-written pilot questions and the pilot run
+  generation.py      teacher prompts and acceptance checks for training data
+  pipeline.py        resumable, time-limited generation runner
+  dataset.py         training files: dedupe, test-leak check, split
+  training.py        per-student fine-tuning recipes and chat-format checks
+  evaluate.py        real-exam evaluation: translation, grading, judge
+  textbook.py        BM25 search over the English-medium textbooks
+  app.py, static/    the local web app
 notebooks/
   src/*.py           readable notebook sources ("# %%" cells)
   build.py           builds the .ipynb files, embedding the aasaan package
 tests/               unit tests, plus an end-to-end test against a fake llama-server
 ```
+
+## Use it on a laptop
+1. Get a GGUF model and [llama.cpp](https://github.com/ggml-org/llama.cpp)'s `llama-server`.
+2. Optional: put the English-medium textbook PDFs in `data/raw/textbooks/` and run `python -m aasaan.textbook build`.
+3. Start the app:
+   ```
+   llama-server -m aasaan-qwen3.5-4b-Q4_K_M.gguf --jinja --port 8080
+   python -m aasaan.app
+   ```
+4. Open http://127.0.0.1:8000. Nothing leaves the computer.
 
 ## Run the tests
 ```
