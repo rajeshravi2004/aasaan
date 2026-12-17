@@ -34,6 +34,8 @@ def reply_for(messages: list[dict]) -> str:
         return "S = 20/2 × (2×3 + 20×4) = 860"
     if "Write a short passage" in text:
         return "The sum of the first n terms of an AP is S = n/2 [2a + (n − 1)d]."
+    if "English keywords" in text:
+        return "keywords: arithmetic progression sum terms"
     if "CHECK MODE" in text:
         return CHECK
     return ANSWER
@@ -58,6 +60,16 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", 0))
         request = json.loads(self.rfile.read(length))
         assert request["chat_template_kwargs"] == {"enable_thinking": False}
+        text = reply_for(request["messages"])
+        if request.get("stream"):  # server-sent events, a few characters at a time like a real model
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.end_headers()
+            for start in range(0, len(text), 7):
+                chunk = {"choices": [{"delta": {"content": text[start:start + 7]}}]}
+                self.wfile.write(f"data: {json.dumps(chunk, ensure_ascii=False)}\n\n".encode())
+            self.wfile.write(b"data: [DONE]\n\n")
+            return
         self._send(200, {
             "choices": [{"message": {"role": "assistant", "content": reply_for(request["messages"])}}],
             "usage": {"completion_tokens": 60, "prompt_tokens": 100},
