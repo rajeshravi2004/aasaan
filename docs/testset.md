@@ -44,4 +44,7 @@ Fields:
 - `choices`: only for `mcq`, as a list of 4 strings without their letters.
 - `answer`: the textbook's official answer, cleaned up. For `mcq`, the letter `a` to `d`. For `theory`, the key points from the book's own text in that chapter.
 - `gold`: for `numerical` only. It lists every number the final answer must contain, without units: `[3, 0.5]` for roots 3 and ½, and `[50, 20]` for two ages. It must satisfy `aasaan.grading.numeric_correct("**Answer:** " + answer, gold)`.
+- `sign_free` (optional, numerical only): `true` when the sign is only a convention. For example, an optical distance can be written "30 cm in front of the mirror" or "v = −30 cm"; both match a gold of 30.
+- Powers of ten are read as numbers: "2 × 10⁸" matches a gold of `2e8`.
+- A numerical answer matches when it is within 1% of the gold value, or is the gold value rounded to the digits shown with at least 2 significant figures.
 - `marks`: the board's mark value if the book states it, otherwise the best estimate (TN Maths 1/2/5/8, TN Science 1/2/4/7, NCERT 1/2/3/5).

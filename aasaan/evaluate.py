@@ -114,7 +114,7 @@ def grade(item: dict, lang: str, reply: str) -> dict:
                arithmetic_ok=calc.arithmetic_ok(reply), has_answer=final_answer(reply) is not None,
                length=len(reply))
     if item["kind"] == "numerical":
-        row["correct"] = numeric_correct(reply, item["gold"])
+        row["correct"] = numeric_correct(reply, item["gold"], ignore_sign=item.get("sign_free", False))
     elif item["kind"] == "mcq":
         row["correct"] = mcq_letter(reply) == item["answer"]
     else:
