@@ -4,7 +4,17 @@ Aasaan (ஆசான், "teacher") is an **offline Class 10 tutor for Maths and
 - It is built for students who have no tutor and no reliable internet.
 - It runs on a laptop, and as a model file in free Android chat apps.
 
-> Status: **in development.** The whole pipeline is built and tested locally against a fake model server: pilot, data generation, training, evaluation and the laptop app. The Kaggle GPU runs have not been done yet, so there are no results.
+> Status: **in development.** The whole pipeline is built and tested locally against a fake model server: pilot, data generation, training, evaluation and the laptop app. The Kaggle GPU runs have not been done yet, so there are no results. The app runs today with the base model (Qwen3.5-4B, not yet fine-tuned).
+
+**Try the demo: [aasaan-five.vercel.app](https://aasaan-five.vercel.app)**. It is the real page, replaying answers recorded from the base model on a laptop (no model runs online). It has English and Hindi answers only: the base model's Tamil still uses the wrong textbook terms, which is what the fine-tuning is meant to fix. To ask your own questions, [run it on a laptop](#use-it-on-a-laptop).
+
+| An answer on a notebook page | "Learn next" after every answer (dark mode) |
+|---|---|
+| ![Aasaan explaining a series-circuit question step by step on a ruled notebook page](docs/screenshots/answer.png) | ![Follow-up suggestions under an answer, on the blackboard-style dark theme](docs/screenshots/learn-next-dark.png) |
+
+| Start page | On a phone |
+|---|---|
+| ![Start page with example questions](docs/screenshots/welcome.png) | ![The same conversation on a phone screen](docs/screenshots/phone.png) |
 
 ## What it does
 | Mode | The student gives | Aasaan returns |
@@ -68,6 +78,10 @@ aasaan/
   evaluate.py        real-exam evaluation: translation, grading, judge
   textbook.py        BM25 search over the English-medium textbooks
   app.py, static/    the local web app
+demo/
+  record.py          records real answers from a running app for the online demo
+  build.py           builds the static demo page (site/index.html) from them
+  recorded.json      the recorded answers (textbook passages kept as references only)
 notebooks/
   src/*.py           readable notebook sources ("# %%" cells)
   build.py           builds the .ipynb files, embedding the aasaan package
@@ -103,3 +117,6 @@ python notebooks/build.py        # rebuild notebooks after changing aasaan/
 
 ## Sources
 - Syllabus structure: Tamil Nadu Textbook and Educational Services Corporation ([tntextbooks.in](https://www.tntextbooks.in)) and NCERT ([ncert.nic.in](https://ncert.nic.in/textbook.php)). Textbook PDFs are downloaded locally for reference and evaluation only. They are not included in this repository or in any released dataset.
+
+## License
+Apache-2.0 for the code ([LICENSE](LICENSE)). Textbooks remain the property of their publishers and are not included.

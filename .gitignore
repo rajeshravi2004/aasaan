@@ -8,3 +8,5 @@ build/
 *.gguf
 tools/
 data/private/
+site/
+.vercel/

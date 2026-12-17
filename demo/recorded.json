@@ -1,0 +1,547 @@
+{
+ "What is an arithmetic progression?|explain||": [
+  {
+   "type": "passage",
+   "unit": 2,
+   "page": 64,
+   "text": "",
+   "unit_name": "Numbers and Sequences"
+  },
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan, your Maths tutor. I am happy to help you understand this topic.\n\nBased on the text you shared, here is a simple explanation of what an **Arithmetic Progression (A.P.)** is.\n\n### What is an Arithmetic Progression?\n\nAn **Arithmetic Progression** (often called an Arithmetic Sequence) is a list of numbers where the difference between any two consecutive numbers is always the same.\n\nIn simple words:\n1.  You start with a number (this is called the **First Term**).\n2.  You add or subtract a specific number (this is called the **Common Difference**) to get the next number.\n3.  You repeat this step to get the rest of the list.\n\nBecause the \"step size\" never changes, the list is called an **Arithmetic** Progression.\n\n---\n\n### Let's look at your example:\nThe text mentions: **20, 28, 36, 44, …**\n\nLet's check the difference between the numbers:\n*   From 20 to 28: $28 - 20 = 8$\n*   From 28 to 36: $36 - 28 = 8$\n*   From 36 to 44: $44 - 36 = 8$\n\nSince the difference is always **8**, this is an Arithmetic Progression.\n\n### Key Parts of an A.P.:\n1.  **First Term ($a$):** The very first number in the list.\n    *   In your example: $a = 20$\n2.  **Common Difference ($d$):** The number you add (or subtract) to get the next term.\n    *   In your example: $d = 8$\n\n### Special Case mentioned in your text:\nThe text says: *\"An Arithmetic progression having a common difference of zero is called a constant arithmetic progression.\"*\n\n*   If the difference ($d$) is **0**, it means you are adding nothing.\n*   Example: $5, 5, 5, 5, \\dots$\n*   Here, $5 - 5 = 0$. Since the difference is always 0, it is a constant A.P.\n\n### How to find the next number in an A.P.:\nTo find the next number, you use this formula:\n**Next Term = Previous Term + Common Difference**\n\nLet's calculate the next term for your example ($20, 28, 36, 44$):\n*   Next term after 44:\n    $44 + 8 = 52$\n*   So, the full list is: $20, 28, 36, 44, 52, \\dots$\n\n### Summary\nAn Arithmetic Progression is a sequence where you keep adding (or subtracting) the same number to get the next term. It is predictable and follows a clear pattern!\n\nDoes this help you understand the concept? If you have questions about finding the 15th term or solving the activity with the boxes, just ask me!"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain how to find the nth term of an A.P.",
+    "What is the formula for the sum of an A.P.?",
+    "Can you give an example of a constant A.P.?"
+   ]
+  }
+ ],
+ "Explain how to find the nth term of an A.P.|explain||What is an arithmetic progression?": [
+  {
+   "type": "passage",
+   "unit": 2,
+   "page": 64,
+   "text": "",
+   "unit_name": "Numbers and Sequences"
+  },
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan. I see you are looking at **Tamil Nadu State Board Class 10 Maths**, specifically **Unit 2: Arithmetic Progressions**. You want to know how to find the **nth term** (also called the general term) of an Arithmetic Progression.\n\nThis is a very important formula in Maths. Let me explain it step-by-step in simple words.\n\n### 1. What is the \"nth Term\"?\nIn a list of numbers (like an A.P.), the **1st term** is the first number, the **2nd term** is the second number, and so on.\nThe **nth term** is a formula that lets you find the value of *any* term in the list without writing out all the previous numbers.\n\n### 2. The Formula\nThe formula to find the nth term ($a_n$) is:\n\n$$a_n = a + (n - 1)d$$\n\nWhere:\n*   **$a_n$** = The term you want to find (the nth term).\n*   **$a$** = The **First Term** (the very first number in the list).\n*   **$n$** = The position of the term you want to find (e.g., if you want the 10th term, $n = 10$).\n*   **$d$** = The **Common Difference** (the number you add to get the next term).\n\n---\n\n### 3. Step-by-Step Example\nLet's use the example from your textbook text:\n**Sequence:** $3, 15, 27, 39, \\dots$\n\n**Step 1: Identify $a$ (First Term)**\nThe first number is 3.\n$$a = 3$$\n\n**Step 2: Identify $d$ (Common Difference)**\nSubtract the first term from the second term:\n$$15 - 3 = 12$$\nSo, $d = 12$.\n\n**Step 3: Identify $n$ (The term number)**\nSuppose we want to find the **15th term**.\nSo, $n = 15$.\n\n**Step 4: Put values into the formula**\n$$a_{15} = 3 + (15 - 1) \\times 12$$\n\n**Step 5: Calculate**\nFirst, do the subtraction inside the bracket:\n$$15 - 1 = 14$$\n\nNow the expression is:\n$$a_{15} = 3 + 14 \\times 12$$\n\nNext, do the multiplication:\n$$14 \\times 12 = 168$$\n\nNow add the first term:\n$$a_{15} = 3 + 168$$\n\nFinally, add the numbers:\n$$a_{15} = 171$$\n\nSo, the 15th term is **171**.\n\n---\n\n### 4. How to find the 24th term?\nLet's try the **24th term** using the same sequence ($3, 15, 27, 39 \\dots$).\n\n*   $a = 3$\n*   $d = 12$\n*   $n = 24$\n\nFormula:\n$$a_{24} = 3 + (24 - 1) \\times 12$$\n\nCalculation:\n$$24 - 1 = 23$$\n$$a_{24} = 3 + 23 \\times 12$$\n$$23 \\times 12 = 276$$\n$$a_{24} = 3 + 276$$\n$$a_{24} = 279$$\n\nSo, the 24th term is **279**.\n\n### Summary\nTo find the **nth term**:\n1.  Find the **First Term ($a$)**.\n2.  Find the **Common Difference ($d$)**.\n3.  Decide which term number you need (**$n$**).\n4.  Use the formula: **$a_n = a + (n - 1)d$**.\n5.  Solve the math step by step.\n\nDoes this clear up how to find the nth term for you? If you have a specific problem from your textbook you'd like to solve, just ask!"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain how to find the sum of the first n terms using this formula.",
+    "What is the difference between the nth term and the sum of the series?",
+    "Can you show how to find the common difference if I only know two terms?"
+   ]
+  }
+ ],
+ "What is the formula for the sum of an A.P.?|explain||What is an arithmetic progression?": [
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan, your Maths tutor. I am happy to help you with the formula for the sum of an Arithmetic Progression (A.P.).\n\nIn Tamil Nadu state board and NCERT textbooks, there are **two main formulas** for finding the sum of an A.P., depending on the information you have.\n\n### 1. The First Formula (When you know the number of terms)\nThis is the most common formula used in exams. It uses the first term, the last term, and the total number of terms.\n\n**Formula:**\n$$S_n = \\frac{n}{2} [2a + (n-1)d]$$\n\n*   **$S_n$**: Sum of the first $n$ terms.\n*   **$n$**: Total number of terms.\n*   **$a$**: The first term.\n*   **$d$**: The common difference.\n\n**Why use this?**\nUse this when you know the first term ($a$), the common difference ($d$), and the total count of terms ($n$).\n\n---\n\n### 2. The Second Formula (When you know the last term)\nSometimes, you don't know the total number of terms ($n$), but you know the last term of the series. This formula is simpler in that case.\n\n**Formula:**\n$$S_n = \\frac{n}{2} [a + l]$$\n\n*   **$l$**: The last term of the A.P.\n\n**Why use this?**\nUse this when you know the first term ($a$), the last term ($l$), and the total number of terms ($n$).\n\n---\n\n### Let's practice with a simple example:\nLet's take the sequence: **2, 5, 8, 11, 14**\n*   First term ($a$) = 2\n*   Common difference ($d$) = 3\n*   Last term ($l$) = 14\n*   Number of terms ($n$) = 5\n\n**Method 1: Using the First Formula**\n$$S_5 = \\frac{5}{2} [2(2) + (5-1)3]$$\n$$S_5 = \\frac{5}{2} [4 + 12]$$\n$$S_5 = \\frac{5}{2} [16]$$\n$$S_5 = 5 \\times 8$$\n$$S_5 = 40$$\n\n**Method 2: Using the Second Formula**\n$$S_5 = \\frac{5}{2} [2 + 14]$$\n$$S_5 = \\frac{5}{2} [16]$$\n$$S_5 = 5 \\times 8$$\n$$S_5 = 40$$\n\nBoth methods give the same result!\n\n### Summary for your notes:\n1.  If you have **$a$, $d$, and $n$**: Use $S_n = \\frac{n}{2} [2a + (n-1)d]$.\n2.  If you have **$a$, $l$, and $n$**: Use $S_n = \\frac{n}{2} [a + l]$.\n\nIs there a specific problem you would like to solve using these formulas?"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain how to derive the first sum formula step-by-step.",
+    "What is the next topic after sum of A.P. in this chapter?",
+    "How do I avoid the common mistake of mixing up 'n' and 'n-1'?"
+   ]
+  }
+ ],
+ "Give me one similar question to practise. Don't solve it.|explain||What is an arithmetic progression?": [
+  {
+   "type": "passage",
+   "unit": 2,
+   "page": 64,
+   "text": "",
+   "unit_name": "Numbers and Sequences"
+  },
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan. I see you are looking at the Tamil Nadu State Board Class 10 Maths textbook, Unit 2 on Arithmetic Progressions.\n\nHere is a similar practice question for you to try on your own:\n\n**Question:**\nThe first term of an Arithmetic Progression is 10, and the common difference is 5.\n1.  Write the first four terms of this A.P.\n2.  Find the 10th term of this A.P.\n3.  Find the general term (nth term) for this A.P.\n\n*(Hint: Remember that the formula for the nth term is $a_n = a + (n-1)d$.)*\n\nGo ahead and try to solve it! If you get stuck, just ask me, and I will guide you step-by-step."
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain how to find the sum of the first n terms.",
+    "What is the formula for the sum of an A.P.?",
+    "Can you give an example of a common mistake in A.P. problems?"
+   ]
+  }
+ ],
+ "Find the sum of the first 20 terms of 3, 7, 11, …|explain||": [
+  {
+   "type": "passage",
+   "unit": 2,
+   "page": 73,
+   "text": "",
+   "unit_name": "Numbers and Sequences"
+  },
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan, your Maths tutor. Let's solve this problem together.\n\nThe question asks for the **sum of the first 20 terms** of the sequence: **3, 7, 11, …**\n\nThis is an **Arithmetic Progression (A.P.)**. Here is the step-by-step solution:\n\n**Step 1: Identify the given values.**\n*   The first term ($a$) is **3**.\n*   The common difference ($d$) is found by subtracting the first term from the second term: $7 - 3 = 4$. So, $d = 4$.\n*   The number of terms ($n$) is **20**.\n\n**Step 2: Use the Sum Formula.**\nThe formula for the sum of the first $n$ terms of an A.P. is:\n$$S_n = \\frac{n}{2} [2a + (n - 1)d]$$\n\n**Step 3: Substitute the values into the formula.**\n$$S_{20} = \\frac{20}{2} [2(3) + (20 - 1)4]$$\n\n**Step 4: Perform the calculations.**\nFirst, simplify the parts inside the brackets:\n$$S_{20} = 10 [6 + 19 \\times 4]$$\n\nNow, calculate the multiplication:\n$$S_{20} = 10 [6 + 76]$$\n\nAdd the numbers inside the brackets:\n$$S_{20} = 10 [82]$$\n\nFinally, multiply by 10:\n$$S_{20} = 820$$\n\n**Answer:**\nThe sum of the first 20 terms is **820**.\n\nWould you like to try the next question from your exercise?"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain how to find the nth term instead of the sum.",
+    "What is the next topic after Arithmetic Progression in this chapter?",
+    "Can you show a common mistake students make with this formula?"
+   ]
+  }
+ ],
+ "Explain how to find the nth term instead of the sum.|explain||Find the sum of the first 20 terms of 3, 7, 11, …": [
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan. That is a great question! You are absolutely right; sometimes we need to find the **nth term** (the value of the specific term at position $n$) instead of adding them all up.\n\nLet's find the formula for the **nth term** of the same sequence: **3, 7, 11, …**\n\n**Step 1: Identify the given values.**\n*   The first term ($a$) is **3**.\n*   The common difference ($d$) is **4** (since $7 - 3 = 4$).\n*   We want to find the term at position $n$.\n\n**Step 2: Use the Formula for the nth Term.**\nThe formula for the $n$th term of an Arithmetic Progression (A.P.) is:\n$$a_n = a + (n - 1)d$$\n\n**Step 3: Substitute the values into the formula.**\n$$a_n = 3 + (n - 1)4$$\n\n**Step 4: Simplify the expression.**\nFirst, distribute the 4 into the brackets:\n$$a_n = 3 + 4n - 4$$\n\nNow, combine the constant numbers ($3$ and $-4$):\n$$a_n = 4n - 1$$\n\n**Answer:**\nThe formula for the $n$th term is **$4n - 1$**.\n\n**Example Check:**\nLet's check if this works for the 3rd term (which is 11 in the sequence).\n$$a_3 = 4(3) - 1$$\n$$a_3 = 12 - 1$$\n$$a_3 = 11$$\nIt matches!\n\nWould you like to try finding the 15th term using this new formula?"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain how to find the sum of the first n terms.",
+    "What is the formula for the sum of an arithmetic progression?",
+    "Can you show a common mistake when using the nth term formula?"
+   ]
+  }
+ ],
+ "Prove that √2 is irrational.|explain||": [
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan, your Maths tutor. I will help you prove that $\\sqrt{2}$ is irrational for your Tamil Nadu State Board or NCERT Class 10 Maths exam.\n\nTo prove that a number is **irrational**, we use a method called **Proof by Contradiction**. This means we assume the opposite of what we want to prove, show that it leads to a wrong result, and then conclude that our original assumption was wrong.\n\nHere is the step-by-step proof:\n\n### Step 1: Assume the opposite\nLet's assume that $\\sqrt{2}$ is a **rational** number.\nIf a number is rational, it can be written as a fraction $\\frac{p}{q}$, where:\n*   $p$ and $q$ are integers (whole numbers).\n*   $q \\neq 0$.\n*   **Crucial Condition:** $p$ and $q$ have no common factors other than 1 (i.e., they are co-prime).\n\nSo, we write:\n$$ \\sqrt{2} = \\frac{p}{q} $$\n\n### Step 2: Square both sides\nTo remove the square root, we square both sides of the equation:\n$$ (\\sqrt{2})^2 = \\left(\\frac{p}{q}\\right)^2 $$\n$$ 2 = \\frac{p^2}{q^2} $$\n\nNow, multiply both sides by $q^2$:\n$$ 2q^2 = p^2 $$\n\n### Step 3: Analyze the factors of $p^2$\nFrom the equation $2q^2 = p^2$, we can see that $p^2$ is equal to $2 \\times q^2$.\nThis means $p^2$ is an even number (because it is a multiple of 2).\n\n**Rule:** If the square of a number is even, the number itself must be even.\nSince $p^2$ is even, **$p$ must be even**.\nWe can write $p$ as:\n$$ p = 2m $$\n(where $m$ is some integer).\n\n### Step 4: Substitute $p$ back into the equation\nNow, substitute $p = 2m$ into the equation $2q^2 = p^2$:\n$$ 2q^2 = (2m)^2 $$\n$$ 2q^2 = 4m^2 $$\n\nDivide both sides by 2:\n$$ q^2 = 2m^2 $$\n\n### Step 5: Analyze the factors of $q^2$\nLook at the equation $q^2 = 2m^2$.\nThis means $q^2$ is equal to $2 \\times m^2$.\nSo, $q^2$ is an even number.\n\n**Rule:** If the square of a number is even, the number itself must be even.\nSince $q^2$ is even, **$q$ must be even**.\n\n### Step 6: Find the contradiction\nNow we have found that:\n1.  $p$ is even.\n2.  $q$ is even.\n\nIf both $p$ and $q$ are even, they both have a common factor of 2.\nHowever, in our very first assumption (Step 1), we said that $p$ and $q$ have **no common factors** (they are co-prime).\n\nThis is a **contradiction**. We cannot have both $p$ and $q$ being even while also having no common factors.\n\n### Conclusion\nSince assuming that $\\sqrt{2}$ is rational leads to a contradiction, our assumption must be false.\nTherefore, $\\sqrt{2}$ cannot be written as a fraction $\\frac{p}{q}$.\n\n**Final Answer:**\n$\\sqrt{2}$ is an **irrational** number."
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain why if p is even, p^2 must also be even.",
+    "What is the next topic after proving square roots are irrational?",
+    "How do I avoid the mistake of assuming p and q are co-prime?"
+   ]
+  }
+ ],
+ "Explain why if p is even, p^2 must also be even.|explain||Prove that √2 is irrational.": [
+  {
+   "type": "text",
+   "text": "Hello! That is a very important question for your Class 10 Maths exam. Understanding this rule is the key to the proof of $\\sqrt{2}$ being irrational.\n\nLet's break it down in simple words.\n\n### The Logic Behind It\n\nTo understand why an even number squared ($p^2$) is always even, let's look at what an **even number** actually is.\n\n1.  **Definition of Even:** An even number can be written as $2 \\times k$, where $k$ is any integer.\n    *   Example: $4 = 2 \\times 2$, $6 = 2 \\times 3$, $10 = 2 \\times 5$.\n\n2.  **Squaring the Even Number:** Now, let's take this even number ($2k$) and multiply it by itself to get the square ($p^2$).\n    $$ p^2 = (2k) \\times (2k) $$\n\n3.  **The Calculation:**\n    $$ p^2 = 2 \\times 2 \\times k \\times k $$\n    $$ p^2 = 2 \\times (2k^2) $$\n\n4.  **The Result:**\n    Look at the expression: $2 \\times (2k^2)$.\n    Since the result contains a factor of **2**, it is divisible by 2.\n    Therefore, $p^2$ is an **even number**.\n\n### Step-by-Step Proof Format\n\nHere is how you would write this formally in your exam:\n\n**Step 1:** Let $p$ be an even number.\n**Step 2:** By definition, we can write $p$ as:\n$$ p = 2k $$\n(where $k$ is an integer).\n\n**Step 3:** Now, calculate $p^2$:\n$$ p^2 = (2k)^2 $$\n\n**Step 4:** Expand the expression:\n$$ p^2 = 2 \\times 2 \\times k \\times k $$\n\n**Step 5:** Group the terms:\n$$ p^2 = 2 \\times (2k^2) $$\n\n**Step 6:** Conclusion:\nSince $p^2$ is equal to $2 \\times (2k^2)$, it is clearly divisible by 2.\n$$ p^2 = 2 \\times (\\text{integer}) $$\nTherefore, **$p^2$ is even**.\n\n### Why does this matter for $\\sqrt{2}$?\nIn our proof, we found that if $\\sqrt{2}$ is rational, then $p^2 = 2q^2$.\n*   This means $p^2$ is even.\n*   Using the rule we just proved, if $p^2$ is even, then **$p$ must be even**.\n*   Similarly, we can show that **$q$ must be even**.\n*   If both $p$ and $q$ are even, they share a common factor of 2.\n*   But we started by saying $p$ and $q$ have **no common factors**.\n*   This is a contradiction! So, our original assumption that $\\sqrt{2}$ is rational must be false.\n\nDoes this explanation help clarify the rule for your exam?"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain why the square of an odd number is always odd.",
+    "How do we use this to prove sqrt(2) is irrational?",
+    "What is the difference between necessary and sufficient conditions?"
+   ]
+  }
+ ],
+ "A tower's shadow is 20 m long when the sun is at 45°. How tall is the tower?|explain||": [
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan, your Maths and Science tutor. Let's solve this problem together step by step.\n\nThis is a very common type of problem in Class 10 Maths (Chapter 9: Some Applications of Trigonometry). We will use the concept of a right-angled triangle.\n\n**1. Understand the Setup**\n*   The tower stands vertically, so it forms a right angle with the ground.\n*   The shadow is the horizontal distance on the ground.\n*   The sun's angle of elevation is $45^\\circ$.\n*   Let the height of the tower be $h$ meters.\n*   The length of the shadow is $20$ meters.\n\n**2. Draw the Triangle**\nImagine a right-angled triangle where:\n*   The vertical side (Height) = $h$\n*   The horizontal side (Shadow) = $20$ m\n*   The angle between the shadow and the tower (at the top of the tower relative to the shadow) is $45^\\circ$.\n\n**3. Choose the Trigonometric Ratio**\nWe know the angle ($45^\\circ$) and the adjacent side (shadow). We want to find the opposite side (height). The tangent ratio relates these two sides:\n$$ \\tan(\\theta) = \\frac{\\text{Opposite}}{\\text{Adjacent}} $$\n\nSo, for our problem:\n$$ \\tan(45^\\circ) = \\frac{h}{20} $$\n\n**4. Recall the Value of $\\tan(45^\\circ)$**\nFrom the standard trigonometric table, we know that:\n$$ \\tan(45^\\circ) = 1 $$\n\n**5. Solve the Equation**\nNow, substitute the value of $\\tan(45^\\circ)$ into our equation:\n$$ 1 = \\frac{h}{20} $$\n\nTo find $h$, multiply both sides by 20:\n$$ h = 1 \\times 20 $$\n$$ h = 20 $$\n\n**Conclusion**\nThe height of the tower is **20 meters**.\n\nDoes this make sense to you? If you have any more questions about trigonometry or other Class 10 topics, feel free to ask!"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain why the height equals the shadow length at 45°.",
+    "What is the next topic in this chapter after this problem?",
+    "What common mistake should I avoid when setting up this triangle?"
+   ]
+  }
+ ],
+ "Explain why the height equals the shadow length at 45°.|explain||A tower's shadow is 20 m long when the sun is at 45°. How tall is the tower?": [
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan, your Maths and Science tutor. That is a great question! Understanding *why* the height equals the shadow length at 45° is the key to solving this type of problem quickly.\n\nLet's break it down simply using the properties of triangles.\n\n**1. The Shape of the Triangle**\nWhen we look at the tower and its shadow, we form a **Right-Angled Triangle**.\n*   The **Tower** is the vertical side (Opposite side).\n*   The **Shadow** is the horizontal side (Adjacent side).\n*   The **Sun's Angle** is 45°.\n\n**2. The Special Property of 45°**\nIn a right-angled triangle, if one of the acute angles is **45°**, the other acute angle must also be **45°**.\n*   Why? Because the angles in any triangle add up to 180°.\n*   $180^\\circ - 90^\\circ (\\text{right angle}) - 45^\\circ (\\text{sun angle}) = 45^\\circ$.\n\n**3. An Isosceles Triangle**\nWhen a triangle has two angles that are equal (both 45°), the sides opposite those angles are also equal. This is called an **Isosceles Triangle**.\n*   Side opposite the first 45° = Side opposite the second 45°.\n*   Therefore: **Height = Shadow Length**.\n\n**4. Using Trigonometry (The Formal Proof)**\nLet's look at the tangent ratio again:\n$$ \\tan(45^\\circ) = \\frac{\\text{Height}}{\\text{Shadow}} $$\n\nWe know from the trigonometric table that:\n$$ \\tan(45^\\circ) = 1 $$\n\nSo, the equation becomes:\n$$ 1 = \\frac{\\text{Height}}{\\text{Shadow}} $$\n\nIf we multiply both sides by the Shadow length:\n$$ \\text{Height} = 1 \\times \\text{Shadow} $$\n$$ \\text{Height} = \\text{Shadow} $$\n\n**Conclusion**\nThe height equals the shadow length at 45° because the triangle formed becomes an **isosceles right-angled triangle**, where the two legs (height and shadow) are equal in length.\n\nDoes this help you see the logic behind it?"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain why the shadow length changes when the sun angle changes.",
+    "How do we calculate the height if the angle is not 45°?",
+    "What is the difference between the adjacent and opposite sides in trigonometry?"
+   ]
+  }
+ ],
+ "A tower's shadow is 20 m long when the sun is at 45°. How tall is the tower?|exam|5|A tower's shadow is 20 m long when the sun is at 45°. How tall is the tower?": [
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan, your Maths and Science tutor. Since you are preparing for the **Tamil Nadu State Board Class 10 Maths** exam (Chapter 9: Some Applications of Trigonometry), let's solve this carefully as it is a common 5-mark question.\n\nHere is the step-by-step solution:\n\n**1. Understand the Problem**\n*   We have a tower standing vertically on the ground.\n*   The length of the shadow cast by the tower is **20 m**.\n*   The angle of elevation of the sun is **45°**.\n*   We need to find the **height of the tower**.\n\n**2. Draw the Diagram**\nLet's visualize a right-angled triangle:\n*   Let the tower be represented by side $AB$.\n*   Let the shadow be represented by side $BC$.\n*   Let the angle of elevation of the sun at point $C$ be $45^\\circ$.\n*   Since the tower is vertical, angle $ABC = 90^\\circ$.\n\n**3. Identify the Given Values**\n*   Length of shadow ($BC$) = $20$ m.\n*   Angle of elevation ($\\angle ACB$) = $45^\\circ$.\n*   Let the height of the tower ($AB$) be $h$ meters.\n\n**4. Apply Trigonometry**\nIn the right-angled triangle $ABC$, we know the angle and the adjacent side. We need to find the opposite side (height). We use the **Tangent** ratio:\n$$ \\tan(\\theta) = \\frac{\\text{Opposite}}{\\text{Adjacent}} $$\n\nSubstituting our values:\n$$ \\tan(45^\\circ) = \\frac{AB}{BC} $$\n$$ \\tan(45^\\circ) = \\frac{h}{20} $$\n\n**5. Solve for Height ($h$)**\nWe know from trigonometric tables that $\\tan(45^\\circ) = 1$.\n$$ 1 = \\frac{h}{20} $$\n\nMultiply both sides by 20:\n$$ h = 1 \\times 20 $$\n$$ h = 20 $$\n\n**Final Answer**\nThe height of the tower is **20 meters**.\n\n*(Note for your exam: In a 5-mark question, ensure you draw the diagram, label the angle and sides clearly, state the formula used, and show the calculation steps as shown above.)*"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain why the height equals the shadow length when the angle is 45°.",
+    "Explain how to find the area of a sector using trigonometry.",
+    "Explain the common mistake of mixing up sine and tangent ratios."
+   ]
+  }
+ ],
+ "What is Ohm's law?|explain||": [
+  {
+   "type": "passage",
+   "unit": 4,
+   "page": 53,
+   "text": "",
+   "unit_name": "Electricity"
+  },
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan, your Class 10 Maths and Science tutor. I am here to help you understand Ohm's Law clearly.\n\nBased on the textbook text you provided, here is the simple explanation of **Ohm's Law**:\n\n### What is Ohm's Law?\n\nOhm's Law is a rule discovered by a German physicist named **Georg Simon Ohm**. It tells us how **Current (I)**, **Potential Difference (V)**, and **Resistance (R)** are related in an electrical circuit.\n\nHere are the key points in simple words:\n\n1.  **Direct Proportionality**: At a constant temperature, the steady current ($I$) flowing through a conductor is **directly proportional** to the potential difference ($V$) between its two ends.\n    *   This means: If you increase the voltage, the current increases too (in the same ratio).\n    *   Mathematically: $I \\propto V$\n\n2.  **The Constant**: When we say two things are directly proportional, we can write it as:\n    $$I = k \\times V$$\n    Where '$k$' is a constant.\n\n3.  **Introducing Resistance (R)**: This constant '$k$' is actually the **Resistance** of the conductor. We call it '$R$'.\n    *   So, $I = \\frac{V}{R}$\n\n4.  **The Formula**: By rearranging the equation, we get the famous formula for Ohm's Law:\n    $$V = I \\times R$$\n\n    Where:\n    *   $V$ = Potential Difference (Voltage) measured in **Volts (V)**\n    *   $I$ = Current measured in **Amperes (A)**\n    *   $R$ = Resistance measured in **Ohms ($\\Omega$)**\n\n### Summary\nIn simple terms, **Ohm's Law** states that for a conductor at a constant temperature, the current flowing through it is directly proportional to the voltage applied across it, provided the resistance remains constant.\n\nDoes this clear up the concept for you? If you have any more questions about calculating values or solving problems, just ask!"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain why temperature must stay constant for Ohm's Law.",
+    "What happens if a wire's resistance increases?",
+    "How do I calculate resistance if I know voltage and current?"
+   ]
+  }
+ ],
+ "Explain why temperature must stay constant for Ohm's Law.|explain||What is Ohm's law?": [
+  {
+   "type": "passage",
+   "unit": 4,
+   "page": 53,
+   "text": "",
+   "unit_name": "Electricity"
+  },
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan, your Class 10 Science tutor. That is a very important question from the Tamil Nadu State Board textbook.\n\nTo understand why **temperature must stay constant**, let's look at what happens inside a conductor (like a wire) when electricity flows through it.\n\n### The Simple Explanation\n\n1.  **Friction in the Wire**: When electrons move through a wire, they bump into the atoms of the material. This bumping creates a resistance.\n2.  **Heat is Generated**: Because of these collisions, the wire gets hot. Think of it like rubbing your hands together; the friction makes them warm.\n3.  **Heat Changes Resistance**: As the wire gets hotter, the atoms inside the metal start vibrating more vigorously.\n    *   When atoms vibrate more, they get in the way of the moving electrons more easily.\n    *   This makes the **Resistance (R)** of the wire **increase**.\n\n### Why This Breaks Ohm's Law\n\nOhm's Law says: $V = I \\times R$ (Voltage = Current × Resistance).\nThis formula works perfectly only if **Resistance (R) stays the same**.\n\n*   If the temperature rises, the Resistance ($R$) increases.\n*   If $R$ changes, then the relationship between Current ($I$) and Voltage ($V$) is no longer a simple, fixed ratio.\n*   Therefore, the strict rule of Ohm's Law is broken.\n\n### The Conclusion\n\nWe must keep the **temperature constant** so that the **Resistance (R) remains constant**. Only then can we say that Current is directly proportional to Voltage ($I \\propto V$).\n\nIf the temperature changes, the resistance changes, and Ohm's Law no longer applies accurately.\n\n**Summary in one line:**\nTemperature must stay constant because heat increases the resistance of a conductor, which would change the relationship between voltage and current, making Ohm's Law invalid.\n\nDoes this help you understand the condition for Ohm's Law better?"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain why resistance increases with temperature.",
+    "What are non-ohmic conductors?",
+    "How can we prevent temperature rise in a circuit?"
+   ]
+  }
+ ],
+ "What happens if a wire's resistance increases?|explain||What is Ohm's law?": [
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan, your Class 10 Science tutor. Let's explore what happens when a wire's resistance increases.\n\nTo understand this, we need to look at **Ohm's Law**, which connects three things:\n1.  **Voltage ($V$)**: The push from the battery.\n2.  **Current ($I$)**: The flow of electricity.\n3.  **Resistance ($R$)**: How hard it is for electricity to flow.\n\nThe formula is:\n$$V = I \\times R$$\n\nOr, if we want to find the Current ($I$), we rearrange it to:\n$$I = \\frac{V}{R}$$\n\n### What happens if Resistance ($R$) increases?\n\nLet's assume the **Voltage ($V$)** stays the same (for example, you are using a standard 2V or 3V battery).\n\n1.  **The Current ($I$) decreases**:\n    Since Current ($I$) is equal to Voltage divided by Resistance ($I = \\frac{V}{R}$), if the denominator ($R$) gets bigger, the result ($I$) gets smaller.\n    *   Think of it like walking through water. If the pipe gets narrower (higher resistance), less water flows through it (lower current).\n\n2.  **The Calculation**:\n    Let's see this with numbers.\n    *   Case 1: Resistance is 2 $\\Omega$.\n        $$I = \\frac{3}{2} = 1.5 \\text{ A}$$\n    *   Case 2: Resistance increases to 6 $\\Omega$.\n        $$I = \\frac{3}{6} = 0.5 \\text{ A}$$\n    *   As you can see, the current dropped from 1.5 A to 0.5 A.\n\n### Real-life Example\nImagine a light bulb connected to a battery.\n*   If the wire is thick (low resistance), the bulb shines **brightly** because a lot of current flows.\n*   If the wire is very thin or damaged (high resistance), the bulb shines **dimly** or might not light up at all because the current is blocked.\n\n### Summary\nIf the resistance of a wire increases (and the voltage remains constant):\n*   The **Current flowing through the wire decreases**.\n*   The **brightness of a bulb** connected to that wire will decrease.\n\nDoes this help you visualize it? Let me know if you want to try a calculation problem!"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain why a thicker wire has lower resistance.",
+    "What happens to the bulb brightness if resistance increases?",
+    "How does increasing resistance affect the power dissipated?"
+   ]
+  }
+ ],
+ "Why does a ray of light bend when it enters water?|explain||": [
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan, your Class 10 Maths and Science tutor. I am happy to help you understand this important concept in Physics.\n\nThe reason a ray of light bends when it enters water is called **Refraction**. It happens because light travels at different speeds in different materials.\n\nHere is the step-by-step explanation:\n\n1.  **Speed of Light**: Light travels very fast in air, but it travels slower in water.\n2.  **Change in Speed**: When a ray of light moves from air (where it is faster) into water (where it is slower), its speed decreases.\n3.  **Bending**: If the light ray enters the water at an angle (not straight on), this change in speed causes the ray to change its direction. This change in direction is what we call bending.\n4.  **The Rule**: The light ray bends **towards the normal** (an imaginary line perpendicular to the surface) when it enters a denser medium like water.\n\n**Summary Equation:**\nSpeed in Air > Speed in Water\nDirection Change: Towards the Normal\n\nDoes this make sense to you? Would you like to try a practice problem on refraction?"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain why light bends towards the normal.",
+    "What is Snell's Law and how is it used?",
+    "What is a common mistake students make with refraction?"
+   ]
+  }
+ ],
+ "Explain why light bends towards the normal.|explain||Why does a ray of light bend when it enters water?": [
+  {
+   "type": "passage",
+   "unit": 2,
+   "page": 25,
+   "text": "",
+   "unit_name": "Optics"
+  },
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan, your Class 10 Science tutor. I see you are studying the **Tamil Nadu State Board** textbook, specifically Unit 2 on Light.\n\nYou asked: **\"Explain why light bends towards the normal.\"**\n\nHere is the simple, step-by-step explanation based on your textbook concepts:\n\n### 1. The Core Reason: Change in Speed\nLight travels at different speeds in different materials.\n*   In **Air** (a rarer medium), light travels **fast**.\n*   In **Water or Glass** (a denser medium), light travels **slow**.\n\n### 2. What Happens at the Boundary?\nImagine a car driving on a straight road (Air) and suddenly hitting a patch of mud (Water) at an angle.\n*   One wheel hits the mud first and slows down.\n*   The other wheel is still on the road and keeps moving fast.\n*   Because one side is slower than the other, the whole car turns **towards the side where the mud is**.\n\nLight behaves the same way!\n*   When a light ray enters water at an angle, one part of the wavefront hits the water first and slows down.\n*   The rest of the wavefront is still in the air and moving fast.\n*   This difference in speed causes the light ray to turn (bend) **towards the normal** (the imaginary line perpendicular to the surface).\n\n### 3. The Formula Connection\nYour textbook mentions the **Refractive Index ($m$)**. Let's look at the relationship:\n$$m = \\frac{c}{v}$$\n*   $c$ = Speed of light in vacuum (very fast).\n*   $v$ = Speed of light in the medium (slower).\n*   $m$ = Refractive index.\n\n**Logic:**\n*   If the medium is **Denser** (like water), the speed ($v$) is **low**.\n*   If $v$ is low, the denominator in the fraction becomes small.\n*   Therefore, the Refractive Index ($m$) becomes **high**.\n\n**Conclusion:**\nWhen light goes from a **Rarer Medium** (High Speed, Low $m$) to a **Denser Medium** (Low Speed, High $m$), the light bends **towards the normal**.\n\n### Summary Equation\nSpeed in Air > Speed in Water\nDirection: **Towards the Normal**\n\nDoes this help clarify why the bending happens? Would you like to try a numerical problem involving the refractive index next?"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain why light bends away from the normal when exiting water.",
+    "What is the relationship between refractive index and bending direction?",
+    "How do I avoid the common mistake of mixing up fast and slow media?"
+   ]
+  }
+ ],
+ "What happens when zinc is added to copper sulphate solution?|explain||": [
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan, your Maths and Science tutor. Let's explore this interesting chemistry question together.\n\nWhen you add **Zinc** to a **Copper Sulphate** solution, a chemical reaction takes place. This is a classic example of a **Displacement Reaction**.\n\nHere is the step-by-step explanation:\n\n**1. The Observation (What you see):**\n*   **Color Change:** The blue color of the copper sulphate solution will gradually fade and eventually become colorless.\n*   **Solid Formation:** A reddish-brown solid will start to form and settle at the bottom of the beaker. This solid is **Copper**.\n*   **Surface Change:** The surface of the zinc piece will become dull and covered with the reddish-brown copper.\n\n**2. The Reason (Why it happens):**\n*   Zinc is more reactive than Copper.\n*   Because Zinc is more reactive, it pushes (displaces) Copper out of the solution.\n*   Zinc takes the place of Copper in the compound, forming Zinc Sulphate.\n\n**3. The Chemical Equation:**\nHere is the balanced chemical equation for this reaction:\n\n`Zn + CuSO4 = ZnSO4 + Cu`\n\n*   **Zn** = Zinc (solid)\n*   **CuSO4** = Copper Sulphate (blue solution)\n*   **ZnSO4** = Zinc Sulphate (colorless solution)\n*   **Cu** = Copper (reddish-brown solid)\n\n**Summary:**\nZinc displaces copper from copper sulphate solution. The blue solution turns colorless, and reddish-brown copper metal is deposited.\n\nDoes this help you understand the reaction better? Let me know if you have more questions!"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain why zinc is more reactive than copper.",
+    "What is the reactivity series and how is it used?",
+    "How can I confirm zinc sulphate is formed?"
+   ]
+  }
+ ],
+ "Explain why zinc is more reactive than copper.|explain||What happens when zinc is added to copper sulphate solution?": [
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan, your Maths and Science tutor. That is a great question for understanding the **Activity Series** in Chemistry.\n\nTo explain why **Zinc (Zn)** is more reactive than **Copper (Cu)**, we need to look at how easily they lose electrons.\n\n**1. The Definition of Reactivity**\nIn chemistry, a metal is considered \"reactive\" if it can easily give away (lose) its electrons to form positive ions.\n*   **High Reactivity:** The metal loses electrons very easily.\n*   **Low Reactivity:** The metal holds onto its electrons tightly and does not lose them easily.\n\n**2. Electron Configuration (The Inner Reason)**\nLet's look at the arrangement of electrons in their atoms:\n*   **Zinc (Zn):** It has 30 electrons. Its outer shell has 2 electrons. These outer electrons are relatively easy to remove because the nuclear pull isn't strong enough to hold them tightly in this specific configuration compared to copper.\n*   **Copper (Cu):** It has 29 electrons. Its outer shell has 1 electron, but due to its specific position in the periodic table and the stability of its d-orbitals, it holds its electrons more tightly than Zinc.\n\n**3. The Activity Series**\nScientists have arranged all metals in a list called the **Activity Series** based on how reactive they are.\n*   Metals higher up in the list are more reactive.\n*   Metals lower down are less reactive.\n\nIn this list, **Zinc is placed above Copper**.\n`... Zinc ... Copper ...`\n\nBecause Zinc is higher up, it means Zinc has a stronger tendency to lose electrons and react with acids or other substances compared to Copper.\n\n**4. Practical Proof (The Experiment)**\nWe can prove this with the experiment we just discussed:\n*   When Zinc is put in Copper Sulphate solution, Zinc kicks Copper out.\n*   This only happens because Zinc is strong enough to take the spot that Copper was holding.\n*   If Copper were put in Zinc Sulphate solution, nothing would happen because Copper is too weak to take Zinc's place.\n\n**Summary:**\nZinc is more reactive than copper because:\n1.  It loses electrons more easily.\n2.  It is placed higher in the Activity Series.\n3.  It can displace copper from its salt solutions.\n\nDoes this clear up why Zinc is considered more reactive? Let me know if you need help with any calculations or other questions!"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain why Zinc displaces Copper from Copper sulfate solution.",
+    "What is the next topic after the Activity Series in this chapter?",
+    "Why is it a common mistake to think Copper is more reactive than Zinc?"
+   ]
+  }
+ ],
+ "Resistors of 4 Ω and 6 Ω are in series across 10 V. Find the current.|explain||": [
+  {
+   "type": "passage",
+   "unit": 4,
+   "page": 55,
+   "text": "",
+   "unit_name": "Electricity"
+  },
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan, your Maths and Science tutor. Let's solve this problem together step by step.\n\nThis is a classic problem about **Series Connection of Resistors**.\n\n**Step 1: Understand the given values**\nWe have two resistors connected in series:\n*   Resistance of the first resistor ($R_1$) = $4\\ \\Omega$\n*   Resistance of the second resistor ($R_2$) = $6\\ \\Omega$\n*   Total Voltage or Potential Difference ($V$) = $10\\ \\text{V}$\n\n**Step 2: Find the total resistance ($R$)**\nWhen resistors are connected in series, we add their resistances to find the total resistance.\nFormula: $R = R_1 + R_2$\n\nCalculation:\n$R = 4\\ \\Omega + 6\\ \\Omega$\n$R = 10\\ \\Omega$\n\nSo, the total resistance of the circuit is $10\\ \\Omega$.\n\n**Step 3: Find the current ($I$)**\nNow, we use **Ohm's Law**, which states that Current = Voltage / Resistance.\nFormula: $I = \\frac{V}{R}$\n\nCalculation:\n$I = \\frac{10\\ \\text{V}}{10\\ \\Omega}$\n$I = 1\\ \\text{A}$\n\n**Answer:**\nThe current flowing through the circuit is **1 Ampere**.\n\nDoes this make sense to you? Let me know if you need more examples!"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain why current is the same in every part of a series circuit.",
+    "What happens to the current if we connect these resistors in parallel instead?",
+    "How do I calculate the voltage drop across each resistor individually?"
+   ]
+  }
+ ],
+ "Explain why current is the same in every part of a series circuit.|explain||Resistors of 4 Ω and 6 Ω are in series across 10 V. Find the current.": [
+  {
+   "type": "passage",
+   "unit": 4,
+   "page": 55,
+   "text": "",
+   "unit_name": "Electricity"
+  },
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan. This is a very important concept in Class 10 Science (NCERT/State Board). Let's explain why the current is the same in every part of a series circuit using simple words and logic.\n\n**Step 1: Understand the Structure of a Series Circuit**\nIn a series circuit, all the components (like resistors, bulbs, etc.) are connected one after another in a single path.\n*   Imagine a single lane road where cars (electrons) must drive through.\n*   There are no side roads or branches where cars can leave the main path.\n\n**Step 2: Think About the Flow of Electrons**\nElectric current is the flow of electrons.\n*   In a series circuit, the electrons enter the first component and must pass through it to get to the next one.\n*   Since there is only **one path** available, every electron that enters the circuit must go through every single component in the chain.\n\n**Step 3: Apply the Logic of Conservation**\n*   If 5 electrons enter the first resistor, they cannot disappear or split off into another path because there is no other path.\n*   Therefore, all 5 electrons must continue and pass through the second resistor, and then the third, and so on.\n*   The rate at which electrons enter a point in the circuit must be exactly the same as the rate at which they leave that point.\n\n**Step 4: Conclusion**\nBecause there is no place for the current to split or increase, the amount of charge flowing through any point in the circuit per second remains constant.\n\n**Answer:**\nThe current is the same in every part of a series circuit because **there is only one single path** for the electrons to flow. Electrons cannot split or bypass any component; they must pass through every resistor in the chain. Therefore, the rate of flow (current) is identical at every point in the loop.\n\nDoes this help clarify the concept for your exam preparation?"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain why current is the same in a parallel circuit.",
+    "What is the formula for calculating total resistance in series?",
+    "Why does adding more bulbs make the circuit dimmer?"
+   ]
+  }
+ ],
+ "Give me one similar question to practise. Don't solve it.|explain||Resistors of 4 Ω and 6 Ω are in series across 10 V. Find the current.": [
+  {
+   "type": "passage",
+   "unit": 4,
+   "page": 55,
+   "text": "",
+   "unit_name": "Electricity"
+  },
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan. Since you are studying **Tamil Nadu State Board Class 10 Science (Unit 4)**, here is a similar practice question based on the concept of series resistors and Ohm's Law.\n\n**Practice Question:**\n\nThree resistors with resistances of $2\\ \\Omega$, $3\\ \\Omega$, and $5\\ \\Omega$ are connected in series across a battery of $12\\ \\text{V}$.\n\n1.  Find the total resistance of the combination.\n2.  Calculate the current flowing through the circuit.\n\n*(Remember: Do not solve it yet. Try to work it out using the steps we discussed!)*"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain why total resistance increases in a series circuit.",
+    "What is the next topic after Ohm's Law in this chapter?",
+    "What common mistake should I avoid when calculating series resistance?"
+   ]
+  }
+ ],
+ "समांतर श्रेढ़ी क्या है?|explain||": [
+  {
+   "type": "text",
+   "text": "नमस्ते! मैं आपका **आसाan** हूँ, आपकी गणित और विज्ञान की मदद करने के लिए। आपने **NCERT** बोर्ड के कक्षा 10 के पाठ्यक्रम के अनुसार एक बहुत ही महत्वपूर्ण प्रश्न पूछा है।\n\n**समांतर श्रेढ़ी (Arithmetic Progression - AP)** को बहुत आसान शब्दों में इस प्रकार समझ सकते हैं:\n\nएक ऐसा क्रम (Sequence) जिसमें **हर दो लगातार संख्याओं के बीच का अंतर (Difference) हमेशा समान** हो, उसे समांतर श्रेढ़ी कहते हैं।\n\nइसे एक उदाहरण से समझते हैं:\nमान लीजिए संख्याएं 3, 7, 11, 15, 19 हैं।\n*   7 - 3 = 4\n*   11 - 7 = 4\n*   15 - 11 = 4\n*   19 - 15 = 4\n\nयहाँ हर संख्या से अगली संख्या को निकालने पर हमें **4** मिलता है। चूँकि अंतर हमेशा 4 ही है, इसलिए यह एक समांतर श्रेढ़ी है।\n\n**समझने के लिए मुख्य बातें:**\n1.  **पहली संख्या (First Term):** इस श्रेढ़ी की पहली संख्या को '$a$' (अ) से दर्शाते हैं।\n2.  **अंतर (Common Difference):** हमेशा समान रहने वाले अंतर को '$d$' (d) से दर्शाते हैं।\n\n**सूत्र:**\nअगर हम किसी भी संख्या को उससे पहले संख्या से घटाते हैं, तो हमेशा एक ही संख्या ($d$) मिलती है।\n$$a_{n} - a_{n-1} = d$$\n\n**उदाहरण:**\nश्रेढ़ी: 5, 9, 13, 17, ...\n*   पहली संख्या ($a$) = 5\n*   अंतर ($d$) = 9 - 5 = 4\n*   अगली संख्या = 13 + 4 = 17\n\n**निष्कर्ष:**\nजब किसी क्रम में हर पद (term) से अगले पद तक का अंतर स्थिर (constant) हो, तो वह क्रम **समांतर श्रेढ़ी** कहलाता है।\n\nक्या आप इसका कोई विशेष उदाहरण हल करना चाहते हैं या इसका कोई और प्रश्न है? मैं आपकी मदद करूँगा!"
+  },
+  {
+   "type": "done",
+   "language": "hindi",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "अंतर की गणना करते समय क्या गलती हो सकती है?",
+    "कृपया समांतर श्रेढ़ी के सूत्रों को समझाएं।",
+    "कृपया समांतर श्रेढ़ी के अगले विषयों के बारे में बताएं।"
+   ]
+  }
+ ],
+ "अंतर की गणना करते समय क्या गलती हो सकती है?|explain||समांतर श्रेढ़ी क्या है?": [
+  {
+   "type": "text",
+   "text": "नमस्ते! आपने एक बहुत ही महत्वपूर्ण और व्यावहारिक प्रश्न पूछा है। गणित में अक्सर छोटी गलतियाँ बड़ी समस्याओं का कारण बनती हैं, खासकर जब हम **समांतर श्रेढ़ी (AP)** में 'अंतर' ($d$) की गणना करते हैं।\n\nयहाँ कुछ मुख्य गलतियाँ दी गई हैं जो छात्र अक्सर करते हैं:\n\n### 1. गलत क्रम में संख्याएं घटाना (सबसे आम गलती)\nसमांतर श्रेढ़ी में अंतर निकालने का नियम है: **अगली संख्या - पिछली संख्या**।\nअक्सर छात्र यह भूल जाते हैं कि कौन से संख्या को घटाना है।\n\n*   **सही तरीका:** $d = a_{n} - a_{n-1}$ (अगली संख्या - पिछली संख्या)\n*   **गलती:** $d = a_{n-1} - a_{n}$ (पिछली संख्या - अगली संख्या)\n\n**उदाहरण:**\nश्रेढ़ी: 5, 9, 13, 17\n*   सही गणना: $9 - 5 = 4$\n*   गलत गणना: $5 - 9 = -4$ (यह गलत है क्योंकि यहाँ संख्या बढ़ रही हैं, इसलिए अंतर धनात्मक होना चाहिए)।\n\n### 2. गलत संख्याओं का चयन करना\nकभी-कभी छात्र श्रेढ़ी के बीच में किसी भी दो संख्याओं को लेते हैं, लेकिन उनका अंतर नहीं निकालते। हमेशा **लगातार (consecutive)** दो संख्याओं का ही अंतर निकालना चाहिए।\n\n**उदाहरण:**\nश्रेढ़ी: 2, 5, 8, 11\n*   गलती: 8 और 11 का अंतर निकालना (जो कि 3 है, लेकिन सही अंतर 3 नहीं है)।\n*   सही तरीका: 5 और 2 का अंतर निकालना ($5 - 2 = 3$)।\n\n### 3. धनात्मक और ऋणात्मक संख्याओं में चिह्न (Sign) भूलना\nजब श्रेढ़ी में ऋणात्मक संख्याएं हों, तो चिह्नों को ध्यान से लिखना जरूरी है।\n\n**उदाहरण:**\nश्रेढ़ी: -3, 1, 5, 9\n*   गणना: $1 - (-3)$\n*   गलती: $1 - 3 = -2$ (यहाँ ऋणात्मक चिह्न को छोड़ दिया गया)।\n*   सही गणना: $1 + 3 = 4$।\n\n### 4. एक ही संख्या को दो बार घटाना\nकभी-कभी छात्र श्रेढ़ी की पहली और अंतिम संख्या को लेकर अंतर निकालने की कोशिश करते हैं, जबकि उन्हें लगातार दो संख्याओं का अंतर चाहिए।\n\n**उदाहरण:**\nश्रेढ़ी: 10, 15, 20, 25\n*   गलती: $25 - 10 = 15$ (यह पूरा अंतर है, न कि एक चरण का अंतर)।\n*   सही तरीका: $15 - 10 = 5$ या $20 - 15 = 5$।\n\n### 5. गलत संकेतन (Notation) का उपयोग करना\nसूत्र में $d$ का उपयोग करते समय गलत चिह्न लगाना।\n*   सूत्र: $d = a_{n} - a_{n-1}$\n*   गलती: $d = a_{n-1} - a_{n}$\n\n---\n\n**सही तरीका क्या है?**\n1.  श्रेढ़ी में **किसी भी दो लगातार संख्याओं** का चयन करें।\n2.  **बड़ी संख्या (अगली)** को **छोटी संख्या (पिछली)** से घटाएं।\n3.  यदि संख्या बढ़ रही है तो अंतर धनात्मक ($+$) होगा, और यदि संख्या घट रही है तो अंतर ऋणात्मक ($-$) होगा।\n\n**उदाहरण:**\nश्रेढ़ी: 10, 7, 4, 1\n*   गणना: $7 - 10 = -3$\n*   यहाँ अंतर $d = -3$ है।\n\nक्या आप किसी विशिष्ट प्रश्न को हल कर रहे हैं जिसमें आपको अंतर निकालना पड़ रहा है? मैं आपको उसका हल चरण-दर-चरण दिखा सकता हूँ।"
+  },
+  {
+   "type": "done",
+   "language": "hindi",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "क्या समानुपाती श्रेढ़ी (GP) में अंतर की गणना कैसे होती है?",
+    "क्या समानुपाती श्रेढ़ी (GP) की परिभाषा और सूत्र समझाएं?",
+    "क्या समानुपाती श्रेढ़ी में पहली और अंतिम पद ज्ञात करने का तरीका बताएं?"
+   ]
+  }
+ ],
+ "ओम का नियम क्या है?|explain||": [
+  {
+   "type": "text",
+   "text": "नमस्ते! मैं आपका **आसाan** हूँ, आपके NCERT कक्षा 10 के गणित और विज्ञान के लिए।\n\nआपने पूछा है कि **ओम का नियम** क्या है। चूँकि आपने हिंदी में पूछा है, मैं आपको हिंदी में समझाऊंगा।\n\n**ओम का नियम (Ohm's Law)** विद्युत (विद्युत धारा) के बारे में सबसे महत्वपूर्ण नियम है। इसे सरल शब्दों में इस प्रकार समझा जा सकता है:\n\n> **ओम का नियम कहता है कि किसी चालक (conductor) के माध्यम से बहने वाली विद्युत धारा (Current) उस चालक के विभव अंतर (Voltage) के समानुपाती होती है, जबकि उसका प्रतिरोध (Resistance) स्थिर रहता है।**\n\nइसे गणितीय रूप में इस प्रकार लिखा जाता है:\n\n$$V = I \\times R$$\n\nजहाँ:\n*   **V** = विभव अंतर (Voltage) - यह चालक के दो सिरों के बीच का विभव अंतर है।\n*   **I** = विद्युत धारा (Current) - यह चालक के माध्यम से बहने वाली इलेक्ट्रॉनों की दर है।\n*   **R** = प्रतिरोध (Resistance) - यह चालक के द्वारा विद्युत धारा के प्रवाह को कितना रोका जा रहा है, वह मापता है।\n\n**सरल उदाहरण:**\nमान लीजिए आपके पास एक लोहे की तार है जिसका प्रतिरोध (R) 10 ओम है।\n1.  अगर आप उस तार के सिरों के बीच **10 वोल्ट** का विभव अंतर (V) लगाते हैं, तो धारा (I) कितनी होगी?\n    *   सूत्र: $I = \\frac{V}{R}$\n    *   गणना: $I = \\frac{10}{10} = 1$\n    *   उत्तर: धारा **1 एम्पियर** बहती है।\n\n2.  अगर आप विभव अंतर को **20 वोल्ट** तक बढ़ाते हैं, तो धारा कितनी होगी?\n    *   गणना: $I = \\frac{20}{10} = 2$\n    *   उत्तर: धारा **2 एम्पियर** बहती है।\n\nआप देख सकते हैं कि जब विभव अंतर (V) बढ़ा, तो धारा (I) भी बढ़ी। यही ओम का नियम है।\n\nक्या आप इस नियम का कोई प्रश्न हल करना चाहते हैं या इसका कोई अन्य हिस्सा समझना चाहते हैं?"
+  },
+  {
+   "type": "done",
+   "language": "hindi",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "ओम के नियम का गणितीय व्युत्पत्ति कैसे समझाएं?",
+    "विद्युत शक्ति और ऊर्जा के बीच क्या संबंध है?",
+    "प्रतिरोध को कम करने के लिए क्या उपाय हैं?"
+   ]
+  }
+ ],
+ "Find the sum of the first 20 terms of 3, 7, 11, …|exam|5|Find the sum of the first 20 terms of 3, 7, 11, …": [
+  {
+   "type": "text",
+   "text": "Hello! I am Aasaan, your Maths tutor. I see you are preparing for a **Tamil Nadu State Board exam** (5 marks question). Let's solve this step-by-step clearly so you can write it down easily for your answer sheet.\n\nThe question asks for the **sum of the first 20 terms** of the sequence: **3, 7, 11, …**\n\nThis is an **Arithmetic Progression (A.P.)**. Here is the step-by-step solution:\n\n**Step 1: Identify the given values.**\n*   The first term ($a$) is **3**.\n*   The common difference ($d$) is found by subtracting the first term from the second term: $7 - 3 = 4$. So, $d = 4$.\n*   The number of terms ($n$) is **20**.\n\n**Step 2: Write down the Sum Formula.**\nThe formula for the sum of the first $n$ terms of an A.P. is:\n$$S_n = \\frac{n}{2} [2a + (n - 1)d]$$\n\n**Step 3: Substitute the values into the formula.**\n$$S_{20} = \\frac{20}{2} [2(3) + (20 - 1)4]$$\n\n**Step 4: Perform the calculations step-by-step.**\nFirst, simplify the fraction and the terms inside the brackets:\n$$S_{20} = 10 [6 + 19 \\times 4]$$\n\nNext, calculate the multiplication inside the bracket:\n$$S_{20} = 10 [6 + 76]$$\n\nNow, add the numbers inside the bracket:\n$$S_{20} = 10 [82]$$\n\nFinally, multiply by 10:\n$$S_{20} = 820$$\n\n**Final Answer:**\nThe sum of the first 20 terms is **820**.\n\nGood luck with your exam! You got this!"
+  },
+  {
+   "type": "done",
+   "language": "english",
+   "checks": []
+  },
+  {
+   "type": "next",
+   "steps": [
+    "Explain how to find the nth term instead of the sum.",
+    "What is the next topic after sum of an A.P.?",
+    "How do I avoid forgetting to multiply by n/2?"
+   ]
+  }
+ ]
+}

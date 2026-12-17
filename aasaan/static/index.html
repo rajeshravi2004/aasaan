@@ -57,6 +57,8 @@
   .welcome { padding: 6vh 0 0 76px; }
   .welcome h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; font-weight: 700; }
   .welcome p { color: var(--muted); margin: 0 0 22px; max-width: 56ch; }
+  .demo-note { background: var(--paper); border-left: 3px solid var(--pen); padding: 10px 14px; border-radius: 4px; color: var(--ink) !important; }
+  .demo-note a { color: var(--pen); }
   .starters { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
   .starters button { text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
                      padding: 12px 14px; cursor: pointer; line-height: 1.45; }
@@ -184,6 +186,7 @@
     <section class="welcome" id="welcome">
       <h1 data-t="welcome"></h1>
       <p data-t="welcomeSub"></p>
+      <p class="demo-note" id="demoNote" hidden><span data-t="demoNote"></span> <a href="https://github.com/rajeshravi2004/aasaan" target="_blank" rel="noopener">github.com/rajeshravi2004/aasaan</a></p>
       <div class="starters" id="starters"></div>
     </section>
   </div>
@@ -229,6 +232,9 @@ const TEXT = {
     allOk: n => `${n} calculation${n > 1 ? "s" : ""} re-checked, all correct`,
     someBad: n => `${n} calculation${n > 1 ? "s" : ""} look wrong (marked ✗)`,
     copy: "Copy answer", copied: "Copied", stopped: "Stopped.",
+    passageHidden: "When Aasaan runs on your computer, the passage from your textbook appears here.",
+    demoStatus: "Recorded demo", demoNote: "This online demo replays answers recorded on a laptop from the base model (Qwen3.5-4B), before Aasaan's fine-tuning, so try the example questions and their “Learn next” options. Tamil answers come with the fine-tuned model: the base model still uses the wrong Tamil textbook terms. To ask your own questions, run Aasaan on your computer:",
+    demoOnly: "This online demo can only replay recorded answers: try an example question or a “Learn next” option. To ask anything, run Aasaan on your computer (github.com/rajeshravi2004/aasaan).",
     noModel: "The model isn't running. Double-click tools\\start-model.bat, wait for “server is listening”, then ask again.",
   },
   tamil: {
@@ -246,6 +252,9 @@ const TEXT = {
     allOk: n => `${n} கணக்கீடுகளும் சரிபார்க்கப்பட்டன, அனைத்தும் சரி`,
     someBad: n => `${n} கணக்கீடு(கள்) தவறாகத் தெரிகிறது (✗ பார்க்கவும்)`,
     copy: "விடையை நகலெடு", copied: "நகலெடுக்கப்பட்டது", stopped: "நிறுத்தப்பட்டது.",
+    passageHidden: "ஆசான் உங்கள் கணினியில் இயங்கும்போது, உங்கள் பாடநூலின் பகுதி இங்கே தோன்றும்.",
+    demoStatus: "பதிவு செய்யப்பட்ட முன்னோட்டம்", demoNote: "இந்த இணைய முன்னோட்டம், பயிற்சிக்கு முந்தைய அடிப்படை மாதிரியின் (Qwen3.5-4B) பதிவு செய்யப்பட்ட ஆங்கில, இந்தி விடைகளைக் காட்டுகிறது. அடிப்படை மாதிரி இன்னும் தவறான தமிழ்ப் பாடநூல் சொற்களைப் பயன்படுத்துவதால், தமிழ் விடைகள் பயிற்சி பெற்ற ஆசானுடன் வரும். உங்கள் சொந்தக் கேள்விகளைக் கேட்க, உங்கள் கணினியில் இயக்குங்கள்:",
+    demoOnly: "இந்த இணைய முன்னோட்டம் பதிவு செய்யப்பட்ட விடைகளை மட்டுமே காட்டும்: எடுத்துக்காட்டுக் கேள்வியையோ “அடுத்து கற்க” தேர்வையோ முயலுங்கள். எதையும் கேட்க, ஆசானை உங்கள் கணினியில் இயக்குங்கள் (github.com/rajeshravi2004/aasaan).",
     noModel: "மாதிரி இயங்கவில்லை. tools\\start-model.bat-ஐ இருமுறை சொடுக்கி, “server is listening” வந்ததும் மீண்டும் கேளுங்கள்.",
   },
   hindi: {
@@ -263,6 +272,9 @@ const TEXT = {
     allOk: n => `सभी ${n} गणनाएँ दोबारा जाँची गईं, सब सही`,
     someBad: n => `${n} गणना(एँ) गलत लगती हैं (✗ देखें)`,
     copy: "उत्तर कॉपी करें", copied: "कॉपी हो गया", stopped: "रोका गया।",
+    passageHidden: "जब आसान आपके कंप्यूटर पर चलता है, तो आपकी पाठ्यपुस्तक का अंश यहाँ दिखता है।",
+    demoStatus: "रिकॉर्ड किया गया डेमो", demoNote: "यह ऑनलाइन डेमो आसान की फ़ाइन-ट्यूनिंग से पहले के बेस मॉडल (Qwen3.5-4B) के, लैपटॉप पर रिकॉर्ड किए गए उत्तर दिखाता है। उदाहरण प्रश्न और उनके “आगे सीखें” विकल्प आज़माएँ। अपने प्रश्न पूछने के लिए आसान को अपने कंप्यूटर पर चलाएँ:",
+    demoOnly: "यह ऑनलाइन डेमो केवल रिकॉर्ड किए गए उत्तर दिखा सकता है: कोई उदाहरण प्रश्न या “आगे सीखें” विकल्प आज़माएँ। कुछ भी पूछने के लिए आसान को अपने कंप्यूटर पर चलाएँ (github.com/rajeshravi2004/aasaan).",
     noModel: "मॉडल नहीं चल रहा। tools\\start-model.bat पर डबल-क्लिक करें, “server is listening” दिखने पर फिर पूछें।",
   },
 };
@@ -284,7 +296,7 @@ const STARTERS = {
             "कॉपर सल्फेट विलयन में जिंक डालने पर क्या होता है?", "4 Ω और 6 Ω के प्रतिरोधक 10 V के स्रोत से श्रेणीक्रम में जुड़े हैं। धारा ज्ञात कीजिए।"],
   },
 };
-const STORE = "aasaan.conversation.v1";
+const STORE = window.AASAAN_DEMO ? "aasaan.demo.v1" : "aasaan.conversation.v1";
 const $ = id => document.getElementById(id);
 const state = { info: null, mode: "explain", busy: false, controller: null, ready: false, turns: [] };
 
@@ -312,7 +324,10 @@ function fillMarks() {
     .map(m => option(m, `${m} ${t("marks")}`, String(m) === current)));
 }
 function fillStarters() {
-  const lang = uiLanguage(), list = STARTERS[$("subject").value][lang] || STARTERS[$("subject").value].english;
+  const lang = uiLanguage(), all = STARTERS[$("subject").value];
+  const recorded = q => !DEMO || DEMO.answers[`${q}|explain||`];  // the demo offers only what it can replay
+  let list = (all[lang] || all.english).filter(recorded);
+  if (!list.length) list = all.english.filter(recorded);
   $("starters").replaceChildren(...list.map(q => {
     const b = document.createElement("button"); b.type = "button"; b.textContent = q;
     b.onclick = () => send({ question: q, mode: "explain" }); return b;
@@ -329,7 +344,7 @@ function applyText() {
 function setStatus(ready) {
   state.ready = ready;
   $("dot").classList.toggle("ready", ready);
-  $("status").textContent = ready ? t("ready") : t("offline");
+  $("status").textContent = DEMO ? t("demoStatus") : ready ? t("ready") : t("offline");
   $("notice").hidden = ready; $("notice").textContent = t("noModel");
 }
 function setMode(next) {
@@ -492,7 +507,7 @@ function paint(turn, el) {
     d.innerHTML = `<summary></summary><p></p>`;
     const p = turn.passage;
     d.querySelector("summary").textContent = `${tr(lang, "fromBook")}: ${p.unit}. ${p.unit_name}, ${tr(lang, "page")} ${p.page}`;
-    d.querySelector("p").textContent = p.text;
+    d.querySelector("p").textContent = p.text || tr(lang, "passageHidden");
     slot.append(d);
   }
 
@@ -525,6 +540,44 @@ function save() {
   try { localStorage.setItem(STORE, JSON.stringify(keep)); } catch {}
 }
 
+// Events for one question from the local app: passage, text pieces, done (checks), next (suggestions).
+async function* liveEvents(request, signal) {
+  const response = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+                                             signal, body: JSON.stringify(request) });
+  if (!response.ok) throw new Error((await response.json()).error || response.statusText);
+  const reader = response.body.getReader(), decoder = new TextDecoder();
+  let buffer = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) return;
+    buffer += decoder.decode(value, { stream: true });
+    const chunks = buffer.split("\n\n"); buffer = chunks.pop();
+    for (const raw of chunks) if (raw.startsWith("data:")) yield JSON.parse(raw.slice(5));
+  }
+}
+
+// The hosted demo has no model. It replays answers recorded from the real app (see demo/), keyed by
+// the question, the mode and the question before it, and says so for anything else.
+const DEMO = window.AASAAN_DEMO || null;
+function demoKey(r) {
+  return [r.question.trim(), r.mode, r.marks || "", r.history.length ? r.history.at(-1).question.trim() : ""].join("|");
+}
+async function* demoEvents(request, signal) {
+  const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const recorded = DEMO.answers[demoKey(request)];
+  if (!recorded) { await pause(300); yield { type: "error", error: t("demoOnly") }; return; }
+  await pause(500);
+  for (const event of recorded) {
+    if (signal.aborted) throw new DOMException("Stopped", "AbortError");
+    if (event.type !== "text") { if (event.type === "next") await pause(700); yield event; continue; }
+    for (let i = 0; i < event.text.length; i += 8) {  // type it out at a readable pace
+      if (signal.aborted) throw new DOMException("Stopped", "AbortError");
+      await pause(14);
+      yield { type: "text", text: event.text.slice(i, i + 8) };
+    }
+  }
+}
+
 async function send({ question, mode = "explain", marks = null, working = null, kind = null, board, subject }) {
   question = (question || "").trim();
   if (!question || state.busy) return;
@@ -539,31 +592,18 @@ async function send({ question, mode = "explain", marks = null, working = null, 
   setBusy(true);
   state.controller = new AbortController();
   try {
-    const response = await fetch("/api/ask", {
-      method: "POST", headers: { "Content-Type": "application/json" }, signal: state.controller.signal,
-      body: JSON.stringify({ question, board, subject, unit: $("unit").value || null, language: $("language").value || null,
-        mode, marks, student_answer: working, use_textbook: $("textbook").checked, history }),
-    });
-    if (!response.ok) throw new Error((await response.json()).error || response.statusText);
-    const reader = response.body.getReader(), decoder = new TextDecoder();
-    let buffer = "";
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-      const events = buffer.split("\n\n"); buffer = events.pop();
-      for (const raw of events) {
-        if (!raw.startsWith("data:")) continue;
-        const event = JSON.parse(raw.slice(5));
-        if (event.type === "passage") turn.passage = event;
-        else if (event.type === "text") turn.text += event.text;
-        else if (event.type === "done") { turn.checks = event.checks; turn.lang = event.language; turn.status = "suggesting"; }
-        else if (event.type === "next") turn.steps = event.steps;
-        else if (event.type === "error") throw new Error(event.error);
-        const nearBottom = $("thread").scrollHeight - $("thread").scrollTop - $("thread").clientHeight < 120;
-        paint(turn, turn.el);
-        if (nearBottom) scrollDown();
-      }
+    const request = { question, board, subject, unit: $("unit").value || null, language: $("language").value || null,
+                      mode, marks, student_answer: working, use_textbook: $("textbook").checked, history };
+    const source = DEMO ? demoEvents(request, state.controller.signal) : liveEvents(request, state.controller.signal);
+    for await (const event of source) {
+      if (event.type === "passage") turn.passage = event;
+      else if (event.type === "text") turn.text += event.text;
+      else if (event.type === "done") { turn.checks = event.checks; turn.lang = event.language; turn.status = "suggesting"; }
+      else if (event.type === "next") turn.steps = event.steps;
+      else if (event.type === "error") throw new Error(event.error);
+      const nearBottom = $("thread").scrollHeight - $("thread").scrollTop - $("thread").clientHeight < 120;
+      paint(turn, turn.el);
+      if (nearBottom) scrollDown();
     }
     turn.status = turn.text ? "done" : "error";
   } catch (err) {
@@ -611,7 +651,8 @@ async function checkHealth() {
   try { setStatus((await (await fetch("/api/health")).json()).model_ready); } catch { setStatus(false); }
 }
 async function start() {
-  state.info = await (await fetch("/api/info")).json();
+  state.info = DEMO ? DEMO.info : await (await fetch("/api/info")).json();
+  $("demoNote").hidden = !DEMO;
   for (const [key, b] of Object.entries(state.info.curriculum)) $("board").append(option(key, b.name));
   setMode("explain");
   applyText();
@@ -630,7 +671,7 @@ async function start() {
   }
   restore();
   $("question").focus();
-  setInterval(checkHealth, 15000);
+  if (!DEMO) setInterval(checkHealth, 15000);
 }
 start();
 </script>
