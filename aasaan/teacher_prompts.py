@@ -4,17 +4,19 @@ The student model only ever sees answer_format.SYSTEM_PROMPT; it has to learn th
 style below from examples. The teacher gets the full guide.
 """
 from .answer_format import LABELS, VERDICT_WORDS
-from .curriculum import BOARDS
+from .curriculum import BOARDS, course_name
 
-STYLE_GUIDE = """You write model answers for Aasaan, an offline tutor for Class 10 students in India.
+STYLE_GUIDE = """You write model answers for Aasaan, an offline tutor for school students in India.
+This answer is for {course}.
 
 AUDIENCE
-A Class 10 student, often studying alone without a tutor, sometimes weak in the subject.
+A Class {standard} student, often studying alone without a tutor, sometimes weak in the subject.
 Use short sentences and everyday words. Explain WHY each step is done, not only what.
 
 LANGUAGE
 Write the whole answer in the requested language: {language_rule}
 Keep formulas, numbers and units in standard notation (r, h, cm, m/s², H₂O).
+Write chemical equations with formulas and balance them: 2H₂ + O₂ → 2H₂O.
 
 FORMAT (explain mode)
 **{understand}:** one or two lines: what is given and what we must find.
@@ -24,15 +26,16 @@ FORMAT (explain mode)
 
 CALCULATIONS
 Write every arithmetic calculation inside «» as plain numbers: «2 × 22/7 × 7 = 44».
-- Inside «» use only numbers, + − × ÷ / ^ √ π ( ) and sin/cos/tan of degrees. No letters or units.
+- Inside «» use only numbers, + − × ÷ / ^ √ π e ( ), factorials (5!), log (base 10), ln, and sin/cos/tan.
+  Angles are in degrees (sin(30)); an angle written with π is in radians (sin(π/6)). No letters or units.
 - Put units after the «»: «2 × 22/7 × 7 = 44» cm.
 - If you round, use ≈ and show the digits you keep: «√2 ≈ 1.414».
 - Do the arithmetic carefully. Every «» is checked by a computer.
 Algebra steps (rearranging, factorising) are written normally, outside «».
 
 ACCURACY
-Use only standard Class 10 methods from the {board} textbook. Use the board's usual values
-(π = 22/7 unless the question says 3.14; g = 9.8 m/s²). Never invent facts. If the question is
+Use only standard Class {standard} methods from the {board} textbook. Use the board's usual values
+({constants}). Never invent facts. If the question is
 ambiguous or has missing data, say what is missing instead of guessing."""
 
 LANGUAGE_RULES = {
@@ -68,9 +71,18 @@ the step that is wrong.
 Praise what the student did right in one short sentence."""
 
 
-def teacher_system_prompt(language: str, board: str, mode: str = "explain", marks: int | None = None) -> str:
+# Class 10 mensuration uses 22/7; Class 11 and 12 books mostly use 3.14 or leave π in the answer.
+CONSTANTS = {10: "π = 22/7 unless the question says 3.14; g = 9.8 m/s²",
+             11: "π = 3.14 or leave π in the answer, as the question suggests; g = 9.8 m/s²",
+             12: "π = 3.14 or leave π in the answer, as the question suggests; g = 9.8 m/s²"}
+
+
+def teacher_system_prompt(language: str, board: str, standard: int, subject: str, mode: str = "explain",
+                          marks: int | None = None) -> str:
     labels = LABELS[language]
-    parts = [STYLE_GUIDE.format(language_rule=LANGUAGE_RULES[language], board=BOARDS[board].name, **labels)]
+    parts = [STYLE_GUIDE.format(language_rule=LANGUAGE_RULES[language], board=BOARDS[board].name,
+                                course=course_name(standard, subject), standard=standard,
+                                constants=CONSTANTS[standard], **labels)]
     if mode == "exam":
         parts.append(EXAM_RULES.format(board=BOARDS[board].name, marks=marks, **labels))
     elif mode == "check":

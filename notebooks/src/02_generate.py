@@ -1,9 +1,9 @@
 # %% [markdown]
 # # Aasaan: teacher writes the training data
 #
-# The teacher model (chosen in the pilot) writes Class 10 Maths and Science questions for every
-# syllabus topic, in Tamil, Hindi and English, then answers each one in explain, exam or
-# check mode. Code checks every answer:
+# The teacher model (chosen in the pilot) writes questions for every syllabus topic of Class 10 Maths
+# and Science and Class 11 and 12 Maths, Physics and Chemistry, in Tamil, Hindi and English, then
+# answers each one in explain, exam or check mode. Code checks every answer:
 # - every «» calculation is recomputed,
 # - numerical final answers must match the answer written with the question,
 # - the answer must be in the right language and format,
@@ -11,21 +11,27 @@
 #
 # Rejected answers get one retry, then are kept aside with the reasons.
 #
-# **Settings:** Accelerator = GPU T4 x2, Internet = on.
-# **Long runs:** the notebook stops itself before Kaggle's 12-hour limit. To continue, attach this
-# notebook's output as an input dataset, set `PREVIOUS` below to its folder, and run again: finished
-# work is skipped.
-# Output: `/kaggle/working/generated/` (questions, extras, examples, rejected, summary).
+# **Google Colab (free):** Runtime → Change runtime type → **T4 GPU** → Save, then
+# Runtime → **Run all**, and allow access to Google Drive when asked. Everything is saved in
+# `My Drive/aasaan/generated/` as it is written. This needs many sessions: each time one stops,
+# run all again and it continues where it stopped.
+#
+# **Kaggle:** Accelerator = GPU T4 x2, Internet = on. The notebook stops itself before the
+# 12-hour limit. To continue, attach this notebook's output as an input dataset, set `PREVIOUS`
+# below to its folder, and run again.
+#
+# **First run:** set `TRIAL_REQUESTS = 5` for a quick check, which saves to its own folder.
+# Output: questions, extras, examples, rejected, summary.
 
 # %%
+USE_DRIVE = True     # Colab only: save to Google Drive so a disconnect loses nothing
 TEACHER = dict(name="gemma-4-26b-a4b", repo="google/gemma-4-26B-A4B-it-qat-q4_0-gguf",
                file="gemma-4-26B_q4_0-it.gguf")
-SCALE = 1.0          # 1.0 = about 4,900 questions; use e.g. 0.1 for a short trial
+SCALE = 1.0          # 1.0 = about 13,500 questions (4,900 Class 10, 8,600 Class 11-12); e.g. 0.1 for a trial
 TRIAL_REQUESTS = 0   # >0: only this many question requests (a quick end-to-end check)
 SHARD, SHARDS = 0, 1
-PREVIOUS = ""        # e.g. "/kaggle/input/aasaan-generated-part-1/generated"
+PREVIOUS = ""        # Kaggle only, e.g. "/kaggle/input/aasaan-generated-part-1/generated"
 TIME_LIMIT_HOURS = 10.5
-PARALLEL = 8
 
 # %%
 !nvidia-smi --query-gpu=name,memory.total --format=csv
@@ -36,19 +42,22 @@ PARALLEL = 8
 import json, os, random, shutil, time
 from huggingface_hub import hf_hub_download
 
-from aasaan import generation as gen
+from aasaan import generation as gen, runtime
 from aasaan.pipeline import Generator
-from aasaan.serving import Server, build_llama_cpp
+from aasaan.serving import Server, get_llama_server
 
-OUT = "/kaggle/working/generated"
+WORK = runtime.work_dir("" if not TRIAL_REQUESTS else "trial", USE_DRIVE)
+OUT = f"{WORK}/generated"
+PARALLEL = 8 if runtime.gpu_count() >= 2 else 4
+print(f"{runtime.platform()}, {runtime.gpu_count()} GPU(s), results in {OUT}")
 if PREVIOUS and not os.path.exists(OUT):
     shutil.copytree(PREVIOUS, OUT)
     print("continuing from", PREVIOUS)
 
 started = time.time()
-LLAMA_SERVER = build_llama_cpp()
+LLAMA_SERVER = get_llama_server()
 model_path = hf_hub_download(TEACHER["repo"], TEACHER["file"], local_dir="/tmp/models")
-server = Server(LLAMA_SERVER, model_path, parallel=PARALLEL, log_path="/kaggle/working/server.log").start()
+server = Server(LLAMA_SERVER, model_path, parallel=PARALLEL, log_path=f"{WORK}/server.log").start(timeout=1800)
 print(f"teacher ready after {(time.time() - started) / 60:.1f} min")
 
 # %%

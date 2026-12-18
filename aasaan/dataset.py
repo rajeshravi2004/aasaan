@@ -54,7 +54,7 @@ def training_record(row: dict) -> dict:
     task = to_task(row)
     q = task.question
     return dict(messages=chat_messages(task.request(), row["answer"]),
-                meta=dict(id=row["id"], question_id=q.id, board=q.board, subject=q.subject, unit=q.unit,
+                meta=dict(id=row["id"], question_id=q.id, board=q.board, standard=q.standard, subject=q.subject, unit=q.unit,
                           topic=q.topic, language=q.language, mode=row["mode"], kind=q.kind,
                           plain_prompt=task.plain_prompt, textbook=bool(task.textbook), teacher=row.get("teacher")))
 
@@ -88,7 +88,7 @@ def near_duplicates(questions: list[Question]) -> set[str]:
     """Ids of questions that repeat an earlier one (compared within language and topic)."""
     groups = defaultdict(list)
     for q in questions:
-        groups[(q.language, q.board, q.subject, q.unit, q.topic)].append(q)
+        groups[(q.language, q.board, q.standard, q.subject, q.unit, q.topic)].append(q)
     dropped = set()
     for group in groups.values():
         kept = []
@@ -117,12 +117,12 @@ def leaks(questions: list[Question], testset: list[dict]) -> dict[str, str]:
     """
     by_unit = defaultdict(list)
     for item in testset:
-        by_unit[(item["board"], item["subject"], item["unit"])].append(
+        by_unit[(item["board"], item["standard"], item["subject"], item["unit"])].append(
             (item["id"], shingles(item["question"]), number_signature(item["question"])))
     found = {}
     for q in questions:
         grams, numbers = shingles(q.text), number_signature(q.text)
-        for test_id, test_grams, test_numbers in by_unit[(q.board, q.subject, q.unit)]:
+        for test_id, test_grams, test_numbers in by_unit[(q.board, q.standard, q.subject, q.unit)]:
             same_words = q.language == "english" and jaccard(grams, test_grams) >= 0.5
             shared = test_numbers & numbers
             same_numbers = distinctive(shared) and len(shared) >= SHARED_SHARE * len(test_numbers)
@@ -171,7 +171,7 @@ def build(dirs: list[str], out_dir: str, testset_dir: str = "data/private/testse
             split = split_of(qid)
             files[split].write(json.dumps(record, ensure_ascii=False) + "\n")
             meta = record["meta"]
-            counts[(split, meta["language"], meta["subject"], meta["mode"])] += 1
+            counts[(split, meta["language"], f'{meta["standard"]}-{meta["subject"]}', meta["mode"])] += 1
     finally:
         for f in files.values():
             f.close()

@@ -11,10 +11,10 @@ from aasaan.textbook import Index, Passage
 from tests.test_serving import FakeServer
 
 PASSAGES = [
-    Passage("tn", "maths", 2, 69, "Sum to n terms of an arithmetic progression: the sum of the first n terms of an "
+    Passage("tn", 10, "maths", 2, 69, "Sum to n terms of an arithmetic progression: the sum of the first n terms of an "
             "arithmetic progression with first term a and common difference d is n/2 times twice a plus n minus "
             "one times d. Arithmetic series add the terms of a progression."),
-    Passage("tn", "maths", 6, 240, "Trigonometry heights and distances: the angle of elevation is the angle "
+    Passage("tn", 10, "maths", 6, 240, "Trigonometry heights and distances: the angle of elevation is the angle "
             "between the horizontal and the line of sight to an object above the eye."),
 ]
 
@@ -50,7 +50,9 @@ class AppTest(unittest.TestCase):
         self.assertIn("ஆசான்", self.get("/"))
         info = json.loads(self.get("/api/info"))
         self.assertTrue(info["model_ready"])
-        self.assertEqual(info["curriculum"]["tn"]["marks"]["maths"], [1, 2, 5, 8])
+        self.assertEqual(info["curriculum"]["tn"]["standards"]["10"]["maths"]["marks"], [1, 2, 5, 8])
+        self.assertEqual(list(info["curriculum"]["ncert"]["standards"]["12"]), ["maths", "physics", "chemistry"])
+        self.assertEqual(info["curriculum"]["ncert"]["standards"]["12"]["physics"]["marks"], [1, 2, 3, 4, 5])
 
     def test_tamil_question_streams_with_passage_and_checks(self):
         events = self.ask(question="3, 7, 11, ... என்ற கூட்டுத் தொடரின் முதல் 20 உறுப்புகளின் கூடுதல் என்ன?",
@@ -124,6 +126,18 @@ class AppTest(unittest.TestCase):
     def test_marks_must_be_the_boards(self):
         q = app.Question.from_json({"question": "x", "board": "ncert", "subject": "maths", "mode": "exam", "marks": 8})
         self.assertIsNone(q.marks)  # NCERT has no 8-mark questions
+
+    def test_class_and_subject_must_go_together(self):
+        q = app.Question.from_json({"question": "x", "board": "ncert", "standard": "12", "subject": "physics",
+                                    "mode": "exam", "marks": 4})
+        self.assertEqual((q.standard, q.subject, q.marks), (12, "physics", 4))
+        q = app.Question.from_json({"question": "x", "board": "tn", "standard": 12, "subject": "physics",
+                                    "mode": "exam", "marks": 4})
+        self.assertIsNone(q.marks)  # TN Higher Secondary has no 4-mark questions
+        q = app.Question.from_json({"question": "x", "standard": 10, "subject": "physics"})
+        self.assertEqual((q.standard, q.subject), (10, "maths"))  # Class 10 has Science, not Physics
+        q = app.Question.from_json({"question": "x", "standard": 9})
+        self.assertEqual(q.standard, 10)
 
 
 if __name__ == "__main__":

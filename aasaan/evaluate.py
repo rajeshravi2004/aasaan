@@ -14,7 +14,7 @@ from collections import defaultdict
 
 from . import calc, language
 from .answer_format import Request, chat_messages, final_answer, has_structure
-from .curriculum import BOARDS
+from .curriculum import BOARDS, course_name
 from .grading import number_signature_ok, numeric_correct
 
 OTHER_LANGUAGE = {"tn": "tamil", "ncert": "hindi"}
@@ -31,7 +31,8 @@ def question_text(item: dict, text: str | None = None) -> str:
 
 
 def request_for(item: dict, lang: str, question: str | None = None) -> Request:
-    return Request(question_text(item, question), mode="explain", language=lang, board=item["board"])
+    return Request(question_text(item, question), mode="explain", language=lang, board=item["board"],
+                   standard=item["standard"])
 
 
 def student_messages(item: dict, lang: str, question: str | None = None) -> list[dict]:
@@ -40,7 +41,7 @@ def student_messages(item: dict, lang: str, question: str | None = None) -> list
 
 # ------------------------------------------------------------------ translation
 
-TRANSLATE_PROMPT = """Translate this Class 10 {subject} exam question into {language_name}, the way a {board}
+TRANSLATE_PROMPT = """Translate this {course} exam question into {language_name}, the way a {board}
 textbook in {language_name} would write it. Use the standard school terms. Keep every number,
 unit symbol and formula exactly as written. Do not solve it.
 Return only JSON: {{"question": "...", "choices": [...]}} ("choices" only if the question has them).
@@ -50,7 +51,8 @@ Question: {question}{choices}"""
 
 def translate_messages(item: dict, lang: str) -> list[dict]:
     choices = ("\nChoices: " + json.dumps(item["choices"], ensure_ascii=False)) if item["kind"] == "mcq" else ""
-    content = TRANSLATE_PROMPT.format(subject=item["subject"], language_name=lang.capitalize(),
+    content = TRANSLATE_PROMPT.format(course=course_name(item["standard"], item["subject"]),
+                                      language_name=lang.capitalize(),
                                       board=BOARDS[item["board"]].name, question=item["question"], choices=choices)
     return [{"role": "user", "content": content}]
 
@@ -85,7 +87,7 @@ def mcq_letter(text: str) -> str | None:
     return None
 
 
-JUDGE_PROMPT = """You grade a Class 10 student's answer against the textbook's key points.
+JUDGE_PROMPT = """You grade a Class {standard} student's answer against the textbook's key points.
 Question: {question}
 Key points: {answer}
 Student's answer:
@@ -97,7 +99,8 @@ Return only JSON: {{"score": 0, "reason": "..."}}"""
 
 
 def judge_messages(item: dict, reply: str) -> list[dict]:
-    content = JUDGE_PROMPT.format(question=item["question"], answer=item["answer"], reply=reply[:4000])
+    content = JUDGE_PROMPT.format(standard=item["standard"], question=item["question"], answer=item["answer"],
+                                  reply=reply[:4000])
     return [{"role": "user", "content": content}]
 
 
@@ -109,7 +112,7 @@ def parse_judge(text: str) -> int | None:
 def grade(item: dict, lang: str, reply: str) -> dict:
     """Everything gradable without a judge."""
     row = dict(id=item["id"], source_id=item.get("source_id", item["id"]), board=item["board"],
-               subject=item["subject"], unit=item["unit"], kind=item["kind"], language=lang,
+               standard=item["standard"], subject=item["subject"], unit=item["unit"], kind=item["kind"], language=lang,
                in_language=language.is_in(reply, lang), structured=has_structure(reply, lang, "explain"),
                arithmetic_ok=calc.arithmetic_ok(reply), has_answer=final_answer(reply) is not None,
                length=len(reply))
@@ -123,7 +126,7 @@ def grade(item: dict, lang: str, reply: str) -> dict:
 
 
 def summarize(rows: list[dict]) -> dict:
-    """Accuracy by language x kind, and the quality rates, for one model."""
+    """Accuracy by language x kind and by course, and the quality rates, for one model."""
     def rate(items, key):
         values = [r[key] for r in items if r.get(key) is not None]
         return round(sum(map(bool, values)) / len(values), 3) if values else None
@@ -137,7 +140,12 @@ def summarize(rows: list[dict]) -> dict:
     table = {f"{lang}/{kind}": dict(n=len(items), correct=rate(items, "correct"),
                                     judge_mean=_mean([r.get("judge") for r in items]))
              for (lang, kind), items in sorted(groups.items())}
-    return dict(accuracy=table, in_language=rate(rows, "in_language"), structured=rate(rows, "structured"),
+    by_course = defaultdict(list)
+    for r in rows:
+        by_course[f"class {r['standard']} {r['subject']}"].append(r)
+    courses = {name: dict(n=len(items), correct=rate(items, "correct")) for name, items in sorted(by_course.items())}
+    return dict(accuracy=table, by_course=courses, in_language=rate(rows, "in_language"),
+                structured=rate(rows, "structured"),
                 arithmetic_ok=rate(rows, "arithmetic_ok"), has_answer=rate(rows, "has_answer"))
 
 

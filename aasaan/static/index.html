@@ -169,6 +169,7 @@
   <div class="brand"><b>ஆசான்</b><span>Aasaan</span></div>
   <div class="settings">
     <label><span class="sr" data-t="board"></span><select id="board"></select></label>
+    <label><span class="sr" data-t="standard"></span><select id="standard"></select></label>
     <label><span class="sr" data-t="subject"></span><select id="subject"></select></label>
     <label><span class="sr" data-t="unit"></span><select id="unit"></select></label>
     <label><span class="sr" data-t="language"></span>
@@ -218,11 +219,11 @@
 <script>
 const TEXT = {
   english: {
-    board: "Board", subject: "Subject", unit: "Unit", language: "Answer in", auto: "Answer in: same as question",
+    board: "Board", standard: "Class", classN: n => `Class ${n}`, subject: "Subject", unit: "Unit", language: "Answer in", auto: "Answer in: same as question",
     newChat: "New chat", welcome: "What are we studying today?",
     welcomeSub: "Ask in Tamil, Hindi or English. Aasaan explains step by step, re-checks every calculation and shows the page of your textbook it used.",
     explain: "Explain", exam: "Exam answer", check: "Check my working", marksLabel: "Marks", useBook: "Use my textbook",
-    ask: "Ask", stop: "Stop", anyUnit: "All units", maths: "Maths", science: "Science", marks: "marks",
+    ask: "Ask", stop: "Stop", anyUnit: "All units", maths: "Maths", science: "Science", physics: "Physics", chemistry: "Chemistry", marks: "marks",
     questionHint: "Type your question…", checkQuestionHint: "The question you solved…", workingHint: "Your working, step by step…",
     hint: "Enter to ask · Shift + Enter for a new line", ready: "Model ready", offline: "Model not running",
     fromBook: "From your textbook", page: "page", learnNext: "Learn next", finding: "Finding what to learn next…",
@@ -238,11 +239,11 @@ const TEXT = {
     noModel: "The model isn't running. Double-click tools\\start-model.bat, wait for “server is listening”, then ask again.",
   },
   tamil: {
-    board: "பாடத்திட்டம்", subject: "பாடம்", unit: "அலகு", language: "விடை மொழி", auto: "விடை மொழி: கேள்வியின் மொழி",
+    board: "பாடத்திட்டம்", standard: "வகுப்பு", classN: n => `${n}ஆம் வகுப்பு`, subject: "பாடம்", unit: "அலகு", language: "விடை மொழி", auto: "விடை மொழி: கேள்வியின் மொழி",
     newChat: "புதிய உரையாடல்", welcome: "இன்று என்ன படிக்கலாம்?",
     welcomeSub: "தமிழ், ஆங்கிலம் அல்லது இந்தியில் கேளுங்கள். ஆசான் படிப்படியாக விளக்கும், ஒவ்வொரு கணக்கீட்டையும் மீண்டும் சரிபார்க்கும், பயன்படுத்திய பாடநூல் பக்கத்தையும் காட்டும்.",
     explain: "விளக்கம்", exam: "தேர்வு விடை", check: "என் தீர்வைச் சரிபார்", marksLabel: "மதிப்பெண்", useBook: "என் பாடநூலைப் பயன்படுத்து",
-    ask: "கேள்", stop: "நிறுத்து", anyUnit: "எல்லா அலகுகளும்", maths: "கணிதம்", science: "அறிவியல்", marks: "மதிப்பெண்",
+    ask: "கேள்", stop: "நிறுத்து", anyUnit: "எல்லா அலகுகளும்", maths: "கணிதம்", science: "அறிவியல்", physics: "இயற்பியல்", chemistry: "வேதியியல்", marks: "மதிப்பெண்",
     questionHint: "உங்கள் கேள்வியைத் தட்டச்சு செய்யுங்கள்…", checkQuestionHint: "நீங்கள் தீர்த்த கேள்வி…", workingHint: "உங்கள் தீர்வு, படிப்படியாக…",
     hint: "கேட்க Enter · புதிய வரிக்கு Shift + Enter", ready: "தயார்", offline: "மாதிரி இயங்கவில்லை",
     fromBook: "உங்கள் பாடநூலில் இருந்து", page: "பக்கம்", learnNext: "அடுத்து கற்க", finding: "அடுத்து கற்க வேண்டியதைத் தேடுகிறது…",
@@ -258,11 +259,11 @@ const TEXT = {
     noModel: "மாதிரி இயங்கவில்லை. tools\\start-model.bat-ஐ இருமுறை சொடுக்கி, “server is listening” வந்ததும் மீண்டும் கேளுங்கள்.",
   },
   hindi: {
-    board: "बोर्ड", subject: "विषय", unit: "अध्याय", language: "उत्तर की भाषा", auto: "उत्तर की भाषा: प्रश्न जैसी",
+    board: "बोर्ड", standard: "कक्षा", classN: n => `कक्षा ${n}`, subject: "विषय", unit: "अध्याय", language: "उत्तर की भाषा", auto: "उत्तर की भाषा: प्रश्न जैसी",
     newChat: "नई बातचीत", welcome: "आज क्या पढ़ें?",
     welcomeSub: "हिंदी, अंग्रेज़ी या तमिल में पूछें। आसान चरण-दर-चरण समझाता है, हर गणना दोबारा जाँचता है और पाठ्यपुस्तक का वह पृष्ठ दिखाता है जिसका उपयोग किया।",
     explain: "समझाइए", exam: "परीक्षा उत्तर", check: "मेरा हल जाँचें", marksLabel: "अंक", useBook: "मेरी पाठ्यपुस्तक का उपयोग करें",
-    ask: "पूछें", stop: "रोकें", anyUnit: "सभी अध्याय", maths: "गणित", science: "विज्ञान", marks: "अंक",
+    ask: "पूछें", stop: "रोकें", anyUnit: "सभी अध्याय", maths: "गणित", science: "विज्ञान", physics: "भौतिकी", chemistry: "रसायन विज्ञान", marks: "अंक",
     questionHint: "अपना प्रश्न लिखें…", checkQuestionHint: "जो प्रश्न आपने हल किया…", workingHint: "आपका हल, चरण-दर-चरण…",
     hint: "पूछने के लिए Enter · नई पंक्ति के लिए Shift + Enter", ready: "तैयार", offline: "मॉडल नहीं चल रहा",
     fromBook: "आपकी पाठ्यपुस्तक से", page: "पृष्ठ", learnNext: "आगे सीखें", finding: "आगे क्या सीखें, ढूँढ रहे हैं…",
@@ -278,8 +279,9 @@ const TEXT = {
     noModel: "मॉडल नहीं चल रहा। tools\\start-model.bat पर डबल-क्लिक करें, “server is listening” दिखने पर फिर पूछें।",
   },
 };
+// Example questions per "class-subject".
 const STARTERS = {
-  maths: {
+  "10-maths": {
     english: ["What is an arithmetic progression?", "Find the sum of the first 20 terms of 3, 7, 11, …",
               "Prove that √2 is irrational.", "A tower's shadow is 20 m long when the sun is at 45°. How tall is the tower?"],
     tamil: ["கூட்டுத் தொடர்வரிசை என்றால் என்ன?", "3, 7, 11, … என்ற தொடர்வரிசையின் முதல் 20 உறுப்புகளின் கூடுதல் காண்க.",
@@ -287,13 +289,50 @@ const STARTERS = {
     hindi: ["समांतर श्रेढ़ी क्या है?", "3, 7, 11, … के पहले 20 पदों का योग ज्ञात कीजिए।",
             "सिद्ध कीजिए कि √2 एक अपरिमेय संख्या है।", "7 सेमी त्रिज्या वाले वृत्त का क्षेत्रफल ज्ञात कीजिए।"],
   },
-  science: {
+  "10-science": {
     english: ["What is Ohm's law?", "Why does a ray of light bend when it enters water?",
               "What happens when zinc is added to copper sulphate solution?", "Resistors of 4 Ω and 6 Ω are in series across 10 V. Find the current."],
     tamil: ["ஓம் விதி என்றால் என்ன?", "ஒளிக்கதிர் நீரில் நுழையும்போது ஏன் விலகுகிறது?",
             "காப்பர் சல்பேட் கரைசலில் துத்தநாகத்தைச் சேர்த்தால் என்ன நிகழும்?", "4 Ω, 6 Ω மின்தடையாக்கிகள் 10 V மின்கலத்துடன் தொடராக இணைக்கப்பட்டுள்ளன. மின்னோட்டத்தைக் காண்க."],
     hindi: ["ओम का नियम क्या है?", "प्रकाश की किरण पानी में प्रवेश करते समय क्यों मुड़ती है?",
             "कॉपर सल्फेट विलयन में जिंक डालने पर क्या होता है?", "4 Ω और 6 Ω के प्रतिरोधक 10 V के स्रोत से श्रेणीक्रम में जुड़े हैं। धारा ज्ञात कीजिए।"],
+  },
+  "11-maths": {
+    english: ["Find the number of ways to arrange the letters of the word APPLE.", "Find the derivative of x² sin x.",
+              "Find the distance of the point (3, 4) from the line 3x + 4y − 5 = 0."],
+    tamil: ["APPLE என்ற சொல்லின் எழுத்துகளை எத்தனை வழிகளில் வரிசைப்படுத்தலாம்?", "x² sin x-இன் வகைக்கெழுவைக் காண்க."],
+    hindi: ["APPLE शब्द के अक्षरों को कितने प्रकार से व्यवस्थित किया जा सकता है?", "x² sin x का अवकलज ज्ञात कीजिए।"],
+  },
+  "11-physics": {
+    english: ["A ball is thrown straight up at 20 m/s. How high does it go? (g = 10 m/s²)", "State Newton's second law of motion.",
+              "What is escape speed? Find it for the Earth."],
+    tamil: ["ஒரு பந்து 20 மீ/வி வேகத்தில் செங்குத்தாக மேல்நோக்கி எறியப்படுகிறது. அது அடையும் பெரும உயரம் என்ன? (g = 10 மீ/வி²)",
+            "நியூட்டனின் இரண்டாம் இயக்க விதியைக் கூறுக."],
+    hindi: ["एक गेंद 20 m/s के वेग से ऊर्ध्वाधर ऊपर फेंकी जाती है। वह अधिकतम कितनी ऊँचाई तक जाएगी? (g = 10 m/s²)",
+            "न्यूटन का गति का दूसरा नियम लिखिए।"],
+  },
+  "11-chemistry": {
+    english: ["How many moles are there in 8.8 g of CO₂? (C = 12, O = 16)", "What is hybridisation? Explain with methane.",
+              "State Le Chatelier's principle."],
+    tamil: ["8.8 கி CO₂-இல் எத்தனை மோல்கள் உள்ளன? (C = 12, O = 16)", "லீ சாட்லியர் கொள்கையைக் கூறுக."],
+    hindi: ["8.8 g CO₂ में कितने मोल हैं? (C = 12, O = 16)", "संकरण क्या है? मेथेन का उदाहरण देकर समझाइए।"],
+  },
+  "12-maths": {
+    english: ["Evaluate ∫₀¹ (3x² + 2x) dx.", "Find the inverse of the matrix [[2, 1], [5, 3]].", "Solve the differential equation dy/dx = 2xy."],
+    tamil: ["∫₀¹ (3x² + 2x) dx-இன் மதிப்பைக் காண்க.", "[[2, 1], [5, 3]] என்ற அணியின் நேர்மாறைக் காண்க."],
+    hindi: ["∫₀¹ (3x² + 2x) dx का मान ज्ञात कीजिए।", "आव्यूह [[2, 1], [5, 3]] का व्युत्क्रम ज्ञात कीजिए।"],
+  },
+  "12-physics": {
+    english: ["Capacitors of 2 μF and 3 μF are connected in series. Find the equivalent capacitance.",
+              "What is the photoelectric effect?", "State Lenz's law."],
+    tamil: ["2 μF, 3 μF மின்தேக்கிகள் தொடராக இணைக்கப்பட்டுள்ளன. தொகுபயன் மின்தேக்குத்திறனைக் காண்க.", "ஒளிமின் விளைவு என்றால் என்ன?"],
+    hindi: ["2 μF और 3 μF के संधारित्र श्रेणीक्रम में जुड़े हैं। तुल्य धारिता ज्ञात कीजिए।", "प्रकाश-विद्युत प्रभाव क्या है?"],
+  },
+  "12-chemistry": {
+    english: ["A first-order reaction has k = 0.0693 min⁻¹. Find its half-life.", "Distinguish between SN1 and SN2 reactions.",
+              "What is lanthanoid contraction?"],
+    tamil: ["SN1, SN2 வினைகளை வேறுபடுத்துக.", "லாந்தனைடு குறுக்கம் என்றால் என்ன?"],
+    hindi: ["प्रथम कोटि की अभिक्रिया का k = 0.0693 min⁻¹ है। इसकी अर्धायु ज्ञात कीजिए।", "SN1 और SN2 अभिक्रियाओं में अंतर लिखिए।"],
   },
 };
 const STORE = window.AASAAN_DEMO ? "aasaan.demo.v1" : "aasaan.conversation.v1";
@@ -308,23 +347,32 @@ function t(key) { return tr(uiLanguage(), key); }
 function option(value, label, selected) {
   const o = document.createElement("option"); o.value = value; o.textContent = label; o.selected = !!selected; return o;
 }
+function course(board, standard, subject) {
+  return state.info.curriculum[board]?.standards[String(standard)]?.[subject] || null;
+}
+function fillStandards() {
+  const current = $("standard").value || "10";
+  $("standard").replaceChildren(...Object.keys(state.info.curriculum[$("board").value].standards)
+    .map(n => option(n, t("classN")(n), n === current)));
+}
 function fillSubjects() {
-  const current = $("subject").value || "maths";
-  $("subject").replaceChildren(option("maths", t("maths"), current === "maths"), option("science", t("science"), current === "science"));
+  const subjects = Object.keys(state.info.curriculum[$("board").value].standards[$("standard").value]);
+  const current = subjects.includes($("subject").value) ? $("subject").value : subjects[0];
+  $("subject").replaceChildren(...subjects.map(s => option(s, t(s), s === current)));
 }
 function fillUnits() {
   const current = $("unit").value;
-  const units = state.info.curriculum[$("board").value].units[$("subject").value];
+  const units = course($("board").value, $("standard").value, $("subject").value).units;
   $("unit").replaceChildren(option("", t("anyUnit")), ...units.map(u => option(u.number, `${u.number}. ${u.name}`, String(u.number) === current)));
 }
-function boardMarks(board, subject) { return state.info.curriculum[board].marks[subject]; }
+function boardMarks(board, standard, subject) { return course(board, standard, subject)?.marks || []; }
 function fillMarks() {
   const current = $("marks").value;
-  $("marks").replaceChildren(...boardMarks($("board").value, $("subject").value)
+  $("marks").replaceChildren(...boardMarks($("board").value, $("standard").value, $("subject").value)
     .map(m => option(m, `${m} ${t("marks")}`, String(m) === current)));
 }
 function fillStarters() {
-  const lang = uiLanguage(), all = STARTERS[$("subject").value];
+  const lang = uiLanguage(), all = STARTERS[`${$("standard").value}-${$("subject").value}`] || { english: [] };
   const recorded = q => !DEMO || DEMO.answers[`${q}|explain||`];  // the demo offers only what it can replay
   let list = (all[lang] || all.english).filter(recorded);
   if (!list.length) list = all.english.filter(recorded);
@@ -339,7 +387,7 @@ function applyText() {
   if (state.mode === "check") $("question").placeholder = t("checkQuestionHint");
   document.documentElement.lang = { tamil: "ta", hindi: "hi" }[uiLanguage()] || "en";
   $("send").textContent = state.busy ? t("stop") : t("ask");
-  if (state.info) { fillSubjects(); fillUnits(); fillMarks(); fillStarters(); setStatus(state.ready); }
+  if (state.info) { fillStandards(); fillSubjects(); fillUnits(); fillMarks(); fillStarters(); setStatus(state.ready); }
 }
 function setStatus(ready) {
   state.ready = ready;
@@ -425,23 +473,24 @@ function plainText(text) {
 }
 
 /* ---------- one turn of the conversation ---------- */
-function examMarksFor(board, subject) {
-  const marks = boardMarks(board, subject).filter(m => m <= 5);
+function examMarksFor(board, standard, subject) {
+  const marks = boardMarks(board, standard, subject).filter(m => m <= 5);
   return marks.length ? Math.max(...marks) : null;
 }
 function nextChips(turn) {
   const lang = turn.lang || "english", chips = [];
-  for (const step of turn.steps || []) chips.push({ label: step, run: () => send({ question: step, mode: "explain", board: turn.board, subject: turn.subject }) });
+  const where = { board: turn.board, standard: turn.standard || 10, subject: turn.subject };
+  for (const step of turn.steps || []) chips.push({ label: step, run: () => send({ question: step, mode: "explain", ...where }) });
   if (turn.kind === "practice") {
     chips.push({ fixed: true, label: tr(lang, "solvePractice"), run: () => startChecking(turn) });
   } else if (turn.mode !== "check") {
     chips.push({ fixed: true, label: tr(lang, "practice"),
-                 run: () => send({ question: tr(lang, "practiceAsk"), mode: "explain", kind: "practice", board: turn.board, subject: turn.subject }) });
+                 run: () => send({ question: tr(lang, "practiceAsk"), mode: "explain", kind: "practice", ...where }) });
   }
-  const marks = examMarksFor(turn.board, turn.subject);
+  const marks = examMarksFor(where.board, where.standard, where.subject);
   if (turn.mode === "explain" && turn.kind !== "practice" && marks) {
     chips.push({ fixed: true, label: tr(lang, "examChip")(marks),
-                 run: () => send({ question: turn.question, mode: "exam", marks, board: turn.board, subject: turn.subject }) });
+                 run: () => send({ question: turn.question, mode: "exam", marks, ...where }) });
   }
   return chips;
 }
@@ -578,13 +627,15 @@ async function* demoEvents(request, signal) {
   }
 }
 
-async function send({ question, mode = "explain", marks = null, working = null, kind = null, board, subject }) {
+async function send({ question, mode = "explain", marks = null, working = null, kind = null, board, standard, subject }) {
   question = (question || "").trim();
   if (!question || state.busy) return;
-  board = board || $("board").value; subject = subject || $("subject").value;
+  board = board || $("board").value; standard = Number(standard || $("standard").value); subject = subject || $("subject").value;
+  // The chosen unit belongs to the course selected above; a follow-up from another course searches all units.
+  const sameCourse = board === $("board").value && standard === Number($("standard").value) && subject === $("subject").value;
   const history = state.turns.filter(x => x.text && x.status === "done").slice(-2)
     .map(x => ({ question: x.question, answer: x.text }));
-  const turn = { question, mode, marks, working, kind, board, subject, text: "", checks: null, steps: [],
+  const turn = { question, mode, marks, working, kind, board, standard, subject, text: "", checks: null, steps: [],
                  passage: null, lang: $("language").value || null, status: "writing" };
   state.turns.push(turn);
   $("welcome").hidden = true;
@@ -592,7 +643,7 @@ async function send({ question, mode = "explain", marks = null, working = null, 
   setBusy(true);
   state.controller = new AbortController();
   try {
-    const request = { question, board, subject, unit: $("unit").value || null, language: $("language").value || null,
+    const request = { question, board, standard, subject, unit: sameCourse ? $("unit").value || null : null, language: $("language").value || null,
                       mode, marks, student_answer: working, use_textbook: $("textbook").checked, history };
     const source = DEMO ? demoEvents(request, state.controller.signal) : liveEvents(request, state.controller.signal);
     for await (const event of source) {
@@ -657,7 +708,8 @@ async function start() {
   setMode("explain");
   applyText();
   setStatus(state.info.model_ready);
-  $("board").onchange = () => { fillUnits(); fillMarks(); };
+  $("board").onchange = () => { fillStandards(); fillSubjects(); fillUnits(); fillMarks(); fillStarters(); };
+  $("standard").onchange = () => { fillSubjects(); fillUnits(); fillMarks(); fillStarters(); };
   $("subject").onchange = () => { fillUnits(); fillMarks(); fillStarters(); };
   $("language").onchange = applyText;
   document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => setMode(b.dataset.mode));

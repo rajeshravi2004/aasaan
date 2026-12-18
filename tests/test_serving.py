@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from aasaan import pilot
+from aasaan import pilot, runtime
 from aasaan.serving import Server
 
 FAKE = Path(__file__).with_name("fake_llama_server.py")
@@ -51,6 +51,20 @@ class ServingTest(unittest.TestCase):
         self.assertEqual(summary["single_stream_tokens_per_second"], 42.0)
         self.assertGreater(summary["parallel_tokens_per_second"], 0)
         self.assertIn("tokens_per_100_chars_tamil", summary)
+
+
+class ColabTest(unittest.TestCase):
+    def test_results_are_kept_and_read_back(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = str(Path(tmp) / "s.jsonl")
+            self.assertEqual(runtime.read_jsonl(path), [])
+            runtime.append_jsonl(path, [{"model": "a", "text": "விடை"}])
+            runtime.append_jsonl(path, [{"model": "b"}])
+            self.assertEqual([r["model"] for r in runtime.read_jsonl(path)], ["a", "b"])
+
+    def test_llama_cpp_fits_big_models_on_one_gpu(self):
+        command = Server("llama-server", "m.gguf").command()
+        self.assertEqual(command[command.index("-ngl") + 1], "auto")
 
 
 if __name__ == "__main__":

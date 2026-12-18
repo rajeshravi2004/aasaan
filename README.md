@@ -1,6 +1,6 @@
 # Aasaan
 
-Aasaan (ஆசான், "teacher") is an **offline Class 10 tutor for Maths and Science** that explains textbook questions step by step **in Tamil, Hindi or English**.
+Aasaan (ஆசான், "teacher") is an **offline tutor for Class 10 Maths and Science, and Class 11 and 12 Maths, Physics and Chemistry**. It explains textbook questions step by step **in Tamil, Hindi or English**.
 - It is built for students who have no tutor and no reliable internet.
 - It runs on a laptop, and as a model file in free Android chat apps.
 
@@ -24,13 +24,15 @@ Aasaan (ஆசான், "teacher") is an **offline Class 10 tutor for Maths and
 | **Check my work** | A question plus the student's own working | Which step is wrong and why, then the correct working |
 
 - **Boards covered:** Tamil Nadu State Board (Tamil and English medium) and NCERT (Hindi and English medium; used by CBSE, UP and other boards).
-- **Subjects:** Class 10 Maths and Science.
+- **Classes and subjects:** Class 10 Maths and Science; Class 11 and 12 Maths, Physics and Chemistry.
+- **Textbook search:** all 16 books (both boards, every class and subject), from the English-medium PDFs.
 
 ## Design choices
 - **Arithmetic is checked by code, not trusted.** Aasaan writes every calculation as `«2 × 22/7 × 7 = 44»`. A safe evaluator ([aasaan/calc.py](aasaan/calc.py)) recomputes each one:
   - The app marks each step as verified or wrong.
   - The training-data pipeline drops teacher answers with arithmetic mistakes.
-  - Rounding rules match Class 10 practice: `22/7 = 3.14` is accepted, `7/2 = 3` is not, and `√200 ≈ 14` is accepted only because `≈` marks it as approximate.
+  - Rounding rules match school practice: `22/7 = 3.14` is accepted, `7/2 = 3` is not, and `√200 ≈ 14` is accepted only because `≈` marks it as approximate.
+  - Class 11 and 12 notation is understood: angles with π are radians (`sin(π/6) = 0.5`), factorials (`5! = 120`), `e`, `ln`, and powers of ten (`1.6 × 10⁻¹⁹ × 2 = 3.2 × 10⁻¹⁹`).
 - **Small model, trained to explain like a teacher.** A ~4B open model is fine-tuned on step-by-step answers written by a large open "teacher" model, then quantized so it runs offline.
 - **Textbook-grounded, without copying textbooks.**
   - The app can look up the relevant section of the student's own textbook PDF and cite it.
@@ -51,8 +53,8 @@ Aasaan (ஆசான், "teacher") is an **offline Class 10 tutor for Maths and
 ## Pipeline
 | Step | Where | What |
 |---|---|---|
-| 1. Pilot | Kaggle T4 x2 ([notebooks/01_pilot.ipynb](notebooks/01_pilot.ipynb)) | 2 teacher candidates (Gemma 4 26B-A4B, Qwen3.6-35B-A3B) and 2 student candidates (Qwen3.5-4B, Gemma 4 E4B) answer 16 hand-written questions; measures accuracy, arithmetic, language, format and speed |
-| 2. Generate | Kaggle ([notebooks/02_generate.ipynb](notebooks/02_generate.ipynb)) | The teacher writes about 4,900 exam-style questions across every syllabus topic, weighted towards Tamil and Hindi. It answers each in explain, exam or check mode. Answers are kept only if their arithmetic checks out, the final answer matches the one written with the question, the language and format are right, and check-mode verdicts match the planted mistake. The run resumes across sessions |
+| 1. Pilot | Colab T4 or Kaggle T4 x2 ([notebooks/01_pilot.ipynb](notebooks/01_pilot.ipynb)) | 2 teacher candidates (Gemma 4 26B-A4B, Qwen3.6-35B-A3B) and 2 student candidates (Qwen3.5-4B, Gemma 4 E4B) answer 22 hand-written questions from Classes 10 to 12; measures accuracy, arithmetic, language, format and speed |
+| 2. Generate | Colab or Kaggle ([notebooks/02_generate.ipynb](notebooks/02_generate.ipynb)) | The teacher writes about 13,500 exam-style questions across every syllabus topic: about 4,900 for Class 10 (weighted towards Tamil and Hindi) and 8,600 for Class 11 and 12 (equal in the three languages). It answers each in explain, exam or check mode. Answers are kept only if their arithmetic checks out, the final answer matches the one written with the question, the language and format are right, and check-mode verdicts match the planted mistake. The run resumes across sessions |
 | 3. Dataset | Laptop (`python -m aasaan.dataset`) | Builds the student chats, removes near-duplicates and anything matching a test question, and splits by question |
 | 4. Train | Kaggle ([notebooks/03_train.ipynb](notebooks/03_train.ipynb)) | Unsloth LoRA (16-bit for Qwen3.5, QLoRA for Gemma 4). Checks that the training text matches the inference prompt, exports a Q4_K_M GGUF and runs a smoke test |
 | 5. Evaluate | Kaggle ([notebooks/04_evaluate.ipynb](notebooks/04_evaluate.ipynb)) | Base vs fine-tuned vs teacher on the real-exam test set |
@@ -63,13 +65,14 @@ All models are open (Apache-2.0) and run with llama.cpp: on Kaggle's T4 GPUs for
 ## Code layout
 ```
 aasaan/
-  curriculum.py      Class 10 syllabus: boards, units and topics (names only)
+  curriculum.py      syllabus per board, class and subject: units and topics (names only)
   answer_format.py   input/output contract shared by data, training, evaluation and the app
   calc.py            safe checker for «expression = result» calculations
   language.py        which script an answer is written in (Tamil / Devanagari / Latin)
   grading.py         exact grading of numerical final answers
   teacher_prompts.py style guide for the teacher model
-  serving.py         llama-server wrapper (Kaggle and local)
+  serving.py         llama-server wrapper (Colab, Kaggle and local)
+  runtime.py         Colab or Kaggle, results folder (Google Drive on Colab), resume
   pilot.py           hand-written pilot questions and the pilot run
   generation.py      teacher prompts and acceptance checks for training data
   pipeline.py        resumable, time-limited generation runner
@@ -90,7 +93,7 @@ tests/               unit tests, plus an end-to-end test against a fake llama-se
 
 ## Use it on a laptop
 1. Get a GGUF model and [llama.cpp](https://github.com/ggml-org/llama.cpp)'s `llama-server`.
-2. Optional: put the English-medium textbook PDFs in `data/raw/textbooks/` and run `python -m aasaan.textbook build`.
+2. Optional: put the English-medium textbook PDFs in `data/raw/textbooks/` and run `python -m aasaan.textbook build`. The file names are listed in `SOURCES` in [aasaan/textbook.py](aasaan/textbook.py): Tamil Nadu books from tntextbooks.in (Class 11 and 12 come in two volumes), NCERT chapter zips from ncert.nic.in, unzipped into folders.
 3. Start the app:
    ```
    llama-server -m aasaan-qwen3.5-4b-Q4_K_M.gguf --jinja --port 8080

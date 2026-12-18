@@ -12,6 +12,11 @@ from .answer_format import final_answer
 
 _DIGITS = str.maketrans("०१२३४५६७८९௦௧௨௩௪௫௬௭௮௯", "01234567890123456789")
 _NUMBER = re.compile(r"[-−]?\d+(?:\.\d+)?(?:\s*/\s*\d+(?:\.\d+)?)?")
+_SPACED_MINUS = re.compile(r"[-−]\s+(\d+(?:\.\d+)?)(?![\d.]|\s*/)")
+# Exact answers with π or a root: 3π/4, 2√3, √3/2, 1/√2, −π/3, 5√(2)/2
+_ROOT = r"√\(?\d+(?:\.\d+)?\)?"
+_NUM = r"\d+(?:\.\d+)?"
+_EXACT = re.compile(rf"[-−]?(?:(?:{_NUM})?\s*(?:π|{_ROOT})|{_NUM}\s*/\s*{_ROOT})(?:\s*/\s*(?:{_NUM}|{_ROOT}))?")
 
 
 _SUPERSCRIPTS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
@@ -59,7 +64,7 @@ def numbers_in(text: str) -> list[tuple[float, str]]:
 
 
 def _significant_figures(written: str) -> int:
-    if "/" in written:
+    if "/" in written or written == "exact":
         return 0  # a fraction is exact: only the value test applies
     digits = written.split("e")[0].lstrip("-").replace(".", "").lstrip("0")
     return len(digits)
@@ -91,6 +96,14 @@ def numeric_correct(answer_text: str, gold: list[float], ignore_sign: bool = Fal
     if line is None:
         return False
     candidates = numbers_in(line)
+    # A spaced minus is also a sign: "2 − 7i" has imaginary part −7, "x = 3 − 2" still has 2 and 3.
+    for match in _SPACED_MINUS.finditer(line.translate(_DIGITS)):
+        candidates.append((-float(match.group(1)), "-" + match.group(1)))
+    for match in _EXACT.finditer(line):
+        try:
+            candidates.append((calc.evaluate(match.group(0).replace("−", "-")), "exact"))
+        except calc.CalcError:
+            continue
     return all(_matches(g, candidates, ignore_sign) for g in gold)
 
 

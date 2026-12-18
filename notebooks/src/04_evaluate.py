@@ -107,5 +107,6 @@ json.dump(report, open(f"{OUT}/eval_summary.json", "w"), indent=1, ensure_ascii=
 import pandas as pd
 table = pd.DataFrame({m: {k: v["correct"] for k, v in s["accuracy"].items()} for m, s in report.items()})
 print(table.to_string())
+print(pd.DataFrame({m: {k: v["correct"] for k, v in s["by_course"].items()} for m, s in report.items()}).to_string())
 print(pd.DataFrame({m: {k: s[k] for k in ("in_language", "structured", "arithmetic_ok", "has_answer")}
                     for m, s in report.items()}).to_string())

@@ -9,7 +9,7 @@ from aasaan.answer_format import SYSTEM_PROMPT
 
 
 def example(qid, text, language="english", mode="explain", unit=5, plain=False):
-    question = dict(id=qid, board="ncert", subject="maths", unit=unit, unit_name="Arithmetic Progressions",
+    question = dict(id=qid, board="ncert", standard=10, subject="maths", unit=unit, unit_name="Arithmetic Progressions",
                     topic="sum of n terms", language=language, text=text, kind="numerical", marks=3,
                     answer="820", gold=[820])
     return dict(id=f"{qid}-{mode}", question=question, mode=mode, marks=3 if mode == "exam" else None,
@@ -35,7 +35,7 @@ class DatasetTest(unittest.TestCase):
         (root / "gen" / "examples.jsonl").write_text(
             "\n".join(json.dumps(r, ensure_ascii=False) for r in rows), encoding="utf-8")
         (root / "testset").mkdir()
-        test_item = dict(id="ncert-maths-5.3-9", board="ncert", subject="maths", unit=5, kind="numerical",
+        test_item = dict(id="ncert-maths-5.3-9", board="ncert", standard=10, subject="maths", unit=5, kind="numerical",
                          question="Savings grow: ₹ 135, ₹ 160, ₹ 185, ... Find the total after 12 weeks.",
                          answer="3270", gold=[3270], choices=None, marks=3, source="x")
         (root / "testset" / "ncert-maths.jsonl").write_text(json.dumps(test_item, ensure_ascii=False),

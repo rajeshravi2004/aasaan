@@ -2,7 +2,7 @@
 evaluation and the app, so the model is tested and used exactly as it is trained.
 
 Input (one user message; every line before the question is optional):
-    [board: Tamil Nadu | mode: exam 5 marks | language: Tamil]
+    [board: Tamil Nadu | class: 12 | mode: exam 5 marks | language: Tamil]
     Textbook (Unit 7.3): <passage the app retrieved from the student's textbook>
     Question: <the student's question>
 A student typing only a question (e.g. in a phone app) gets the default:
@@ -24,7 +24,8 @@ LANGUAGES = ("tamil", "hindi", "english")
 MODES = ("explain", "exam", "check")
 
 SYSTEM_PROMPT = (
-    "You are Aasaan, a patient Class 10 Maths and Science tutor for Indian state-board and NCERT students. "
+    "You are Aasaan, a patient tutor for Indian state-board and NCERT students: Class 10 Maths and Science, "
+    "Class 11 and 12 Maths, Physics and Chemistry. "
     "Explain step by step in simple words. Reply in the language the student writes in, unless told otherwise. "
     "Write every calculation as «expression = result». Never make up facts; if the question is unclear, say so."
 )
@@ -52,6 +53,7 @@ class Request:
     marks: int | None = None          # exam mode only
     language: str | None = None       # None: answer in the question's language
     board: str | None = None          # "tn" / "ncert"
+    standard: int | None = None       # class: 10, 11 or 12
     textbook: str | None = None       # retrieved passage
     textbook_ref: str | None = None   # e.g. "Unit 7.3"
     student_answer: str | None = None  # check mode only
@@ -60,6 +62,8 @@ class Request:
         options = []
         if self.board:
             options.append(f"board: {BOARD_NAMES[self.board]}")
+        if self.standard:
+            options.append(f"class: {self.standard}")
         if self.mode != "explain" or self.marks:
             options.append(f"mode: {self.mode}" + (f" {self.marks} marks" if self.marks else ""))
         if self.language:

@@ -46,7 +46,7 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(len(again.questions.rows), len(generator.questions.rows))
 
     def test_check_mode_verdicts(self):
-        q = gen.Question("ap820", "tn", "maths", 2, "Numbers and Sequences", "series", "english",
+        q = gen.Question("ap820", "tn", 10, "maths", 2, "Numbers and Sequences", "series", "english",
                          "Find the sum of the first 20 terms of the AP 3, 7, 11, ...", "numerical", 5, "820", [820])
         wrong = gen.Task(q, "check", student_correct=False)
         right = gen.Task(gen.Question(**{**q.__dict__, "id": "ap820b"}), "check", student_correct=True)
@@ -63,7 +63,7 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(len(generator.rejected.rows), 2)  # first try, then the retry
 
     def test_rejects_wrong_final_answers(self):
-        q = gen.Question("x", "tn", "maths", 2, "Numbers and Sequences", "series", "english",
+        q = gen.Question("x", "tn", 10, "maths", 2, "Numbers and Sequences", "series", "english",
                          "Find the sum of the first 10 terms of 2, 5, 8, ...", "numerical", 5, "155", [155])
         task = gen.Task(q, "explain")
         good = "**Step 1:** «5 × 31 = 155»\n**Answer:** 155"

@@ -4,10 +4,10 @@ import unittest
 
 from aasaan import evaluate
 
-NUMERICAL = dict(id="tn-maths-2.6-3", board="tn", subject="maths", unit=2, kind="numerical",
+NUMERICAL = dict(id="tn-maths-2.6-3", board="tn", standard=10, subject="maths", unit=2, kind="numerical",
                  question="Find the sum of the first 20 terms of the AP 3, 7, 11, ...", choices=None,
                  answer="820", gold=[820], marks=5, source="x")
-MCQ = dict(id="tn-maths-2-mcq-4", board="tn", subject="maths", unit=2, kind="mcq",
+MCQ = dict(id="tn-maths-2-mcq-4", board="tn", standard=10, subject="maths", unit=2, kind="mcq",
            question="The 10th term of the AP 2, 5, 8, ... is", choices=["29", "30", "32", "27"],
            answer="a", gold=None, marks=1, source="x")
 

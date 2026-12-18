@@ -135,7 +135,7 @@ print("saved", GGUF, round(os.path.getsize(GGUF) / 1e9, 2), "GB")
 
 # %% [markdown]
 # ## Smoke test
-# These are the same 16 pilot questions the base models answered, now with Aasaan's short
+# These are the same 22 pilot questions the base models answered, now with Aasaan's short
 # student prompt. Compare `smoke_summary.json` with the pilot results. The full evaluation
 # is in notebook 04.
 

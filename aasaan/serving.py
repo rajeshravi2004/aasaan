@@ -1,8 +1,10 @@
 """Run a GGUF model with llama.cpp's llama-server and send it chat requests.
 
-Used on Kaggle (teacher data generation, evaluation) and by the local app.
-llama.cpp is used instead of vLLM because it runs reliably on Kaggle's T4 GPUs
-and on laptops, from the same quantized model files.
+Used on Kaggle or Colab (pilot, teacher data generation, evaluation) and by the local
+app. llama.cpp is used instead of vLLM because it runs reliably on T4 GPUs and on
+laptops, from the same quantized model files. When a model is bigger than the GPU
+(a 20 GB teacher on Colab's single 15 GB T4), llama-server's --fit keeps some expert
+weights in normal memory.
 """
 import json
 import os
@@ -15,6 +17,41 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 LLAMA_CPP_REPO = "https://github.com/ggml-org/llama.cpp"
+# A fixed release, so every run uses the same llama.cpp; its CUDA build covers the T4 (sm_75).
+LLAMA_CPP_RELEASE = "b13418"
+
+
+def download_llama_cpp(tag: str = LLAMA_CPP_RELEASE, target_dir: str = "/tmp/llama-bin") -> str:
+    """Download llama.cpp's prebuilt Linux CUDA 12.8 build and its CUDA runtime libraries
+    (about a minute, instead of a 20-minute compile). Returns the llama-server path."""
+    base = f"{LLAMA_CPP_REPO}/releases/download/{tag}"
+    flavour = "bin-ubuntu-cuda-12.8-x64"
+    target = Path(target_dir)
+    target.mkdir(parents=True, exist_ok=True)
+    folders = []
+    for name in (f"llama-{tag}-{flavour}", f"cudart-llama-{tag}-{flavour}"):
+        if not (target / name).exists():
+            archive = target / f"{name}.tar.gz"
+            urllib.request.urlretrieve(f"{base}/{name}.tar.gz", archive)
+            subprocess.run(["tar", "-xzf", str(archive), "-C", str(target)], check=True)
+            archive.unlink()
+        folders.append(str(target / name))
+    # Child processes (llama-server) find the CUDA runtime and llama.cpp libraries here.
+    os.environ["LD_LIBRARY_PATH"] = ":".join(folders + [os.environ.get("LD_LIBRARY_PATH", "")]).rstrip(":")
+    binary = target / f"llama-{tag}" / "llama-server"
+    if not binary.exists():
+        binary = next(target.glob("llama-*/llama-server"))
+    subprocess.run([str(binary), "--version"], check=True, capture_output=True, timeout=120)
+    return str(binary)
+
+
+def get_llama_server() -> str:
+    """The prebuilt llama-server if it runs here, otherwise one built from source."""
+    try:
+        return download_llama_cpp()
+    except Exception as exc:  # no internet to GitHub, or the binary does not run on this system
+        print(f"prebuilt llama.cpp unavailable ({exc}); building from source (about 20 minutes)")
+        return build_llama_cpp()
 
 
 def build_llama_cpp(target_dir: str = "/tmp/llama.cpp", cuda_arch: str = "75") -> str:
@@ -48,7 +85,7 @@ class Server:
     parallel: int = 8
     context_per_slot: int = 4096
     port: int = 8080
-    gpu_layers: int = 999
+    gpu_layers: int | str = "auto"   # "auto": --fit decides what stays on the GPU
     extra_args: list = field(default_factory=list)
     log_path: str = "llama-server.log"
     process: subprocess.Popen | None = None

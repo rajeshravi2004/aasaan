@@ -30,21 +30,21 @@ from pathlib import Path
 
 from . import calc, language
 from .answer_format import MODES, Request, chat_messages
-from .curriculum import BOARDS, SYLLABUS
+from .curriculum import BOARDS, COURSES, STANDARDS, SYLLABUS, course_name
 from .textbook import INDEX, Index
 
 STATIC = Path(__file__).parent / "static"
 MIN_PASSAGE_SCORE = 11.0  # BM25 score on the full index: unrelated questions score up to ~10
 MAX_QUESTION_CHARS = 4000
 
-KEYWORDS_PROMPT = ("Give 3 to 8 English keywords a student would look up in an English Class 10 {subject} "
+KEYWORDS_PROMPT = ("Give 3 to 8 English keywords a student would look up in an English {course} "
                    "textbook to answer this question. Reply with the keywords only, separated by spaces.\n\n"
                    "Question: {question}")
 # Keyword search alone matches pages that share words but not the topic; the model confirms the match.
 RELEVANCE_PROMPT = ("Question: {question}\n\nTextbook passage: {passage}\n\nDoes this passage explain the topic "
                     "or method needed to answer the question? Answer yes or no.")
 # A short prompt of its own: re-reading the whole conversation would take several seconds longer.
-NEXT_STEPS_PROMPT = ("A Class 10 {subject} student asked a tutor:\n{question}\n\nThe tutor answered:\n{answer}\n\n"
+NEXT_STEPS_PROMPT = ("A {course} student asked a tutor:\n{question}\n\nThe tutor answered:\n{answer}\n\n"
                      "Suggest 3 things the student could ask next to keep learning: a related idea the answer used, "
                      "the topic that comes next in this chapter, or a common mistake to avoid. Name the actual idea "
                      "in each one (say \"Explain the area of a sector\", not \"Explain the next topic\"). Write each "
@@ -97,6 +97,7 @@ class LlamaClient:
 class Question:
     text: str
     board: str = "tn"
+    standard: int = 10
     subject: str = "maths"
     mode: str = "explain"
     marks: int | None = None
@@ -112,16 +113,18 @@ class Question:
         if not text:
             raise ValueError("Type a question first.")
         board = data.get("board") if data.get("board") in BOARDS else "tn"
-        subject = data.get("subject") if data.get("subject") in ("maths", "science") else "maths"
+        standard = _int(data.get("standard"))
+        standard = standard if standard in STANDARDS else 10
+        subject = data.get("subject") if data.get("subject") in COURSES[standard] else "maths"
         mode = data.get("mode") if data.get("mode") in MODES else "explain"
         marks = _int(data.get("marks")) if mode == "exam" else None
-        if marks is not None and marks not in BOARDS[board].marks[subject]:
+        if marks is not None and marks not in BOARDS[board].marks_for(standard, subject):
             marks = None
         lang = data.get("language") if data.get("language") in ("tamil", "hindi", "english") else None
         student_answer = str(data.get("student_answer") or "").strip()[:MAX_QUESTION_CHARS] or None
         if mode == "check" and not student_answer:
             raise ValueError("Paste your working to have it checked.")
-        return cls(text, board, subject, mode, marks, lang, _int(data.get("unit")), student_answer,
+        return cls(text, board, standard, subject, mode, marks, lang, _int(data.get("unit")), student_answer,
                    bool(data.get("use_textbook", True)), _history(data.get("history")))
 
 
@@ -176,7 +179,7 @@ class Tutor:
             return text
         try:
             words = self.llm.complete([{"role": "user", "content": KEYWORDS_PROMPT.format(
-                subject=q.subject, question=text)}])
+                course=course_name(q.standard, q.subject), question=text)}])
         except (urllib.error.URLError, TimeoutError, OSError):
             return ""
         latin = re.findall(r"[A-Za-z][A-Za-z-]+", words)
@@ -186,7 +189,7 @@ class Tutor:
         if not (self.index and q.use_textbook):
             return None
         query = self.search_words(q, lang)
-        hits = self.index.search(query, q.board, q.subject, unit=q.unit, k=1) if query else []
+        hits = self.index.search(query, q.board, q.standard, q.subject, unit=q.unit, k=1) if query else []
         if not (hits and hits[0][0] >= self.min_score):
             return None
         passage = hits[0][1]
@@ -204,8 +207,8 @@ class Tutor:
         passage = self.passage(q, lang)
         if passage:
             yield dict(type="passage", unit=passage.unit, page=passage.page, text=passage.text,
-                       unit_name=_unit_name(q.board, q.subject, passage.unit))
-        request = Request(q.text, mode=q.mode, marks=q.marks, language=lang, board=q.board,
+                       unit_name=_unit_name(q.board, q.standard, q.subject, passage.unit))
+        request = Request(q.text, mode=q.mode, marks=q.marks, language=lang, board=q.board, standard=q.standard,
                           textbook=passage.text if passage else None,
                           textbook_ref=f"Unit {passage.unit}" if passage else None,
                           student_answer=q.student_answer)
@@ -225,7 +228,8 @@ class Tutor:
 
     def next_steps(self, q: Question, answer: str, lang: str) -> list[str]:
         """Short follow-up requests the student can click, related to the answer just given."""
-        prompt = NEXT_STEPS_PROMPT.format(subject=q.subject, question=q.text, language=lang.capitalize(),
+        prompt = NEXT_STEPS_PROMPT.format(course=course_name(q.standard, q.subject), question=q.text,
+                                          language=lang.capitalize(),
                                           answer=answer.strip()[:NEXT_STEPS_ANSWER_CHARS])
         try:
             return parse_next_steps(self.llm.complete([{"role": "user", "content": prompt}], max_tokens=200), lang)
@@ -233,15 +237,18 @@ class Tutor:
             return []
 
 
-def _unit_name(board: str, subject: str, number: int) -> str:
-    return next((u.name for u in SYLLABUS[(board, subject)] if u.number == number), "")
+def _unit_name(board: str, standard: int, subject: str, number: int) -> str:
+    return next((u.name for u in SYLLABUS[(board, standard, subject)] if u.number == number), "")
 
 
 def curriculum_json() -> dict:
+    """For the page: board -> name, languages and, per class and subject, the mark values and units."""
     return {board.key: dict(name=board.name, languages=list(board.languages),
-                            marks=board.marks,
-                            units={s: [dict(number=u.number, name=u.name) for u in SYLLABUS[(board.key, s)]]
-                                   for s in ("maths", "science")})
+                            standards={str(standard): {
+                                subject: dict(marks=list(board.marks_for(standard, subject)),
+                                              units=[dict(number=u.number, name=u.name)
+                                                     for u in SYLLABUS[(board.key, standard, subject)]])
+                                for subject in COURSES[standard]} for standard in STANDARDS})
             for board in BOARDS.values()}
 
 

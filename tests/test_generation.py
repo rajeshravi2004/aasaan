@@ -5,8 +5,25 @@ import unittest
 from aasaan import generation as gen
 
 
-def job(language="tamil", subject="maths", board="tn"):
-    return next(j for j in gen.topic_jobs() if (j.language, j.subject, j.board) == (language, subject, board))
+def job(language="tamil", subject="maths", board="tn", standard=10):
+    return next(j for j in gen.topic_jobs()
+                if (j.language, j.subject, j.board, j.standard) == (language, subject, board, standard))
+
+
+class PlanTopicsTest(unittest.TestCase):
+    def test_every_course_and_language_gets_jobs(self):
+        covered = {(j.board, j.standard, j.subject, j.language) for j in gen.topic_jobs()}
+        self.assertIn(("tn", 12, "physics", "tamil"), covered)
+        self.assertIn(("ncert", 11, "chemistry", "hindi"), covered)
+        self.assertIn(("ncert", 12, "maths", "english"), covered)
+        self.assertNotIn(("tn", 12, "science", "tamil"), covered)
+        self.assertNotIn(("tn", 12, "physics", "hindi"), covered)
+
+    def test_question_prompt_names_the_class(self):
+        j = job("hindi", "physics", "ncert", 12)
+        prompt = gen.question_messages(j)[1]["content"]
+        self.assertIn("Class 12 Physics", prompt)
+        self.assertIn("1, 2, 3, 4, 5", prompt)
 
 
 class ParseQuestionsTest(unittest.TestCase):
@@ -41,7 +58,7 @@ class ParseQuestionsTest(unittest.TestCase):
 
 class PlanTest(unittest.TestCase):
     def questions(self, n=400):
-        return [gen.Question(f"q{i}", "tn", "maths", 1, "Relations", "t", "tamil", f"கேள்வி {i}",
+        return [gen.Question(f"q{i}", "tn", 10, "maths", 1, "Relations", "t", "tamil", f"கேள்வி {i}",
                              "numerical" if i % 2 else "theory", 5, "1", [1]) for i in range(n)]
 
     def test_mode_mix_and_rules(self):
