@@ -17,7 +17,7 @@
 # - `smoke_results.jsonl`, `smoke_summary.json`
 
 # %%
-STUDENT_NAME = "qwen3.5-4b"   # or "gemma-4-e4b"; chosen from the pilot
+STUDENT_NAME = "gemma-4-e4b"   # chosen in the pilot (README); the other candidate was "qwen3.5-4b"
 DATA = "/kaggle/input/aasaan-training-data"
 MAX_TRAIN_EXAMPLES = 0        # >0: train on a sample (a quick trial run)
 SMOKE_TEST = True             # build llama.cpp and run the pilot questions on the GGUF

@@ -8,7 +8,7 @@ import time
 
 from . import calc, language
 from .answer_format import Request, chat_messages, has_structure
-from .grading import numeric_correct
+from .grading import numeric_correct, right_at_the_end
 from .teacher_prompts import teacher_system_prompt
 
 PILOT = [
@@ -93,6 +93,7 @@ def score(item: dict, text: str) -> dict:
     lang = expected_language(item)
     return dict(
         correct=numeric_correct(text, item["gold"]) if item["gold"] else None,
+        right_at_end=right_at_the_end(text, item["gold"]) if item["gold"] else None,
         arithmetic_ok=calc.arithmetic_ok(text),
         in_language=language.is_in(text, lang),
         structured=has_structure(text, lang, item["request"].mode),
@@ -128,7 +129,7 @@ def summarize(rows: list[dict]) -> dict:
         values = [r[key] for r in rows if r[key] is not None]
         return f"{sum(values)}/{len(values)}" if values else "-"
 
-    summary = {key: rate(key) for key in ("correct", "arithmetic_ok", "in_language", "structured")}
+    summary = {key: rate(key) for key in ("correct", "right_at_end", "arithmetic_ok", "in_language", "structured")}
     for lang in ("tamil", "hindi", "english"):
         subset = [r for r in rows if r["language"] == lang and r["chars"]]
         if subset:  # tokens per 100 characters: how expensive each language is to generate

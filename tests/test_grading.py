@@ -1,7 +1,7 @@
 """Numeric grading rules: powers of ten, honest rounding, sign conventions."""
 import unittest
 
-from aasaan.grading import numbers_in, numeric_correct
+from aasaan.grading import numbers_in, numeric_correct, right_at_the_end
 
 
 def answer(text):
@@ -33,6 +33,20 @@ class GradingTest(unittest.TestCase):
     def test_sign_convention(self):
         self.assertFalse(numeric_correct(answer("v = −30 cm"), [30]))
         self.assertTrue(numeric_correct(answer("v = −30 cm"), [30], ignore_sign=True))
+
+
+
+class RightAtTheEnd(unittest.TestCase):
+    """Answers of untrained models, which do not write our "Answer:" line (from the pilot)."""
+
+    def test_answers_without_the_format(self):
+        self.assertTrue(right_at_the_end("so\n$$h = 20$$\n**Final Answer:**\nThe height is **20 meters**.\n\nDoes this make sense?", [20]))
+        self.assertTrue(right_at_the_end("उत्तर:\n$x = \\frac{1}{2}$ और $x = 3$", [3, 0.5]))
+        self.assertTrue(right_at_the_end("விடை:\nதிட்ட விலக்கம் $2\\sqrt{2}$ ஆகும்.", [2.83]))
+
+    def test_wrong_answers_stay_wrong(self):
+        self.assertFalse(right_at_the_end("$$44 \\times 24 = 1056$$\n**விடை:**\n**1056 ச.செ.மீ** ஆகும்.", [550]))
+        self.assertFalse(right_at_the_end("", [5]))
 
 
 if __name__ == "__main__":

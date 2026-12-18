@@ -15,7 +15,7 @@ from collections import defaultdict
 from . import calc, language
 from .answer_format import Request, chat_messages, final_answer, has_structure
 from .curriculum import BOARDS, course_name
-from .grading import number_signature_ok, numeric_correct
+from .grading import number_signature_ok, numeric_correct, right_at_the_end
 
 OTHER_LANGUAGE = {"tn": "tamil", "ncert": "hindi"}
 
@@ -118,6 +118,7 @@ def grade(item: dict, lang: str, reply: str) -> dict:
                length=len(reply))
     if item["kind"] == "numerical":
         row["correct"] = numeric_correct(reply, item["gold"], ignore_sign=item.get("sign_free", False))
+        row["right_at_end"] = right_at_the_end(reply, item["gold"], ignore_sign=item.get("sign_free", False))
     elif item["kind"] == "mcq":
         row["correct"] = mcq_letter(reply) == item["answer"]
     else:
@@ -146,6 +147,7 @@ def summarize(rows: list[dict]) -> dict:
     courses = {name: dict(n=len(items), correct=rate(items, "correct")) for name, items in sorted(by_course.items())}
     return dict(accuracy=table, by_course=courses, in_language=rate(rows, "in_language"),
                 structured=rate(rows, "structured"),
+                right_at_end=rate(rows, "right_at_end"),  # numerical, format ignored: fair to untrained models
                 arithmetic_ok=rate(rows, "arithmetic_ok"), has_answer=rate(rows, "has_answer"))
 
 

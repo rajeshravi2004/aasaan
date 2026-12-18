@@ -107,6 +107,22 @@ def numeric_correct(answer_text: str, gold: list[float], ignore_sign: bool = Fal
     return all(_matches(g, candidates, ignore_sign) for g in gold)
 
 
+_LATEX_FRACTION = re.compile(r"\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}")
+_LATEX_ROOT = re.compile(r"\\sqrt\{([^{}]+)\}")
+
+
+def right_at_the_end(answer_text: str, gold: list[float], ignore_sign: bool = False) -> bool:
+    """True if the gold numbers stand in the closing lines, with or without an "Answer:" line.
+
+    Fair to models that were never taught our format, so untrained and trained models can be
+    compared on what they know. More forgiving than numeric_correct: never use it to accept
+    training data."""
+    text = _LATEX_FRACTION.sub(r"\1/\2", answer_text or "")
+    text = _LATEX_ROOT.sub(r"√\1", text).replace("$", " ").replace("*", "")
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    return numeric_correct("**Answer:** " + " ; ".join(lines[-6:]), gold, ignore_sign)
+
+
 def number_signature_ok(original: str, translated: str) -> bool:
     """A translation keeps every number of the original, and adds none."""
     def values(text):

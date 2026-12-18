@@ -4,7 +4,7 @@ Aasaan (ஆசான், "teacher") is an **offline tutor for Class 10 Maths and
 - It is built for students who have no tutor and no reliable internet.
 - It runs on a laptop, and as a model file in free Android chat apps.
 
-> Status: **in development.** The whole pipeline is built and tested locally against a fake model server: pilot, data generation, training, evaluation and the laptop app. The Kaggle GPU runs have not been done yet, so there are no results. The app runs today with the base model (Qwen3.5-4B, not yet fine-tuned).
+> Status: **in development.** The whole pipeline is built and tested locally against a fake model server: pilot, data generation, training, evaluation and the laptop app. The student model has been chosen in the pilot; the teacher has not been tested and nothing has been trained yet. The app runs today with the base model (Qwen3.5-4B, not yet fine-tuned).
 
 **Try it online: [aasaan-five.vercel.app](https://aasaan-five.vercel.app)**. The example questions replay answers recorded from Qwen3.5-4B on a laptop. Any other question is answered by a small model, Qwen3.5-0.8B (533 MB), that runs inside the browser with [wllama](https://github.com/ngxson/wllama). Neither has been fine-tuned for Aasaan yet. The 0.8B model got 25 of 30 hand-written numerical questions right ([demo/score_browser_model.py](demo/score_browser_model.py)), is weak at explaining theory, and answers in English only: the base models' Tamil still uses the wrong textbook terms, which the fine-tuning is meant to fix. For the full app, [run it on a laptop](#use-it-on-a-laptop).
 
@@ -59,6 +59,20 @@ Aasaan (ஆசான், "teacher") is an **offline tutor for Class 10 Maths and
 | 4. Train | Kaggle ([notebooks/03_train.ipynb](notebooks/03_train.ipynb)) | Unsloth LoRA (16-bit for Qwen3.5, QLoRA for Gemma 4). Checks that the training text matches the inference prompt, exports a Q4_K_M GGUF and runs a smoke test |
 | 5. Evaluate | Kaggle ([notebooks/04_evaluate.ipynb](notebooks/04_evaluate.ipynb)) | Base vs fine-tuned vs teacher on the real-exam test set |
 | 6. App | Laptop (`python -m aasaan.app`) | Local web app: textbook search, streamed answers, a tick or cross on every calculation |
+
+### Pilot results: the student (2026-12-18, Colab T4)
+
+Both candidates answered 22 questions with only the short prompt, before any training.
+
+| | Gemma 4 E4B | Qwen3.5-4B |
+|---|---|---|
+| Numerical answers right (format ignored) | **18/18** | 17/18 |
+| In the student's language | 18/22 | **22/22** |
+| In our answer format | 8/22 | 5/22 |
+| Tokens per 100 Tamil characters (fewer is faster) | **38** | 52 |
+| Speed, one student at a time | **28 tokens/s** | 24 tokens/s |
+
+**Chosen: Gemma 4 E4B.** Its one clear weakness, answering four English questions in Tamil or Hindi, is what training teaches. The set is small, so 18 against 17 is not a real difference; the Tamil wording and token cost decided it. The two teacher candidates have not been tested yet: the free GPU time ran out.
 
 All models are open (Apache-2.0) and run with llama.cpp: on Kaggle's T4 GPUs for generation, and on laptops and phones for the tutor.
 

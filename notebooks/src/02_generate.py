@@ -20,7 +20,8 @@
 # 12-hour limit. To continue, attach this notebook's output as an input dataset, set `PREVIOUS`
 # below to its folder, and run again.
 #
-# **First run:** set `TRIAL_REQUESTS = 5` for a quick check, which saves to its own folder.
+# **First run:** use `02_generate_trial.ipynb` (the same notebook with `TRIAL_REQUESTS = 5`), a quick check
+# that saves to `My Drive/aasaan/trial/`.
 # Output: questions, extras, examples, rejected, summary.
 
 # %%

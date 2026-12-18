@@ -37,9 +37,17 @@ def _embed_cells() -> list[dict]:
     return cells
 
 
-def build(source: Path) -> Path:
+# Ready-to-run variants: the same notebook with one setting changed.
+VARIANTS = {"02_generate": ("02_generate_trial", "TRIAL_REQUESTS = 0 ", "TRIAL_REQUESTS = 5 ")}
+
+
+def build(source: Path, name: str = "", change: tuple[str, str] | None = None) -> Path:
     cells, kind, lines = [], None, []
-    for line in source.read_text(encoding="utf-8").splitlines():
+    text = source.read_text(encoding="utf-8")
+    if change:
+        assert text.count(change[0]) == 1, f"{change[0]!r} is not in {source.name} exactly once"
+        text = text.replace(*change)
+    for line in text.splitlines():
         if line.startswith("# %%"):
             if kind:
                 cells.append(_cell(kind, lines))
@@ -62,7 +70,7 @@ def build(source: Path) -> Path:
                      "language_info": {"name": "python"}},
         "nbformat": 4, "nbformat_minor": 5,
     }
-    target = ROOT / "notebooks" / f"{source.stem}.ipynb"
+    target = ROOT / "notebooks" / f"{name or source.stem}.ipynb"
     target.write_text(json.dumps(notebook, indent=1, ensure_ascii=False), encoding="utf-8")
     return target
 
@@ -71,3 +79,6 @@ if __name__ == "__main__":
     names = sys.argv[1:] or [p.stem for p in sorted(SRC.glob("*.py"))]
     for name in names:
         print("built", build(SRC / f"{name}.py").relative_to(ROOT))
+        if name in VARIANTS:
+            variant, old, new = VARIANTS[name]
+            print("built", build(SRC / f"{name}.py", variant, (old, new)).relative_to(ROOT))
