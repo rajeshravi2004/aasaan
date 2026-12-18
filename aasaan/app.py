@@ -34,6 +34,7 @@ from .curriculum import BOARDS, COURSES, STANDARDS, SYLLABUS, course_name
 from .textbook import INDEX, Index
 
 STATIC = Path(__file__).parent / "static"
+FONTS = {f"/fonts/{path.name}": path for path in (STATIC / "fonts").iterdir()}  # only these files are served
 MIN_PASSAGE_SCORE = 11.0  # BM25 score on the full index: unrelated questions score up to ~10
 MAX_QUESTION_CHARS = 4000
 
@@ -257,6 +258,8 @@ def make_handler(tutor: Tutor):
         def do_GET(self):
             if self.path in ("/", "/index.html"):
                 self._file(STATIC / "index.html", "text/html; charset=utf-8")
+            elif self.path in FONTS:
+                self._file(FONTS[self.path], "text/css" if self.path.endswith(".css") else "font/woff2")
             elif self.path == "/api/health":
                 self._json(200, dict(model_ready=tutor.llm.healthy()))
             elif self.path == "/api/info":

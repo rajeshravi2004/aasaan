@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test browser/calc.test.mjs" },
+  "dependencies": { "@wllama/wllama": "4.1.0" }
+}

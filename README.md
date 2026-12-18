@@ -6,15 +6,15 @@ Aasaan (ஆசான், "teacher") is an **offline tutor for Class 10 Maths and
 
 > Status: **in development.** The whole pipeline is built and tested locally against a fake model server: pilot, data generation, training, evaluation and the laptop app. The Kaggle GPU runs have not been done yet, so there are no results. The app runs today with the base model (Qwen3.5-4B, not yet fine-tuned).
 
-**Try the demo: [aasaan-five.vercel.app](https://aasaan-five.vercel.app)**. It is the real page, replaying answers recorded from the base model on a laptop (no model runs online). It has English and Hindi answers only: the base model's Tamil still uses the wrong textbook terms, which is what the fine-tuning is meant to fix. To ask your own questions, [run it on a laptop](#use-it-on-a-laptop).
+**Try it online: [aasaan-five.vercel.app](https://aasaan-five.vercel.app)**. The example questions replay answers recorded from Qwen3.5-4B on a laptop. Any other question is answered by a small model, Qwen3.5-0.8B (533 MB), that runs inside the browser with [wllama](https://github.com/ngxson/wllama). Neither has been fine-tuned for Aasaan yet. The 0.8B model got 25 of 30 hand-written numerical questions right ([demo/score_browser_model.py](demo/score_browser_model.py)), is weak at explaining theory, and answers in English only: the base models' Tamil still uses the wrong textbook terms, which the fine-tuning is meant to fix. For the full app, [run it on a laptop](#use-it-on-a-laptop).
 
-| An answer on a notebook page | "Learn next" after every answer (dark mode) |
+| An answer from the small model | Start page in dark mode |
 |---|---|
-| ![Aasaan explaining a series-circuit question step by step on a ruled notebook page](docs/screenshots/answer.png) | ![Follow-up suggestions under an answer, on the blackboard-style dark theme](docs/screenshots/learn-next-dark.png) |
+| ![Aasaan answering a speed question on a ruled notebook page](docs/screenshots/answer.png) | ![The notebook start page in the blackboard-style dark theme](docs/screenshots/welcome-dark.png) |
 
 | Start page | On a phone |
 |---|---|
-| ![Start page with example questions](docs/screenshots/welcome.png) | ![The same conversation on a phone screen](docs/screenshots/phone.png) |
+| ![Start page with example questions](docs/screenshots/welcome.png) | ![The start page on a phone](docs/screenshots/phone.png) |
 
 ## What it does
 | Mode | The student gives | Aasaan returns |

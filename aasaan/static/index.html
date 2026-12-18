@@ -4,17 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aasaan · ஆசான்</title>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
-  /* A Class 10 notebook: blue-black ink on a ruled page with a red margin, marked by the teacher.
-     Dark mode is the classroom blackboard. Everything is offline: system fonts only. */
+  /* A school notebook: a brown-paper cover with a white name label, and ruled pages inside.
+     The student's words are in handwriting (Kalam, Kavivanar), the teacher's in print (Mukta, Mukta Malar).
+     Dark mode is the classroom blackboard. Fonts are stored with the app, so it works offline. */
   :root {
-    --desk: #e7ecf1; --paper: #ffffff; --ink: #1c2b4f; --muted: #5b6982; --rule: #d5e1ee;
-    --margin: #d6493f; --ok: #1c7a4b; --pen: #2a4bb0; --pen-ink: #ffffff; --line: #c9d3de;
-    --slip: #f3f6fa; --chip: #eef3fb; --chip-line: #c4d2ea; --calc: #f4f6f8;
-    --ok-soft: #e1f2e8; --bad-soft: #fbe4e1;
-    --font: "Nirmala UI", "Noto Sans Tamil", "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif;
+    --desk: #dfe6ec; --paper: #ffffff; --ink: #1c2b4f; --muted: #56647c; --rule: #cfdeee;
+    --margin: #d6493f; --ok: #1c7a4b; --pen: #2443a8; --pen-ink: #ffffff; --line: #c3ced9;
+    --slip: #f3f6fa; --chip: #eef3fb; --chip-line: #bccce8; --calc: #f1f4f7;
+    --ok-soft: #dff2e6; --bad-soft: #fbe2de;
+    --kraft: #b98b5b; --kraft-deep: #a5784a; --kraft-ink: #38230f; --label: #fffdf8; --label-line: #2443a8;
+    --font: Mukta, "Mukta Malar", "Nirmala UI", "Noto Sans Tamil", "Noto Sans Devanagari", system-ui, sans-serif;
+    --hand: Kalam, Kavivanar, "Nirmala UI", "Noto Sans Tamil", "Noto Sans Devanagari", cursive;
     --maths: Cambria, "Cambria Math", "Noto Serif", Georgia, serif;
-    --line-h: 28px;
+    --line-h: 30px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -22,11 +26,12 @@
       --margin: #e8897d; --ok: #9fd8ad; --pen: #ecd78c; --pen-ink: #1f2a24; --line: #3b4b43;
       --slip: #1d2823; --chip: #2a3a33; --chip-line: #44574d; --calc: #2c3c35;
       --ok-soft: #2a4234; --bad-soft: #4a2f2b;
+      --kraft: #6f5133; --kraft-deep: #5b4229; --kraft-ink: #f4e6d2; --label: #22302a; --label-line: #ecd78c;
     }
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
-  body { margin: 0; background: var(--desk); color: var(--ink); font: 15px/1.5 var(--font);
+  body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.5 var(--font);
          display: flex; flex-direction: column; }
   button, select, textarea, input { font: inherit; color: inherit; }
   :focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
@@ -34,19 +39,21 @@
   [hidden] { display: none !important; }
 
   /* Top bar */
-  .bar { display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: var(--paper);
+  .bar { display: flex; align-items: center; gap: 10px 16px; padding: 10px 24px; background: var(--paper);
          border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-  .brand { display: flex; align-items: baseline; gap: 8px; margin-right: 8px; }
-  .brand b { font-size: 24px; color: var(--pen); letter-spacing: .3px; }
-  .brand span { color: var(--muted); font-size: 14px; }
-  .settings { display: flex; gap: 8px; flex: 1; flex-wrap: wrap; }
-  .settings select { background: var(--slip); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px;
-                     font-size: 14px; max-width: 260px; }
-  .status { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--margin); }
+  .brand { display: flex; align-items: baseline; gap: 10px; margin-right: auto; }
+  .brand b { font-size: 26px; line-height: 1.1; color: var(--pen); }
+  .brand span { color: var(--muted); font-size: 15px; }
+  .bar .settings { display: flex; gap: 8px; flex-wrap: wrap; }
+  .bar .settings b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .bar .settings select { background: var(--slip); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px;
+                     font-size: 14px; max-width: 220px; }
+  .status { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--muted); background: none; border: 0; padding: 0; }
+  button.status { cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--margin); flex: none; }
   .dot.ready { background: var(--ok); }
-  .plain { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; cursor: pointer;
-           font-size: 14px; color: var(--ink); }
+  .plain { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 6px 14px; cursor: pointer;
+           font-size: 15px; color: var(--ink); }
   .plain:hover { border-color: var(--pen); }
 
   /* Conversation */
@@ -54,41 +61,58 @@
   @media (prefers-reduced-motion: reduce) { #thread { scroll-behavior: auto; } }
   .column { max-width: 800px; margin: 0 auto; }
 
-  .welcome { padding: 6vh 0 0 76px; }
-  .welcome h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; font-weight: 700; }
-  .welcome p { color: var(--muted); margin: 0 0 22px; max-width: 56ch; }
-  .demo-note { background: var(--paper); border-left: 3px solid var(--pen); padding: 10px 14px; border-radius: 4px; color: var(--ink) !important; }
-  .demo-note a { color: var(--pen); }
-  .starters { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
-  .starters button { text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
-                     padding: 12px 14px; cursor: pointer; line-height: 1.45; }
-  .starters button:hover { border-color: var(--pen); }
+  /* The open notebook: cover on the left, first page on the right. */
+  .welcome { display: grid; grid-template-columns: minmax(300px, 5fr) 8fr; max-width: 1180px; margin: 0 auto;
+             min-height: min(620px, calc(100vh - 290px)); filter: drop-shadow(0 18px 24px rgb(28 43 79 / .16)); }
+  .cover { position: relative; background: linear-gradient(to right, transparent calc(100% - 26px), var(--kraft-deep)), var(--kraft);
+           border-radius: 14px 0 0 14px; padding: 38px 48px 30px 36px; color: var(--kraft-ink); display: flex; flex-direction: column; }
+  .cover h1 { font-size: 92px; line-height: 1.05; margin: 0; font-weight: 700; }
+  .cover > p { margin: 2px 0 26px; font-size: 18px; line-height: 1.4; max-width: 24ch; }
+  .cover .label { margin-top: auto; background: var(--label); color: var(--ink); padding: 16px 20px 18px; border-radius: 3px;
+                  outline: 2px solid var(--label-line); outline-offset: -8px; box-shadow: 0 1px 2px rgb(0 0 0 / .25); }
+  .cover .settings { display: grid; grid-template-columns: 1fr; padding: 6px 4px 2px; }
+  .cover .settings label { display: grid; grid-template-columns: 78px minmax(0, 1fr); align-items: baseline; border-bottom: 1px solid var(--rule); }
+  .cover .settings b { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .cover .settings select { font-family: var(--hand); font-size: 19px; color: var(--pen); background: transparent; border: 0;
+                            padding: 5px 0 1px; width: 100%; min-width: 0; cursor: pointer; text-overflow: ellipsis; }
+  .cover .settings select option { font-family: var(--font); font-size: 16px; color: var(--ink); background: var(--paper); }
+  .first { border-radius: 0 14px 14px 0 !important; padding-top: 26px !important; box-shadow: none !important; }
+  .first h2 { font-size: 30px; line-height: 60px; margin: 0; font-weight: 700; }
+  .first p { margin: 0 0 30px; max-width: 58ch; }
+  .starters { list-style: none; margin: 0; padding: 0; }
+  .starters li { position: relative; }
+  .starters li::before { content: "Q."; position: absolute; left: -62px; width: 40px; text-align: center; color: var(--margin); font-weight: 700; }
+  .starters button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0 0 30px; cursor: pointer;
+                     font-family: var(--hand); font-size: 21px; line-height: 30px; color: var(--pen); }
+  .starters button:hover { text-decoration: underline 2px; text-underline-offset: 5px; }
+  .small-model { font-size: 16px; color: var(--muted); }
+  .small-model button { background: none; border: 0; padding: 0; color: var(--pen); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
   .turn { margin-bottom: 30px; }
   /* The notebook page: rules under each line of writing, red margin line on the left. */
   .page { position: relative; background-color: var(--paper);
           background-image:
             linear-gradient(to right, transparent 59px, var(--margin) 59px, var(--margin) 61px, transparent 61px),
-            repeating-linear-gradient(to bottom, transparent 0 22px, var(--rule) 22px 23px, transparent 23px var(--line-h));
+            repeating-linear-gradient(to bottom, transparent 0 24px, var(--rule) 24px 25px, transparent 25px var(--line-h));
           background-position: 0 0, 0 20px;
-          border-radius: 4px 12px 12px 4px; padding: 20px 28px 20px 78px; font-size: 17px; line-height: var(--line-h);
+          border-radius: 4px 12px 12px 4px; padding: 20px 28px 20px 78px; font-size: 18px; line-height: var(--line-h);
           box-shadow: 0 1px 0 var(--line); }
   @media (prefers-color-scheme: dark) {
     .page { background-image:
               linear-gradient(to right, transparent 59px, rgba(232,137,125,.55) 59px, rgba(232,137,125,.55) 61px, transparent 61px),
-              repeating-linear-gradient(to bottom, transparent 0 22px, var(--rule) 22px 23px, transparent 23px var(--line-h)); } }
+              repeating-linear-gradient(to bottom, transparent 0 24px, var(--rule) 24px 25px, transparent 25px var(--line-h)); } }
   .in-margin { position: absolute; left: 0; width: 59px; text-align: center; font-weight: 700; }
   .q-mark { color: var(--muted); font-size: 15px; }
   .grade { font-size: 26px; line-height: 1; }
   .grade.ok { color: var(--ok); }
   .grade.bad { color: var(--margin); font-size: 20px; }
-  .question { font-weight: 700; white-space: pre-wrap; word-wrap: break-word; }
+  .question { font-family: var(--hand); font-size: 21px; color: var(--pen); white-space: pre-wrap; word-wrap: break-word; }
   .mode-tag { display: inline-block; margin-left: 8px; padding: 0 9px; line-height: 22px; font-size: 13px; font-weight: 400;
               border-radius: 999px; background: var(--chip); color: var(--muted); vertical-align: 1px; }
-  .working { white-space: pre-wrap; color: var(--muted); }
+  .working { font-family: var(--hand); font-size: 19px; white-space: pre-wrap; color: var(--muted); }
+  .mode-tag { font-family: var(--font); }
   .answer { white-space: pre-wrap; word-wrap: break-word; margin-top: var(--line-h); }
-  .answer strong { color: var(--pen); font-weight: 700; }
-  @media (prefers-color-scheme: dark) { .answer strong { color: var(--pen); } }
+  .answer strong { font-weight: 700; }
   .final { text-decoration: underline double var(--margin); text-underline-offset: 6px; text-decoration-thickness: 1px; }
   .calc { display: inline-block; font-family: var(--maths); font-size: 16px; line-height: 22px; padding: 0 6px;
           border-radius: 5px; background: var(--calc); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -137,60 +161,96 @@
   .write { display: flex; gap: 10px; align-items: flex-end; }
   .boxes { flex: 1; display: flex; flex-direction: column; gap: 8px; }
   .boxes textarea { width: 100%; resize: none; background: var(--slip); border: 1px solid var(--line); border-radius: 10px;
-                    padding: 10px 12px; min-height: 48px; max-height: 200px; line-height: 1.5; font-size: 16px; }
+                    padding: 10px 14px 8px; min-height: 50px; max-height: 200px; line-height: 1.5; font-size: 19px; font-family: var(--hand); }
+  .boxes textarea::placeholder { font-family: var(--font); font-size: 17px; color: var(--muted); }
   .boxes textarea:focus { border-color: var(--pen); outline: none; }
   #send { background: var(--pen); color: var(--pen-ink); border: 0; border-radius: 10px; padding: 0 22px; height: 48px;
           font-weight: 700; cursor: pointer; min-width: 92px; }
   #send.stop { background: var(--margin); color: #fff; }
-  .notice { font-size: 13px; color: var(--margin); }
+  .notice { font-size: 14px; color: var(--margin); }
+  .model-line { color: var(--muted); }
+  .fetching { display: block; max-width: 420px; }
+  .fetching progress { display: block; width: 100%; height: 12px; margin: 9px 0; accent-color: var(--pen); }
+
+  /* Choosing the model that runs in the browser */
+  dialog { border: 0; border-radius: 12px; padding: 28px 30px 24px; max-width: 640px; width: calc(100% - 24px); background: var(--paper); color: var(--ink); }
+  dialog::backdrop { background: rgb(20 30 50 / .55); }
+  dialog h2 { margin: 0 0 8px; font-size: 26px; line-height: 1.2; }
+  dialog p { margin: 0 0 14px; }
+  .sizes { display: grid; gap: 10px; margin: 18px 0; }
+  .sizes button { display: grid; grid-template-columns: 1fr auto; gap: 2px 18px; text-align: left; padding: 14px 18px; cursor: pointer;
+                  background: var(--chip); border: 2px solid var(--chip-line); border-radius: 8px; }
+  .sizes button:hover { border-color: var(--pen); }
+  .sizes strong { font-size: 18px; }
+  .sizes .score { grid-row: span 2; align-self: center; text-align: right; font-size: 15px; color: var(--muted); line-height: 1.25; }
+  .sizes .score b { display: block; font-size: 26px; color: var(--ink); line-height: 1.1; }
+  .sizes small { font-size: 15px; color: var(--muted); }
+  dialog .fine { font-size: 15px; color: var(--muted); }
   .hint { font-size: 12px; color: var(--muted); }
 
   @media (max-width: 640px) {
     .bar { padding: 8px 12px; gap: 8px 10px; }
-    .brand { margin-right: auto; }
-    .settings { order: 3; flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
-    .settings select { max-width: 64vw; }
+    .bar .settings { order: 3; flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+    .bar .settings select { max-width: 64vw; }
+    .cover h1 { font-size: 64px; }
+    .cover { padding: 24px 20px 22px !important; }
+    .cover > p { margin-bottom: 16px; }
+    .first h2 { font-size: 25px; line-height: 30px; padding-bottom: 30px; }
+    .starters li::before { left: -50px; }
+    .page { --line-h: 30px; }
     .modes button { padding: 6px 10px; font-size: 13px; }
     #thread { padding: 18px 10px 8px; }
     .page { padding-left: 52px; padding-right: 16px; font-size: 16px;
             background-image: linear-gradient(to right, transparent 39px, var(--margin) 39px, var(--margin) 41px, transparent 41px),
-              repeating-linear-gradient(to bottom, transparent 0 22px, var(--rule) 22px 23px, transparent 23px var(--line-h)); }
+              repeating-linear-gradient(to bottom, transparent 0 24px, var(--rule) 24px 25px, transparent 25px var(--line-h)); }
     .in-margin { width: 39px; }
-    .welcome { padding-left: 4px; }
-    .welcome h1 { font-size: 27px; }
+    .hint { display: none; }
     details.book, .next { margin-left: 0; }
     .book-toggle { margin-left: 0; }
     .composer { padding: 10px 10px 12px; }
+  }
+  @media (max-width: 900px) {
+    .welcome { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .cover { border-radius: 14px 14px 0 0; background: linear-gradient(to bottom, transparent calc(100% - 16px), var(--kraft-deep)), var(--kraft); padding: 28px 30px 30px; }
+    .first { border-radius: 0 0 14px 14px !important; }
   }
 </style>
 </head>
 <body>
 <header class="bar">
   <div class="brand"><b>ஆசான்</b><span>Aasaan</span></div>
-  <div class="settings">
-    <label><span class="sr" data-t="board"></span><select id="board"></select></label>
-    <label><span class="sr" data-t="standard"></span><select id="standard"></select></label>
-    <label><span class="sr" data-t="subject"></span><select id="subject"></select></label>
-    <label><span class="sr" data-t="unit"></span><select id="unit"></select></label>
-    <label><span class="sr" data-t="language"></span>
-      <select id="language">
-        <option value="" data-t="auto"></option><option value="tamil">தமிழ்</option>
-        <option value="hindi">हिन्दी</option><option value="english">English</option>
-      </select></label>
-  </div>
-  <div class="status" role="status"><span class="dot" id="dot"></span><span id="status"></span></div>
+  <div id="barSettings"></div>
+  <button type="button" class="status" id="statusButton" disabled><span class="dot" id="dot"></span><span id="status" role="status"></span></button>
   <button class="plain" id="newChat" data-t="newChat"></button>
 </header>
 
 <main id="thread" aria-live="polite">
-  <div class="column" id="turns">
-    <section class="welcome" id="welcome">
-      <h1 data-t="welcome"></h1>
+  <section class="welcome" id="welcome">
+    <div class="cover">
+      <h1 lang="ta">ஆசான்</h1>
+      <p data-t="tagline"></p>
+      <div class="label" id="coverSettings">
+        <div class="settings" id="settings">
+          <label><b data-t="board"></b><select id="board"></select></label>
+          <label><b data-t="standard"></b><select id="standard"></select></label>
+          <label><b data-t="subject"></b><select id="subject"></select></label>
+          <label><b data-t="unit"></b><select id="unit"></select></label>
+          <label><b data-t="language"></b>
+            <select id="language">
+              <option value="" data-t="auto"></option><option value="tamil">தமிழ்</option>
+              <option value="hindi">हिन्दी</option><option value="english">English</option>
+            </select></label>
+        </div>
+      </div>
+    </div>
+    <div class="page first">
+      <h2 data-t="welcome"></h2>
       <p data-t="welcomeSub"></p>
-      <p class="demo-note" id="demoNote" hidden><span data-t="demoNote"></span> <a href="https://github.com/rajeshravi2004/aasaan" target="_blank" rel="noopener">github.com/rajeshravi2004/aasaan</a></p>
-      <div class="starters" id="starters"></div>
-    </section>
-  </div>
+      <ul class="starters" id="starters"></ul>
+      <p class="small-model" id="demoNote" hidden><span data-t="demoNote"></span> <button type="button" id="aboutModel" data-t="aboutModel"></button></p>
+    </div>
+  </section>
+  <div class="column" id="turns"></div>
 </main>
 
 <footer class="composer">
@@ -202,7 +262,7 @@
         <button type="button" data-mode="check" data-t="check"></button>
       </div>
       <label><span class="sr" data-t="marksLabel"></span><select id="marks" hidden></select></label>
-      <label class="book-toggle"><input type="checkbox" id="textbook" checked> <span data-t="useBook"></span></label>
+      <label class="book-toggle" id="bookToggle"><input type="checkbox" id="textbook" checked> <span data-t="useBook"></span></label>
     </div>
     <div class="notice" id="notice" hidden></div>
     <div class="write">
@@ -216,12 +276,21 @@
   </div>
 </footer>
 
+<dialog id="modelDialog" aria-labelledby="modelTitle">
+  <h2 id="modelTitle" data-t="modelTitle"></h2>
+  <p data-t="modelWhat"></p>
+  <div class="sizes" id="sizes"></div>
+  <p class="fine" data-t="modelFine"></p>
+  <form method="dialog"><button class="plain" data-t="notNow"></button>
+    <a class="fine" href="https://github.com/rajeshravi2004/aasaan" target="_blank" rel="noopener" data-t="sourceCode" style="margin-left:14px;color:var(--pen)"></a></form>
+</dialog>
+
 <script>
 const TEXT = {
   english: {
-    board: "Board", standard: "Class", classN: n => `Class ${n}`, subject: "Subject", unit: "Unit", language: "Answer in", auto: "Answer in: same as question",
+    board: "Board", standard: "Class", classN: n => `Class ${n}`, subject: "Subject", unit: "Unit",  
     newChat: "New chat", welcome: "What are we studying today?",
-    welcomeSub: "Ask in Tamil, Hindi or English. Aasaan explains step by step, re-checks every calculation and shows the page of your textbook it used.",
+    
     explain: "Explain", exam: "Exam answer", check: "Check my working", marksLabel: "Marks", useBook: "Use my textbook",
     ask: "Ask", stop: "Stop", anyUnit: "All units", maths: "Maths", science: "Science", physics: "Physics", chemistry: "Chemistry", marks: "marks",
     questionHint: "Type your question…", checkQuestionHint: "The question you solved…", workingHint: "Your working, step by step…",
@@ -234,14 +303,15 @@ const TEXT = {
     someBad: n => `${n} calculation${n > 1 ? "s" : ""} look wrong (marked ✗)`,
     copy: "Copy answer", copied: "Copied", stopped: "Stopped.",
     passageHidden: "When Aasaan runs on your computer, the passage from your textbook appears here.",
-    demoStatus: "Recorded demo", demoNote: "This online demo replays answers recorded on a laptop from the base model (Qwen3.5-4B), before Aasaan's fine-tuning, so try the example questions and their “Learn next” options. Tamil answers come with the fine-tuned model: the base model still uses the wrong Tamil textbook terms. To ask your own questions, run Aasaan on your computer:",
-    demoOnly: "This online demo can only replay recorded answers: try an example question or a “Learn next” option. To ask anything, run Aasaan on your computer (github.com/rajeshravi2004/aasaan).",
+     
+    
     noModel: "The model isn't running. Double-click tools\\start-model.bat, wait for “server is listening”, then ask again.",
+    tagline: "A patient teacher for Maths and Science, Class 10 to 12", language: "Answer", auto: "same language as the question", welcomeSub: "Ask in Tamil, Hindi or English. Aasaan explains step by step and re-checks the arithmetic.", demoStatus: "Example answers", demoNote: "Tap a question to see an answer recorded earlier. To ask your own, type it below: a small AI model on this device answers in English.", aboutModel: "About the small model", modelTitle: "Ask a small model", modelWhat: "Aasaan answers your own questions with a small AI model that runs on this device. It is downloaded once, then works without sending your questions anywhere.", modelFine: "This is the Qwen3.5 model as published, not yet trained for Aasaan. It answers in English here. It is fair at sums and weak at explaining theory: check important answers with your teacher or textbook. Best on a laptop; use Wi-Fi.", sizeOf: "{p} parameters, {mb} download", rightOf: "right, out of 30 test questions", smallLabel: "Download the small model", notNow: "Not now", sourceCode: "Source code", fetching: "Downloading the model: {p}%", starting: "Starting the model…", thinking: "Reading the question…", running: "{name} on this device", modelFailed: "The model could not start on this device: {why}", disclaimer: "Written by a small model. Check it before you rely on it.",
   },
   tamil: {
-    board: "பாடத்திட்டம்", standard: "வகுப்பு", classN: n => `${n}ஆம் வகுப்பு`, subject: "பாடம்", unit: "அலகு", language: "விடை மொழி", auto: "விடை மொழி: கேள்வியின் மொழி",
+    board: "பாடத்திட்டம்", standard: "வகுப்பு", classN: n => `${n}ஆம் வகுப்பு`, subject: "பாடம்", unit: "அலகு",  
     newChat: "புதிய உரையாடல்", welcome: "இன்று என்ன படிக்கலாம்?",
-    welcomeSub: "தமிழ், ஆங்கிலம் அல்லது இந்தியில் கேளுங்கள். ஆசான் படிப்படியாக விளக்கும், ஒவ்வொரு கணக்கீட்டையும் மீண்டும் சரிபார்க்கும், பயன்படுத்திய பாடநூல் பக்கத்தையும் காட்டும்.",
+    
     explain: "விளக்கம்", exam: "தேர்வு விடை", check: "என் தீர்வைச் சரிபார்", marksLabel: "மதிப்பெண்", useBook: "என் பாடநூலைப் பயன்படுத்து",
     ask: "கேள்", stop: "நிறுத்து", anyUnit: "எல்லா அலகுகளும்", maths: "கணிதம்", science: "அறிவியல்", physics: "இயற்பியல்", chemistry: "வேதியியல்", marks: "மதிப்பெண்",
     questionHint: "உங்கள் கேள்வியைத் தட்டச்சு செய்யுங்கள்…", checkQuestionHint: "நீங்கள் தீர்த்த கேள்வி…", workingHint: "உங்கள் தீர்வு, படிப்படியாக…",
@@ -254,14 +324,15 @@ const TEXT = {
     someBad: n => `${n} கணக்கீடு(கள்) தவறாகத் தெரிகிறது (✗ பார்க்கவும்)`,
     copy: "விடையை நகலெடு", copied: "நகலெடுக்கப்பட்டது", stopped: "நிறுத்தப்பட்டது.",
     passageHidden: "ஆசான் உங்கள் கணினியில் இயங்கும்போது, உங்கள் பாடநூலின் பகுதி இங்கே தோன்றும்.",
-    demoStatus: "பதிவு செய்யப்பட்ட முன்னோட்டம்", demoNote: "இந்த இணைய முன்னோட்டம், பயிற்சிக்கு முந்தைய அடிப்படை மாதிரியின் (Qwen3.5-4B) பதிவு செய்யப்பட்ட ஆங்கில, இந்தி விடைகளைக் காட்டுகிறது. அடிப்படை மாதிரி இன்னும் தவறான தமிழ்ப் பாடநூல் சொற்களைப் பயன்படுத்துவதால், தமிழ் விடைகள் பயிற்சி பெற்ற ஆசானுடன் வரும். உங்கள் சொந்தக் கேள்விகளைக் கேட்க, உங்கள் கணினியில் இயக்குங்கள்:",
-    demoOnly: "இந்த இணைய முன்னோட்டம் பதிவு செய்யப்பட்ட விடைகளை மட்டுமே காட்டும்: எடுத்துக்காட்டுக் கேள்வியையோ “அடுத்து கற்க” தேர்வையோ முயலுங்கள். எதையும் கேட்க, ஆசானை உங்கள் கணினியில் இயக்குங்கள் (github.com/rajeshravi2004/aasaan).",
+     
+    
     noModel: "மாதிரி இயங்கவில்லை. tools\\start-model.bat-ஐ இருமுறை சொடுக்கி, “server is listening” வந்ததும் மீண்டும் கேளுங்கள்.",
+    tagline: "10 முதல் 12ஆம் வகுப்பு வரை கணிதம், அறிவியலுக்கு ஒரு பொறுமையான ஆசிரியர்", language: "விடை மொழி", auto: "கேள்வியின் மொழி", welcomeSub: "தமிழ், ஆங்கிலம் அல்லது இந்தியில் கேளுங்கள். ஆசான் படிப்படியாக விளக்கும்; கணக்கீடுகளை மீண்டும் சரிபார்க்கும்.", demoStatus: "எடுத்துக்காட்டு விடைகள்", demoNote: "முன்பே பதிவு செய்த விடையைப் பார்க்க ஒரு கேள்வியைத் தொடுங்கள். உங்கள் சொந்தக் கேள்வியைக் கீழே தட்டச்சு செய்யுங்கள்: ஒரு சிறிய AI மாதிரி இந்தச் சாதனத்திலேயே ஆங்கிலத்தில் விடை தரும்.", aboutModel: "சிறிய மாதிரியைப் பற்றி", modelTitle: "சிறிய மாதிரியிடம் கேளுங்கள்", modelWhat: "உங்கள் கேள்விகளுக்கு இந்தச் சாதனத்திலேயே இயங்கும் சிறிய AI மாதிரி விடை தரும். ஒரு முறை பதிவிறக்கினால் போதும்; உங்கள் கேள்விகள் எங்கும் அனுப்பப்படாது.", modelFine: "இது வெளியிடப்பட்டபடியே உள்ள Qwen3.5 மாதிரி; ஆசானுக்காக இன்னும் பயிற்சி அளிக்கப்படவில்லை. இங்கு ஆங்கிலத்தில் மட்டும் விடை தரும்; தவறுகளும் செய்யும். முக்கியமான விடைகளை ஆசிரியரிடமோ பாடநூலிலோ சரிபார்க்கவும். மடிக்கணினியும் Wi-Fi-யும் சிறந்தவை.", sizeOf: "{p} அளவுருக்கள், {mb} பதிவிறக்கம்", rightOf: "30 கணக்குகளில் சரியானவை", smallLabel: "சிறிய மாதிரியைப் பதிவிறக்கு", notNow: "இப்போது வேண்டாம்", sourceCode: "மூல நிரல்", fetching: "மாதிரி பதிவிறங்குகிறது: {p}%", starting: "மாதிரி தொடங்குகிறது…", thinking: "கேள்வியைப் படிக்கிறது…", running: "{name}, இந்தச் சாதனத்தில்", modelFailed: "இந்தச் சாதனத்தில் மாதிரியைத் தொடங்க முடியவில்லை: {why}", disclaimer: "ஒரு சிறிய மாதிரி எழுதியது. பயன்படுத்தும் முன் சரிபார்க்கவும்.",
   },
   hindi: {
-    board: "बोर्ड", standard: "कक्षा", classN: n => `कक्षा ${n}`, subject: "विषय", unit: "अध्याय", language: "उत्तर की भाषा", auto: "उत्तर की भाषा: प्रश्न जैसी",
+    board: "बोर्ड", standard: "कक्षा", classN: n => `कक्षा ${n}`, subject: "विषय", unit: "अध्याय",  
     newChat: "नई बातचीत", welcome: "आज क्या पढ़ें?",
-    welcomeSub: "हिंदी, अंग्रेज़ी या तमिल में पूछें। आसान चरण-दर-चरण समझाता है, हर गणना दोबारा जाँचता है और पाठ्यपुस्तक का वह पृष्ठ दिखाता है जिसका उपयोग किया।",
+    
     explain: "समझाइए", exam: "परीक्षा उत्तर", check: "मेरा हल जाँचें", marksLabel: "अंक", useBook: "मेरी पाठ्यपुस्तक का उपयोग करें",
     ask: "पूछें", stop: "रोकें", anyUnit: "सभी अध्याय", maths: "गणित", science: "विज्ञान", physics: "भौतिकी", chemistry: "रसायन विज्ञान", marks: "अंक",
     questionHint: "अपना प्रश्न लिखें…", checkQuestionHint: "जो प्रश्न आपने हल किया…", workingHint: "आपका हल, चरण-दर-चरण…",
@@ -274,9 +345,10 @@ const TEXT = {
     someBad: n => `${n} गणना(एँ) गलत लगती हैं (✗ देखें)`,
     copy: "उत्तर कॉपी करें", copied: "कॉपी हो गया", stopped: "रोका गया।",
     passageHidden: "जब आसान आपके कंप्यूटर पर चलता है, तो आपकी पाठ्यपुस्तक का अंश यहाँ दिखता है।",
-    demoStatus: "रिकॉर्ड किया गया डेमो", demoNote: "यह ऑनलाइन डेमो आसान की फ़ाइन-ट्यूनिंग से पहले के बेस मॉडल (Qwen3.5-4B) के, लैपटॉप पर रिकॉर्ड किए गए उत्तर दिखाता है। उदाहरण प्रश्न और उनके “आगे सीखें” विकल्प आज़माएँ। अपने प्रश्न पूछने के लिए आसान को अपने कंप्यूटर पर चलाएँ:",
-    demoOnly: "यह ऑनलाइन डेमो केवल रिकॉर्ड किए गए उत्तर दिखा सकता है: कोई उदाहरण प्रश्न या “आगे सीखें” विकल्प आज़माएँ। कुछ भी पूछने के लिए आसान को अपने कंप्यूटर पर चलाएँ (github.com/rajeshravi2004/aasaan).",
+     
+    
     noModel: "मॉडल नहीं चल रहा। tools\\start-model.bat पर डबल-क्लिक करें, “server is listening” दिखने पर फिर पूछें।",
+    tagline: "कक्षा 10 से 12 तक गणित और विज्ञान के लिए एक धैर्यवान शिक्षक", language: "उत्तर की भाषा", auto: "प्रश्न की भाषा", welcomeSub: "हिंदी, अंग्रेज़ी या तमिल में पूछें। आसान चरण-दर-चरण समझाता है और गणनाएँ दोबारा जाँचता है।", demoStatus: "उदाहरण उत्तर", demoNote: "पहले से रिकॉर्ड किया गया उत्तर देखने के लिए कोई प्रश्न चुनें। अपना प्रश्न नीचे लिखें: एक छोटा AI मॉडल इसी डिवाइस पर अंग्रेज़ी में उत्तर देगा।", aboutModel: "छोटे मॉडल के बारे में", modelTitle: "छोटे मॉडल से पूछें", modelWhat: "आपके अपने प्रश्नों के उत्तर इसी डिवाइस पर चलने वाला एक छोटा AI मॉडल देता है। इसे एक बार डाउनलोड करना होता है; आपके प्रश्न कहीं नहीं भेजे जाते।", modelFine: "यह Qwen3.5 मॉडल जैसा प्रकाशित हुआ वैसा ही है, आसान के लिए अभी प्रशिक्षित नहीं। यहाँ यह अंग्रेज़ी में उत्तर देता है और गलतियाँ भी करता है: ज़रूरी उत्तर शिक्षक या पाठ्यपुस्तक से मिला लें। लैपटॉप और Wi-Fi सबसे अच्छे रहेंगे।", sizeOf: "{p} पैरामीटर, {mb} डाउनलोड", rightOf: "हमारे 30 सवालों में से सही", smallLabel: "छोटा मॉडल डाउनलोड करें", notNow: "अभी नहीं", sourceCode: "सोर्स कोड", fetching: "मॉडल डाउनलोड हो रहा है: {p}%", starting: "मॉडल शुरू हो रहा है…", thinking: "प्रश्न पढ़ रहा है…", running: "{name}, इसी डिवाइस पर", modelFailed: "इस डिवाइस पर मॉडल शुरू नहीं हो सका: {why}", disclaimer: "एक छोटे मॉडल ने लिखा है। भरोसा करने से पहले जाँच लें।",
   },
 };
 // Example questions per "class-subject".
@@ -377,8 +449,9 @@ function fillStarters() {
   let list = (all[lang] || all.english).filter(recorded);
   if (!list.length) list = all.english.filter(recorded);
   $("starters").replaceChildren(...list.map(q => {
-    const b = document.createElement("button"); b.type = "button"; b.textContent = q;
-    b.onclick = () => send({ question: q, mode: "explain" }); return b;
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.textContent = q; b.onclick = () => send({ question: q, mode: "explain" });
+    li.append(b); return li;
   }));
 }
 function applyText() {
@@ -392,7 +465,7 @@ function applyText() {
 function setStatus(ready) {
   state.ready = ready;
   $("dot").classList.toggle("ready", ready);
-  $("status").textContent = DEMO ? t("demoStatus") : ready ? t("ready") : t("offline");
+  $("status").textContent = DEMO ? modelStatus() : ready ? t("ready") : t("offline");
   $("notice").hidden = ready; $("notice").textContent = t("noModel");
 }
 function setMode(next) {
@@ -402,6 +475,13 @@ function setMode(next) {
   $("working").hidden = next !== "check";
   $("question").placeholder = next === "check" ? t("checkQuestionHint") : t("questionHint");
 }
+
+// The settings are written on the cover's name label; once a conversation starts they move to the top bar.
+function showWelcome(show) {
+  $("welcome").hidden = !show; $("newChat").hidden = show;
+  $(show ? "coverSettings" : "barSettings").append($("settings"));
+}
+function fill(key, values) { return t(key).replace(/\{(\w+)\}/g, (_, name) => values[name]); }
 
 /* ---------- rendering an answer ---------- */
 function escapeHtml(s) {
@@ -531,6 +611,10 @@ function turnView(turn) {
 function paint(turn, el) {
   const lang = turn.lang || uiLanguage();
   const answer = el.querySelector(".answer");
+  if (turn.wait) {
+    answer.innerHTML = `<span class="fetching">${escapeHtml(turn.wait.text)}${turn.wait.value == null ? "" : `<progress max="1" value="${turn.wait.value}"></progress>`}</span>`;
+    return;
+  }
   answer.innerHTML = render(turn.text, turn.checks);
   answer.classList.toggle("writing", turn.status === "writing");
   if (turn.error) answer.insertAdjacentHTML("beforeend", `${turn.text ? "\n\n" : ""}<span class="error">${escapeHtml(turn.error)}</span>`);
@@ -538,7 +622,8 @@ function paint(turn, el) {
 
   const known = (turn.checks || []).filter(c => c.ok !== null), bad = known.filter(c => !c.ok).length;
   const grade = el.querySelector(".grade"), summary = el.querySelector(".summary");
-  grade.hidden = !known.length;
+  // A small model can do right arithmetic with the wrong formula, so its answers get no big tick.
+  grade.hidden = !known.length || (turn.small && !bad);
   if (known.length) {
     grade.textContent = bad ? `✗${bad}` : "✓";
     grade.className = `in-margin grade ${bad ? "bad" : "ok"}`;
@@ -546,6 +631,7 @@ function paint(turn, el) {
     summary.textContent = bad ? tr(lang, "someBad")(bad) : tr(lang, "allOk")(known.length);
     summary.classList.toggle("bad", bad > 0);
   }
+  if (turn.small) summary.textContent = `${known.length ? `${summary.textContent}. ` : ""}${t("disclaimer")}`;
   const copy = el.querySelector(".copy");
   copy.hidden = !(turn.text && turn.status !== "writing");
   copy.textContent = tr(lang, "copy");
@@ -605,19 +691,86 @@ async function* liveEvents(request, signal) {
   }
 }
 
-// The hosted demo has no model. It replays answers recorded from the real app (see demo/), keyed by
-// the question, the mode and the question before it, and says so for anything else.
+// Online there is no server. The example questions replay answers recorded from the real app (see demo/),
+// keyed by the question, the mode and the question before it. Anything else is answered by a small model
+// that runs in the browser (demo/browser/tutor.js), after the student agrees to download it.
 const DEMO = window.AASAAN_DEMO || null;
+const CHOICE = "aasaan.model";
+const model = { key: null, state: "none", progress: 0, done: null, tutor: null };
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 function demoKey(r) {
   return [r.question.trim(), r.mode, r.marks || "", r.history.length ? r.history.at(-1).question.trim() : ""].join("|");
 }
+function modelStatus() {
+  if (model.state === "loading") return model.progress < 1 ? fill("fetching", { p: Math.floor(model.progress * 100) }) : t("starting");
+  if (model.state === "ready") return fill("running", { name: model.tutor.MODELS[model.key].name });
+  return t("demoStatus");
+}
+async function tutorModule() { return model.tutor ??= await import("./browser/tutor.js"); }
+function prepare(key) {  // download if needed, then start
+  Object.assign(model, { key, state: "loading", progress: 0 });
+  model.done = model.tutor.load(key, p => { model.progress = p; setStatus(true); })
+    .then(() => { model.state = "ready"; try { localStorage.setItem(CHOICE, key); } catch {} })
+    .catch(error => { model.state = "failed"; model.error = error; })
+    .finally(() => setStatus(true));
+  setStatus(true);
+}
+// Opens the dialog; resolves to the chosen model's key, or null for "Not now".
+async function chooseModel() {
+  const { MODELS } = await tutorModule();
+  return new Promise(resolve => {
+    $("sizes").replaceChildren(...Object.entries(MODELS).map(([key, m]) => {
+      const b = document.createElement("button"); b.type = "button";
+      const size = m.megabytes < 1000 ? `${m.megabytes} MB` : `${(m.megabytes / 1000).toFixed(1)} GB`;
+      b.innerHTML = `<strong></strong><span class="score"><b>${m.right}</b><span></span></span><small></small>`;
+      b.querySelector("strong").textContent = t(`${key}Label`);
+      b.querySelector(".score span").textContent = t("rightOf");
+      b.querySelector("small").textContent = `${m.name}: ${fill("sizeOf", { p: m.parameters, mb: size })}`;
+      b.onclick = () => { $("modelDialog").onclose = null; $("modelDialog").close(); resolve(key); };
+      return b;
+    }));
+    $("modelDialog").onclose = () => resolve(null);
+    $("modelDialog").showModal();
+  });
+}
+async function aboutModel() {
+  if (model.state === "loading" || state.busy) return;
+  const key = await chooseModel();
+  if (key && !(key === model.key && model.state === "ready")) prepare(key);
+}
+async function* smallModelEvents(request, signal) {
+  const stop = () => { if (signal.aborted) throw new DOMException("Stopped", "AbortError"); };
+  await tutorModule();
+  if (!["loading", "ready"].includes(model.state)) {
+    let key = null;
+    try { key = localStorage.getItem(CHOICE); } catch {}
+    if (!model.tutor.MODELS[key] || model.state === "failed") key = await chooseModel();
+    if (!key) { yield { type: "cancel" }; return; }
+    prepare(key);
+  }
+  while (model.state === "loading") {
+    yield { type: "wait", text: modelStatus(), value: model.progress < 1 ? model.progress : null };
+    await pause(200); stop();
+  }
+  if (model.state === "failed") { yield { type: "error", error: fill("modelFailed", { why: model.error?.message || "" }) }; return; }
+  yield { type: "wait", text: t("thinking"), value: null };
+  let text = "";
+  for await (const piece of model.tutor.ask(request, signal)) { text += piece; yield { type: "text", text: piece }; }
+  stop();
+  const { tagCalculations } = await import("./browser/calc.js");
+  yield { type: "done", language: "english", small: true, ...tagCalculations(tidy(text)) };
+}
 async function* demoEvents(request, signal) {
-  const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
   const recorded = DEMO.answers[demoKey(request)];
-  if (!recorded) { await pause(300); yield { type: "error", error: t("demoOnly") }; return; }
+  if (!recorded) { yield* smallModelEvents(request, signal); return; }
+  const { tagCalculations } = await import("./browser/calc.js");
   await pause(500);
   for (const event of recorded) {
     if (signal.aborted) throw new DOMException("Stopped", "AbortError");
+    if (event.type === "done" && !event.checks?.length) {  // the base model did not mark its calculations
+      const whole = recorded.find(e => e.type === "text").text;
+      yield { ...event, ...tagCalculations(tidy(whole)) }; continue;
+    }
     if (event.type !== "text") { if (event.type === "next") await pause(700); yield event; continue; }
     for (let i = 0; i < event.text.length; i += 8) {  // type it out at a readable pace
       if (signal.aborted) throw new DOMException("Stopped", "AbortError");
@@ -638,7 +791,7 @@ async function send({ question, mode = "explain", marks = null, working = null, 
   const turn = { question, mode, marks, working, kind, board, standard, subject, text: "", checks: null, steps: [],
                  passage: null, lang: $("language").value || null, status: "writing" };
   state.turns.push(turn);
-  $("welcome").hidden = true;
+  showWelcome(false);
   turn.el = turnView(turn); $("turns").append(turn.el); paint(turn, turn.el); scrollDown();
   setBusy(true);
   state.controller = new AbortController();
@@ -647,9 +800,11 @@ async function send({ question, mode = "explain", marks = null, working = null, 
                       mode, marks, student_answer: working, use_textbook: $("textbook").checked, history };
     const source = DEMO ? demoEvents(request, state.controller.signal) : liveEvents(request, state.controller.signal);
     for await (const event of source) {
+      turn.wait = event.type === "wait" ? event : null;
+      if (event.type === "cancel") { takeBack(turn); return; }
       if (event.type === "passage") turn.passage = event;
       else if (event.type === "text") turn.text += event.text;
-      else if (event.type === "done") { turn.checks = event.checks; turn.lang = event.language; turn.status = "suggesting"; }
+      else if (event.type === "done") { if (event.text) turn.text = event.text; turn.small = event.small; turn.checks = event.checks; turn.lang = event.language; turn.status = "suggesting"; }
       else if (event.type === "next") turn.steps = event.steps;
       else if (event.type === "error") throw new Error(event.error);
       const nearBottom = $("thread").scrollHeight - $("thread").scrollTop - $("thread").clientHeight < 120;
@@ -662,10 +817,19 @@ async function send({ question, mode = "explain", marks = null, working = null, 
     else { turn.status = "error"; turn.error = `${err.message} ${state.ready ? "" : t("noModel")}`.trim(); }
   } finally {
     state.controller = null;
+    turn.wait = null;
     setBusy(false);
     paint(turn, turn.el);
     save();
   }
+}
+
+// The student said "Not now" to the download: put the question back in the box.
+function takeBack(turn) {
+  state.turns = state.turns.filter(x => x !== turn);
+  turn.el.remove();
+  if (!state.turns.length) showWelcome(true);
+  $("question").value = turn.question; grow($("question"));
 }
 
 function sendFromComposer() {
@@ -684,7 +848,7 @@ function newChat() {
   if (state.busy) state.controller?.abort();
   state.turns.forEach(x => x.el?.remove());
   state.turns = []; save();
-  $("welcome").hidden = false; $("question").focus();
+  showWelcome(true); $("question").focus();
 }
 function restore() {
   let saved = [];
@@ -694,8 +858,8 @@ function restore() {
     if (!state.info.curriculum[turn.board]) continue;
     state.turns.push(turn); turn.el = turnView(turn); $("turns").append(turn.el); paint(turn, turn.el);
   }
-  $("welcome").hidden = state.turns.length > 0;
-  scrollDown();
+  showWelcome(!state.turns.length);
+  if (state.turns.length) scrollDown();
 }
 
 async function checkHealth() {
@@ -703,7 +867,9 @@ async function checkHealth() {
 }
 async function start() {
   state.info = DEMO ? DEMO.info : await (await fetch("/api/info")).json();
-  $("demoNote").hidden = !DEMO;
+  $("demoNote").hidden = $("statusButton").disabled = !DEMO;
+  $("bookToggle").hidden = Boolean(DEMO);  // the textbook search needs the app on a computer
+  if (DEMO) $("aboutModel").onclick = $("statusButton").onclick = aboutModel;
   for (const [key, b] of Object.entries(state.info.curriculum)) $("board").append(option(key, b.name));
   setMode("explain");
   applyText();
@@ -722,7 +888,7 @@ async function start() {
     });
   }
   restore();
-  $("question").focus();
+  if (matchMedia("(hover: hover)").matches) $("question").focus({ preventScroll: true });  // no keyboard popping up on phones
   if (!DEMO) setInterval(checkHealth, 15000);
 }
 start();

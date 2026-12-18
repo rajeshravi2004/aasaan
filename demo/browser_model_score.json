@@ -1,0 +1,618 @@
+{
+ "Qwen3.5-0.8B Q4_K_M": {
+  "correct": 25,
+  "of": 30,
+  "rows": [
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Find the sum of the first 20 terms of 3, 7, 11, …",
+    "gold": [
+     820
+    ],
+    "correct": true,
+    "answer": "To find the sum of the first 20 terms of the sequence 3, 7, 11, …, we first need to determine the pattern of the numbers.\nThe sequence is an arithmetic progression where the first term ($a$) is 3 and the common difference ($d$) is 4.\nThe formula for the $n$-th term of an arithmetic progression is $a_n = a + (n-1)d$.\nThe sum of the first $n$ terms of an arithmetic progression is $S_n = \\frac{n}{2}(2a + (n-1)d)$.\nHere, $n = 20$, $a = 3$, and $d = 4$.\nFirst, let's calculate the sum of the first 10 terms to find the next term.\n$S_{10} = \\frac{10}{2}(2 \\times 3 + (10-1) \\times 4) = 5(6 + 36) = 5 \\times 42 = 210$.\nThe 11th term is $a_{11} = 210 + 4 = 214$.\nNow, let's find the sum of the first 20 terms directly using the formula.\n$S_{20} = \\frac{20}{2}(2 \\times 3 + (20-1) \\times 4) = 10(6 + 76) = 10 \\times 82 = 820$.\nAnswer: 820"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Find the 15th term of the AP 4, 9, 14, …",
+    "gold": [
+     74
+    ],
+    "correct": true,
+    "answer": "To find the 15th term of an Arithmetic Progression (AP), we use the formula: $T_n = a + (n-1)d$, where $a$ is the first term and $d$ is the common difference.\n\n**Step 1:** Identify the given values.\n- First term ($a$) = 4\n- Common difference ($d$) = 9 - 4 = 5\n- Number of terms ($n$) = 15\n\n**Step 2:** Substitute these values into the formula.\n$T_{15} = 4 + (15-1) \\times 5$\n\n**Step 3:** Calculate the result.\n$T_{15} = 4 + 14 \\times 5$\n$T_{15} = 4 + 70$\n$T_{15} = 74$\n\nAnswer: 74"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Find the HCF of 96 and 404.",
+    "gold": [
+     4
+    ],
+    "correct": false,
+    "answer": "1. First, let's find the prime factorization of both numbers.\n   - 96 = 2 × 2 × 2 × 2 × 3 × 2 = 2⁴ × 3\n   - 404 = 2 × 2 × 101 = 2² × 101\n2. To find the Highest Common Factor (HCF), we look for the largest number that divides both. We take the lowest power of each prime factor present in both.\n   - The common prime factors are 2 and 3.\n   - The HCF is 2 × 3 = 6.\n   - *Calculation:* 96 ÷ 6 = 16, and 404 ÷ 6 = 67.\nAnswer: 6"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Solve x² − 5x + 6 = 0.",
+    "gold": [
+     2,
+     3
+    ],
+    "correct": false,
+    "answer": "1. First, we need to find the two numbers that multiply to 6 and add up to 5. These are 1 and 6.\n2. Since the equation is $x^2 - 5x + 6 = 0$, we can rewrite it as $(x - 1)(x - 6) = 0$.\n3. Now, we set each factor to zero to find the roots.\n4. $x - 1 = 0$ gives $x = 1$.\n5. $x - 6 = 0$ gives $x = 6$.\nAnswer: The roots are 1 and 6."
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Find the distance between the points (1, 2) and (4, 6).",
+    "gold": [
+     5
+    ],
+    "correct": true,
+    "answer": "1. First, we need to find the distance between two points using the distance formula.\n2. The formula is: $d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$.\n3. Plugging in the coordinates: $x_1 = 1, y_1 = 2$ and $x_2 = 4, y_2 = 6$.\n4. The calculation is: $d = \\sqrt{(4 - 1)^2 + (6 - 2)^2}$.\n5. Simplifying the numbers: $d = \\sqrt{3^2 + 4^2}$.\n6. The calculation is: $d = \\sqrt{9 + 16}$.\n7. The calculation is: $d = \\sqrt{25}$.\n8. The calculation is: $d = 5$.\nAnswer: 5"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Find the curved surface area of a cylinder of radius 7 cm and height 10 cm. (π = 22/7)",
+    "gold": [
+     440
+    ],
+    "correct": true,
+    "answer": "1. First, we need to find the circumference of the base of the cylinder.\n   Formula: Circumference = $2\\pi r$\n   Calculation: $2 \\times \\frac{22}{7} \\times 7 = 44$ cm.\n\n2. Next, we calculate the area of the base of the cylinder.\n   Formula: Area of base = $\\pi r^2$\n   Calculation: $\\frac{22}{7} \\times 7^2 = \\frac{22}{7} \\times 49 = 154$ cm².\n\n3. Finally, we add the area of the base to the curved surface area to get the total curved surface area.\n   Formula: Curved Surface Area = $2\\pi rh$\n   Calculation: $2 \\times \\frac{22}{7} \\times 10 = \\frac{440}{7}$ cm².\n\nAnswer: $\\frac{440}{7}$ cm²"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Two dice are thrown. How many outcomes have a sum of 7?",
+    "gold": [
+     6
+    ],
+    "correct": true,
+    "answer": "To find the number of outcomes where the sum of two dice is 7, we can use the formula for combinations: $C(n, k) = \\frac{n!}{k!(n-k)!}$. Here, $n=6$ (total outcomes) and $k=3$ (outcomes where the sum is 7).\n\n1.  **Identify the total number of outcomes**: When two dice are thrown, there are $6 \\times 6 = 36$ possible combinations.\n2.  **Find the number of favorable outcomes**: We need to list the pairs that add up to 7:\n    *   (1, 6)\n    *   (2, 5)\n    *   (3, 4)\n    *   (4, 3)\n    *   (5, 2)\n    *   (6, 1)\n3.  **Count the favorable outcomes**: There are exactly 6 such pairs.\n4.  **Calculate the probability**: The probability is the ratio of favorable outcomes to total outcomes, which is $\\frac{6}{36} = \\frac{1}{6}$.\n\nAnswer: 6"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Find the mean of 4, 8, 15, 16, 23, 42.",
+    "gold": [
+     18
+    ],
+    "correct": true,
+    "answer": "To find the mean, we first need to add all the numbers together.\nStep 1: Add the numbers: 4 + 8 + 15 + 16 + 23 + 42 = 108.\nStep 2: Divide the sum by the count of numbers.\nStep 3: Divide 108 by 6.\nAnswer: 18"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Solve: x + y = 10, x − y = 4.",
+    "gold": [
+     7,
+     3
+    ],
+    "correct": true,
+    "answer": "1. First, we have two equations:\n   - x + y = 10\n   - x − y = 4\n\n2. To eliminate the variable $y$, add the two equations together:\n   $(x + y) + (x - y) = 10 + 4$\n   $2x = 14$\n\n3. Now, solve for $x$ by dividing both sides by 2:\n   $x = 7$\n\n4. Substitute $x = 7$ back into the first equation to find $y$:\n   $7 + y = 10$\n   $y = 3$\n\nAnswer: x = 7, y = 3"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Find the volume of a cone of radius 3 cm and height 14 cm. (π = 22/7)",
+    "gold": [
+     132
+    ],
+    "correct": true,
+    "answer": "1. The formula for the volume of a cone is $V = \\frac{1}{3} \\pi r^2 h$.\n2. Substitute the given radius $r = 3$ cm and height $h = 14$ cm into the formula: $V = \\frac{1}{3} \\times \\frac{22}{7} \\times (3)^2 \\times 14$.\n3. Calculate the radius squared: $3^2 = 9$.\n4. Substitute this back into the formula: $V = \\frac{1}{3} \\times \\frac{22}{7} \\times 9 \\times 14$.\n5. Simplify the fraction $\\frac{9}{3} = 3$, so the formula becomes $V = \\frac{22}{7} \\times 3 \\times 14$.\n6. Multiply the numbers: $3 \\times 14 = 42$, then $42 \\times \\frac{22}{7} = 6 \\times 22 = 132$.\n7. The final volume is 132 cm³.\nAnswer: 132 cm³"
+   },
+   {
+    "class": 10,
+    "subject": "science",
+    "question": "Resistors of 4 Ω and 6 Ω are in series across 10 V. Find the current.",
+    "gold": [
+     1
+    ],
+    "correct": true,
+    "answer": "1. Identify the given values:\n   - Resistance of the first resistor ($R_1$) = 4 Ω\n   - Resistance of the second resistor ($R_2$) = 6 Ω\n   - Total voltage ($V$) = 10 V\n   - The resistors are connected in series.\n\n2. Calculate the total resistance ($R_{total}$):\n   Since they are in series, the total resistance is the sum of individual resistances.\n   $R_{total} = R_1 + R_2$\n   $R_{total} = 4 \\, \\Omega + 6 \\, \\Omega = 10 \\, \\Omega$\n\n3. Calculate the current ($I$) using Ohm's Law ($V = I \\times R$):\n   $I = \\frac{V}{R_{total}}$\n   $I = \\frac{10 \\, V}{10 \\, \\Omega}$\n   $I = 1 \\, A$\n\nAnswer: 1 A"
+   },
+   {
+    "class": 10,
+    "subject": "science",
+    "question": "Find the equivalent resistance of 6 Ω and 3 Ω in parallel.",
+    "gold": [
+     2
+    ],
+    "correct": true,
+    "answer": "1. First, we need to find the equivalent resistance of the two resistors in parallel.\n2. The formula for the equivalent resistance ($R_{eq}$) of two resistors ($R_1$ and $R_2$) connected in parallel is:\n   $$ \\frac{1}{R_{eq}} = \\frac{1}{R_1} + \\frac{1}{R_2} $$\n3. Now, let's calculate the value for the first resistor ($R_1 = 6 \\, \\Omega$):\n   $$ \\frac{1}{R_{eq1}} = \\frac{1}{6} $$\n4. Next, let's calculate the value for the second resistor ($R_2 = 3 \\, \\Omega$):\n   $$ \\frac{1}{R_{eq2}} = \\frac{1}{3} $$\n5. To find the total equivalent resistance, we add the reciprocals:\n   $$ \\frac{1}{R_{eq}} = \\frac{1}{6} + \\frac{1}{3} $$\n   $$ \\frac{1}{R_{eq}} = \\frac{1}{6} + \\frac{2}{6} $$\n   $$ \\frac{1}{R_{eq}} = \\frac{3}{6} $$\n   $$ R_{eq} = \\frac{6}{3} $$\n   $$ R_{eq} = 2 \\, \\Omega $$\nAnswer: 2 Ω"
+   },
+   {
+    "class": 10,
+    "subject": "science",
+    "question": "A force of 20 N acts on a 4 kg body. Find its acceleration.",
+    "gold": [
+     5
+    ],
+    "correct": true,
+    "answer": "1. The formula for acceleration ($a$) is $a = F/m$, where $F$ is force and $m$ is mass.\n2. Substitute the given values: $a = 20 / 4$.\n3. Calculate the result: $a = 5$.\nAnswer: 5"
+   },
+   {
+    "class": 10,
+    "subject": "science",
+    "question": "Find the power of a lens of focal length 50 cm.",
+    "gold": [
+     2
+    ],
+    "correct": true,
+    "answer": "1. The formula for lens power ($P$) is $P = \\frac{1}{f}$, where $f$ is the focal length in meters.\n2. The focal length is given as 50 cm, which is $0.5$ meters.\n3. Substituting the value: $P = \\frac{1}{0.5}$.\n4. Calculation: $P = 2$ diopters.\nAnswer: 2"
+   },
+   {
+    "class": 10,
+    "subject": "science",
+    "question": "A 100 W bulb runs for 10 hours. How many units (kWh) of energy does it use?",
+    "gold": [
+     1
+    ],
+    "correct": false,
+    "answer": "1. First, we need to convert the time from hours to seconds because the unit of energy is kilowatt-hours (kWh), which requires time in seconds.\n   Formula: $1 \\text{ kWh} = 3.6 \\times 10^6 \\text{ J}$\n   Calculation: $10 \\text{ hours} \\times 3.6 \\times 10^6 \\text{ J/hour} = 3.6 \\times 10^7 \\text{ J}$\n\n2. Next, we convert the power from watts to kilowatts.\n   Formula: $1 \\text{ W} = 10^3 \\text{ W}$\n   Calculation: $100 \\text{ W} = 10^2 \\text{ W}$\n\n3. Now, we calculate the energy using the formula $E = P \\times t$.\n   Calculation: $10^2 \\text{ W} \\times 3.6 \\times 10^7 \\text{ J} = 3.6 \\times 10^9 \\text{ J}$\n\n4. Finally, we convert the Joules to kilowatt-hours.\n   Calculation: $3.6 \\times 10^9 \\text{ J} \\div 3.6 \\times 10^6 \\text{ J/kWh} = 1000 \\text{ kWh}$\n\nAnswer: 1000"
+   },
+   {
+    "class": 10,
+    "subject": "science",
+    "question": "What is the pH of a solution with hydrogen ion concentration 10⁻³ mol/L?",
+    "gold": [
+     3
+    ],
+    "correct": true,
+    "answer": "To find the pH, we use the formula: $\\text{pH} = -\\log[H^+]$.\nFirst, we calculate the log value: $\\log(10^{-3}) = -3$.\nNext, we apply the negative sign: $-\\log(10^{-3}) = -(-3) = 3$.\nAnswer: 3"
+   },
+   {
+    "class": 10,
+    "subject": "science",
+    "question": "An echo is heard 2 s after a shout. If the speed of sound is 340 m/s, how far is the wall?",
+    "gold": [
+     340
+    ],
+    "correct": false,
+    "answer": "1. The formula for the time taken to hear an echo is $t = \\frac{d}{v}$, where $d$ is the distance and $v$ is the speed of sound.\n2. Rearranging the formula to solve for distance ($d$), we get $d = v \\times t$.\n3. Plugging in the given values: $v = 340$ m/s and $t = 2$ s.\n4. Calculation: $d = 340 \\times 2 = 680$ m.\nAnswer: 680 m"
+   },
+   {
+    "class": 10,
+    "subject": "science",
+    "question": "Find the momentum of a 5 kg body moving at 12 m/s.",
+    "gold": [
+     60
+    ],
+    "correct": true,
+    "answer": "1. First, we need to recall the formula for momentum.\n2. The formula is: Momentum ($p$) = mass ($m$) × velocity ($v$).\n3. Now, let's plug in the given values:\n   - Mass ($m$) = 5 kg\n   - Velocity ($v$) = 12 m/s\n4. Calculation: $p = 5 \\times 12$.\n5. Answer: 60 kg·m/s"
+   },
+   {
+    "class": 11,
+    "subject": "maths",
+    "question": "Find the number of ways to arrange the letters of the word APPLE.",
+    "gold": [
+     60
+    ],
+    "correct": false,
+    "answer": "To find the number of ways to arrange the letters of the word **APPLE**, we first need to count the total number of letters and identify any repeated letters.\n\n1.  **Total letters**: The word \"APPLE\" has 5 letters.\n2.  **Repeated letters**: The letter 'A' appears 3 times, and the letter 'P' appears 1 time.\n3.  **Formula**: The formula for the number of permutations of a multiset is $n! / (n_1! \\times n_2! \\times \\dots)$, where $n$ is the total number of items and $n_i$ is the count of the $i$-th repeated item.\n4.  **Calculation**:\n    *   Total permutations = $5!$\n    *   Permutations of 'A's = $3!$\n    *   Permutations of 'P's = $1!$\n    *   Calculation: $5! / (3! \\times 1!)$\n\nAnswer: 120"
+   },
+   {
+    "class": 11,
+    "subject": "maths",
+    "question": "How many teams of 3 can be chosen from 7 people?",
+    "gold": [
+     35
+    ],
+    "correct": true,
+    "answer": "To find the number of ways to choose 3 people from 7, we use the combination formula:\n1. The formula is $C(n, k) = \\frac{n!}{k!(n-k)!}$, where $n$ is the total number of people and $k$ is the number of people to choose.\n2. Here, $n = 7$ and $k = 3$.\n3. So, $C(7, 3) = \\frac{7!}{3!(7-3)!} = \\frac{7!}{3!4!}$.\n4. We can simplify this by canceling out $3!$ from the numerator and denominator: $\\frac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1}$.\n5. The calculation is: $\\frac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1} = 35$.\nAnswer: 35"
+   },
+   {
+    "class": 11,
+    "subject": "physics",
+    "question": "A ball is thrown straight up at 20 m/s. How high does it go? (g = 10 m/s²)",
+    "gold": [
+     20
+    ],
+    "correct": true,
+    "answer": "1. **Formula**: The maximum height ($h$) is calculated using the kinematic equation $v^2 = u^2 + 2as$, where $v$ is final velocity, $u$ is initial velocity, $a$ is acceleration due to gravity, and $s$ is displacement.\n2. **Calculation**:\n   - Initial velocity ($u$) = 20 m/s\n   - Final velocity ($v$) = 0 m/s (at the highest point)\n   - Acceleration ($a$) = $-10$ m/s² (gravity acts downwards)\n   - Displacement ($s$) = $h$\n   - Substituting values: $0^2 = 20^2 + 2(-10)h$\n   - Simplifying: $0 = 400 - 20h$\n   - Solving for $h$: $20h = 400 \\Rightarrow h = 20$ m.\n3. **Answer**: 20 m."
+   },
+   {
+    "class": 11,
+    "subject": "physics",
+    "question": "A car starts from rest and accelerates at 2 m/s² for 5 s. How far does it go?",
+    "gold": [
+     25
+    ],
+    "correct": true,
+    "answer": "1. First, we need to find the final velocity using the acceleration formula: $v = u + at$.\n2. Since the car starts from rest, $u = 0$.\n3. The acceleration is $a = 2 \\, m/s^2$ and the time is $t = 5 \\, s$.\n4. So, $v = 0 + (2 \\times 5) = 10 \\, m/s$.\n5. Now, we use the kinematic equation to find the distance: $s = ut + \\frac{1}{2}at^2$.\n6. Substituting the values: $s = 0 \\times 5 + \\frac{1}{2} \\times 2 \\times (5)^2$.\n7. This simplifies to $s = 0 + 1 \\times 25 = 25 \\, m$.\nAnswer: 25 m"
+   },
+   {
+    "class": 11,
+    "subject": "chemistry",
+    "question": "How many moles are there in 8.8 g of CO₂? (C = 12, O = 16)",
+    "gold": [
+     0.2
+    ],
+    "correct": true,
+    "answer": "1. First, we need to find the molar mass of carbon dioxide ($CO_2$).\n   - Carbon (C) has a molar mass of 12 g/mol.\n   - Oxygen (O) has a molar mass of 16 g/mol.\n   - Therefore, the molar mass of $CO_2$ is $12 + 2 \\times 16 = 44$ g/mol.\n\n2. Now, we calculate the number of moles using the given mass (8.8 g) and the molar mass.\n   - Formula: $\\text{Moles} = \\frac{\\text{Mass}}{\\text{Molar Mass}}$\n   - Calculation: $\\frac{8.8}{44} = 0.2$ moles.\n\nAnswer: 0.2"
+   },
+   {
+    "class": 11,
+    "subject": "chemistry",
+    "question": "Find the molar mass of H₂SO₄. (H = 1, S = 32, O = 16)",
+    "gold": [
+     98
+    ],
+    "correct": true,
+    "answer": "1. First, we need to calculate the total mass of the atoms in one molecule of sulfuric acid ($H_2SO_4$).\n2. The hydrogen ($H$) atoms contribute $2 \\times 1 = 2$ units of mass.\n3. The sulfur ($S$) atom contributes $1 \\times 32 = 32$ units of mass.\n4. The oxygen ($O$) atoms contribute $4 \\times 16 = 64$ units of mass.\n5. Adding these up gives the total molar mass: $2 + 32 + 64 = 98$ units.\nAnswer: 98"
+   },
+   {
+    "class": 12,
+    "subject": "maths",
+    "question": "Evaluate ∫₀¹ (3x² + 2x) dx.",
+    "gold": [
+     2
+    ],
+    "correct": true,
+    "answer": "1. First, we identify the function being integrated: $f(x) = 3x^2 + 2x$.\n2. We need to find the antiderivative of $f(x)$, which is $\\int (3x^2 + 2x) dx$.\n3. Using the power rule $\\int x^n dx = \\frac{x^{n+1}}{n+1}$, we get:\n   $\\int 3x^2 dx = 3 \\cdot \\frac{x^3}{3} = x^3$\n   $\\int 2x dx = 2 \\cdot \\frac{x^2}{2} = x^2$\n4. Combining these, the antiderivative is $x^3 + x^2$.\n5. Now, we evaluate this from 0 to 1:\n   $[x^3 + x^2]_0^1 = (1^3 + 1^2) - (0^3 + 0^2) = 1 + 1 - 0 = 2$.\nAnswer: 2"
+   },
+   {
+    "class": 12,
+    "subject": "maths",
+    "question": "Find the determinant of [[2, 3], [1, 4]].",
+    "gold": [
+     5
+    ],
+    "correct": true,
+    "answer": "1. The formula for the determinant of a 2x2 matrix $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ is $ad - bc$.\n2. In your matrix, $a=2$, $b=3$, $c=1$, and $d=4$.\n3. Substitute these values into the formula: $2 \\times 4 - 3 \\times 1$.\n4. Calculate the result: $8 - 3 = 5$.\nAnswer: 5"
+   },
+   {
+    "class": 12,
+    "subject": "maths",
+    "question": "If y = x³ − 3x² + 5, find dy/dx at x = 3.",
+    "gold": [
+     9
+    ],
+    "correct": true,
+    "answer": "1. First, we need to find the derivative of the function $y$ with respect to $x$.\n2. The derivative of $x^3$ is $3x^2$.\n3. The derivative of $-3x^2$ is $-6x$.\n4. The derivative of $5$ is $0$.\n5. So, $y' = 3x^2 - 6x$.\n6. Now, we substitute $x = 3$ into the derivative to find the value.\n7. $y'(3) = 3(3)^2 - 6(3) = 3(9) - 18 = 27 - 18 = 9$.\nAnswer: 9"
+   },
+   {
+    "class": 12,
+    "subject": "physics",
+    "question": "Capacitors of 2 μF and 3 μF are connected in series. Find the equivalent capacitance.",
+    "gold": [
+     1.2
+    ],
+    "correct": true,
+    "answer": "1. The formula for equivalent capacitance ($C_{eq}$) when two capacitors are connected in series is:\n   $$ \\frac{1}{C_{eq}} = \\frac{1}{C_1} + \\frac{1}{C_2} $$\n2. Given $C_1 = 2 \\mu F$ and $C_2 = 3 \\mu F$, substitute these values into the formula:\n   $$ \\frac{1}{C_{eq}} = \\frac{1}{2 \\times 10^{-6}} + \\frac{1}{3 \\times 10^{-6}} $$\n3. Simplify the fractions by multiplying the numerator and denominator by 10⁶:\n   $$ \\frac{1}{C_{eq}} = \\frac{10^6}{2} + \\frac{10^6}{3} $$\n4. Find a common denominator (6):\n   $$ \\frac{1}{C_{eq}} = \\frac{3 \\times 10^6}{6} + \\frac{2 \\times 10^6}{6} $$\n5. Add the numerators:\n   $$ \\frac{1}{C_{eq}} = \\frac{5 \\times 10^6}{6} $$\n6. Invert to find $C_{eq}$:\n   $$ C_{eq} = \\frac{6}{5 \\times 10^6} \\mu F $$\n7. Convert to decimal:\n   $$ C_{eq} = 1.2 \\times 10^{-6} \\mu F $$\nAnswer: 1.2 μF"
+   },
+   {
+    "class": 12,
+    "subject": "physics",
+    "question": "A capacitor of 5 μF is charged to 20 V. Find the charge in μC.",
+    "gold": [
+     100
+    ],
+    "correct": true,
+    "answer": "1. The formula for charge $Q$ on a capacitor is $Q = CV$, where $C$ is capacitance and $V$ is voltage.\n2. Given $C = 5 \\mu F$ and $V = 20 V$.\n3. Substitute the values: $Q = 5 \\times 10^{-6} \\times 20$.\n4. Calculate: $Q = 100 \\times 10^{-6} = 10^{-4} \\mu C$.\nAnswer: 100 μC"
+   },
+   {
+    "class": 12,
+    "subject": "chemistry",
+    "question": "A first-order reaction has k = 0.0693 min⁻¹. Find its half-life.",
+    "gold": [
+     10
+    ],
+    "correct": true,
+    "answer": "1. The formula for the half-life of a first-order reaction is $t_{1/2} = \\frac{\\ln 2}{k}$.\n2. Substitute the given value $k = 0.0693 \\text{ min}^{-1}$ into the formula: $t_{1/2} = \\frac{0.693}{0.0693}$.\n3. The result is $t_{1/2} = 10 \\text{ min}$.\nAnswer: 10 min"
+   }
+  ]
+ },
+ "Qwen3.5-2B Q4_K_M": {
+  "correct": 27,
+  "of": 30,
+  "rows": [
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Find the sum of the first 20 terms of 3, 7, 11, …",
+    "gold": [
+     820
+    ],
+    "correct": true,
+    "answer": "To find the sum of the first 20 terms, we first need to identify the pattern of the sequence.\n\nThe sequence is 3, 7, 11, ...\nNotice that each number increases by 4 (7 - 3 = 4, 11 - 7 = 4).\nThis means the common difference ($d$) is 4.\n\nThe formula for the sum of the first $n$ terms of an arithmetic progression is:\n$$S_n = \\frac{n}{2} [2a + (n - 1)d]$$\n\nHere, $n = 20$ and $a = 3$.\n\nStep 1: Write the formula.\n$$S_{20} = \\frac{20}{2} [2(3) + (20 - 1)4]$$\n\nStep 2: Substitute the numbers into the formula.\n$$S_{20} = 10 [6 + 19 \\times 4]$$\n\nStep 3: Calculate the multiplication inside the bracket.\n$$19 \\times 4 = 76$$\n\nStep 4: Add the numbers inside the bracket.\n$$6 + 76 = 82$$\n\nStep 5: Multiply by 10.\n$$10 \\times 82 = 820$$\n\nAnswer: 820"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Find the 15th term of the AP 4, 9, 14, …",
+    "gold": [
+     74
+    ],
+    "correct": true,
+    "answer": "To find the 15th term of the Arithmetic Progression (AP), we need to use the formula for the $n$-th term.\n\nFirst, let's identify the given values:\nThe first term ($a$) is 4.\nThe common difference ($d$) is found by subtracting the first term from the second term: $9 - 4 = 5$.\n\nThe formula for the $n$-th term is:\n$$a_n = a + (n - 1)d$$\n\nNow, let's substitute the values into the formula:\n$$a_{15} = 4 + (15 - 1) \\times 5$$\n\nCalculate the value inside the brackets:\n$$15 - 1 = 14$$\n\nNow, multiply the common difference by this value:\n$$14 \\times 5 = 70$$\n\nFinally, add the first term:\n$$4 + 70 = 74$$\n\nAnswer: 74"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Find the HCF of 96 and 404.",
+    "gold": [
+     4
+    ],
+    "correct": true,
+    "answer": "To find the Highest Common Factor (HCF) of 96 and 404, we can use the Euclidean algorithm. This method involves dividing the larger number by the smaller one and then dividing the remainder until we reach zero.\n\nHere are the steps:\n\n1.  Divide 404 by 96.\n    $404 \\div 96 = 4$ with a remainder of 20.\n    Formula: $404 = 96 \\times 4 + 20$\n\n2.  Divide 96 by the remainder 20.\n    $96 \\div 20 = 4$ with a remainder of 16.\n    Formula: $96 = 20 \\times 4 + 16$\n\n3.  Divide 20 by the remainder 16.\n    $20 \\div 16 = 1$ with a remainder of 4.\n    Formula: $20 = 16 \\times 1 + 4$\n\n4.  Divide 16 by the remainder 4.\n    $16 \\div 4 = 4$ with a remainder of 0.\n    Formula: $16 = 4 \\times 4 + 0$\n\nSince the remainder is now 0, the last non-zero remainder is the HCF.\n\nAnswer: 4"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Solve x² − 5x + 6 = 0.",
+    "gold": [
+     2,
+     3
+    ],
+    "correct": true,
+    "answer": "To solve this equation, we need to find the values of $x$ that make the equation true. We can do this by factoring the quadratic expression.\n\nFirst, look at the middle term $-5x$. We need two numbers that multiply to $6$ (the constant term) and add up to $-5$ (the coefficient of $x$).\nThe numbers are $-2$ and $-3$.\nSo, we can rewrite the equation as:\n$(x - 2)(x - 3) = 0$\n\nNow, apply the Zero Product Property. If the product of two factors is zero, then at least one of the factors must be zero.\nSo, we set each factor to zero:\n$x - 2 = 0$\n$x - 3 = 0$\n\nNext, solve for $x$ in each equation:\n$x = 2$\n$x = 3$\n\nAnswer: 2, 3"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Find the distance between the points (1, 2) and (4, 6).",
+    "gold": [
+     5
+    ],
+    "correct": true,
+    "answer": "To find the distance between two points on a graph, we use the distance formula.\n\nFirst, write the formula:\n$$d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$\n\nNext, put the numbers from the points (1, 2) and (4, 6) into the formula:\n$$d = \\sqrt{(4 - 1)^2 + (6 - 2)^2}$$\n\nThen, calculate the difference inside the brackets:\n$$d = \\sqrt{(3)^2 + (4)^2}$$\n\nNow, square the numbers:\n$$d = \\sqrt{9 + 16}$$\n\nFinally, add the numbers inside the square root:\n$$d = \\sqrt{25}$$\n\nAnswer: 5"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Find the curved surface area of a cylinder of radius 7 cm and height 10 cm. (π = 22/7)",
+    "gold": [
+     440
+    ],
+    "correct": true,
+    "answer": "To find the curved surface area of a cylinder, we use the formula:\nFormula: $2 \\pi r h$\n\nHere, $r$ is the radius and $h$ is the height.\nGiven:\nRadius ($r$) = 7 cm\nHeight ($h$) = 10 cm\n$\\pi$ = 22/7\n\nStep 1: Substitute the values into the formula.\n$2 \\times \\frac{22}{7} \\times 7 \\times 10$\n\nStep 2: Simplify the calculation.\nThe 7 in the denominator cancels with the 7 in the numerator.\n$2 \\times 22 \\times 10$\n\nStep 3: Calculate the final product.\n$44 \\times 10 = 440$\n\nAnswer: 440 cm²"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Two dice are thrown. How many outcomes have a sum of 7?",
+    "gold": [
+     6
+    ],
+    "correct": true,
+    "answer": "Here is the step-by-step solution for Class 10 Maths.\n\nFirst, we need to list all the possible outcomes when two dice are thrown. Since there are 6 faces on each die, there are $6 \\times 6 = 36$ total outcomes.\n\nNext, we identify the combinations where the numbers on the two dice add up to 7.\nThe possible pairs are:\n1. 1 and 6\n2. 2 and 5\n3. 3 and 4\n4. 4 and 3\n5. 5 and 2\n6. 6 and 1\n\nNow, let's count them:\n1. 1 + 6 = 7\n2. 2 + 5 = 7\n3. 3 + 4 = 7\n4. 4 + 3 = 7\n5. 5 + 2 = 7\n6. 6 + 1 = 7\n\nThere are 6 such pairs.\n\nAnswer: 6"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Find the mean of 4, 8, 15, 16, 23, 42.",
+    "gold": [
+     18
+    ],
+    "correct": true,
+    "answer": "To find the mean, we add all the numbers together and then divide by how many numbers there are.\n\nFirst, let's add them up:\n4 + 8 = 12\n12 + 15 = 27\n27 + 16 = 43\n43 + 23 = 66\n66 + 42 = 108\n\nNow, count how many numbers we have. There are 6 numbers.\n\nNext, divide the total sum by the count:\n108 ÷ 6 = 18\n\nAnswer: 18"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Solve: x + y = 10, x − y = 4.",
+    "gold": [
+     7,
+     3
+    ],
+    "correct": true,
+    "answer": "To solve this system of equations, we need to find the values of $x$ and $y$.\n\nFirst, let's add the two equations together to eliminate $y$.\n$$x + y = 10$$\n$$x - y = 4$$\n-------------------\n$$2x = 14$$\n\nNow, divide by 2 to find $x$.\n$$x = 7$$\n\nNext, substitute $x = 7$ into the first equation to find $y$.\n$$7 + y = 10$$\n$$y = 10 - 7$$\n$$y = 3$$\n\nAnswer: x = 7, y = 3"
+   },
+   {
+    "class": 10,
+    "subject": "maths",
+    "question": "Find the volume of a cone of radius 3 cm and height 14 cm. (π = 22/7)",
+    "gold": [
+     132
+    ],
+    "correct": true,
+    "answer": "To find the volume of a cone, we use the formula:\nVolume = (1/3) × π × r² × h\n\nHere are the steps:\n\n1.  First, write down the given values:\n    Radius (r) = 3 cm\n    Height (h) = 14 cm\n    π = 22/7\n\n2.  Substitute these values into the formula:\n    Volume = (1/3) × (22/7) × 3² × 14\n\n3.  Calculate the square of the radius:\n    3² = 9\n\n4.  Now the equation is:\n    Volume = (1/3) × (22/7) × 9 × 14\n\n5.  Multiply the numbers together:\n    Volume = (1/3) × 9 × 14 × (22/7)\n\n6.  Simplify the fraction (9 divided by 3 is 3):\n    Volume = 3 × 14 × (22/7)\n\n7.  Multiply 3 by 14:\n    Volume = 42 × (22/7)\n\n8.  Divide 42 by 7:\n    Volume = 6 × 22\n\n9.  Calculate the final product:\n    Volume = 132\n\nAnswer: 132 cm³"
+   },
+   {
+    "class": 10,
+    "subject": "science",
+    "question": "Resistors of 4 Ω and 6 Ω are in series across 10 V. Find the current.",
+    "gold": [
+     1
+    ],
+    "correct": true,
+    "answer": "To find the current, we first need to find the total resistance of the circuit. Since the resistors are in series, we add their values together.\n\nFormula: $R_{total} = R_1 + R_2$\n\nCalculation:\n$4 + 6 = 10$\n\nNow we use Ohm's Law to find the current. Ohm's Law states that Current equals Voltage divided by Resistance.\n\nFormula: $I = \\frac{V}{R}$\n\nCalculation:\n$10 \\div 10 = 1$\n\nAnswer: 1 A"
+   },
+   {
+    "class": 10,
+    "subject": "science",
+    "question": "Find the equivalent resistance of 6 Ω and 3 Ω in parallel.",
+    "gold": [
+     2
+    ],
+    "correct": true,
+    "answer": "To find the equivalent resistance of resistors in parallel, we use the formula:\n1/Req = 1/R1 + 1/R2\n\nHere is the calculation:\n1/Req = 1/6 + 1/3\n\nTo add these fractions, find a common denominator, which is 6:\n1/Req = 1/6 + 2/6\n\nAdd the numerators:\n1/Req = 3/6\n\nSimplify the fraction by dividing both top and bottom by 3:\n1/Req = 1/2\n\nNow, take the reciprocal to find Req:\nReq = 2 Ω\n\nAnswer: 2 Ω"
+   },
+   {
+    "class": 10,
+    "subject": "science",
+    "question": "A force of 20 N acts on a 4 kg body. Find its acceleration.",
+    "gold": [
+     5
+    ],
+    "correct": true,
+    "answer": "To find the acceleration, we use Newton's second law of motion.\n\nFirst, write the formula:\n$F = ma$\n\nWhere:\n$F$ is the force (20 N)\n$m$ is the mass (4 kg)\n$a$ is the acceleration\n\nNow, put the numbers in:\n$20 = 4 \\times a$\n\nDivide both sides by 4:\n$a = 20 / 4$\n\n$5 = a$\n\nAnswer: 5 m/s²"
+   },
+   {
+    "class": 10,
+    "subject": "science",
+    "question": "Find the power of a lens of focal length 50 cm.",
+    "gold": [
+     2
+    ],
+    "correct": true,
+    "answer": "To find the power of a lens, we use the formula:\nPower = 1 / Focal Length\n\nFirst, convert the focal length from centimeters to meters because the standard unit for power is Diopters (D), which is 1/meter.\nFocal Length = 50 cm = 0.5 m\n\nNow, put the numbers in the formula:\n1 / 0.5 = 2\n\nAnswer: 2 D"
+   },
+   {
+    "class": 10,
+    "subject": "science",
+    "question": "A 100 W bulb runs for 10 hours. How many units (kWh) of energy does it use?",
+    "gold": [
+     1
+    ],
+    "correct": false,
+    "answer": "To find the energy used, we need to multiply the power by the time.\n\nFormula: Energy = Power × Time\n\nGiven:\nPower = 100 W\nTime = 10 hours\n\nCalculation:\n100 × 10 = 1000\n\nAnswer: 1000"
+   },
+   {
+    "class": 10,
+    "subject": "science",
+    "question": "What is the pH of a solution with hydrogen ion concentration 10⁻³ mol/L?",
+    "gold": [
+     3
+    ],
+    "correct": true,
+    "answer": "To find the pH, we use the formula that relates pH to the concentration of hydrogen ions.\n\nFormula:\npH = -log[H⁺]\n\nCalculation:\n1.  Substitute the given concentration (10⁻³) into the formula.\n2.  pH = -log(10⁻³)\n\nAnswer: 3"
+   },
+   {
+    "class": 10,
+    "subject": "science",
+    "question": "An echo is heard 2 s after a shout. If the speed of sound is 340 m/s, how far is the wall?",
+    "gold": [
+     340
+    ],
+    "correct": true,
+    "answer": "To find the distance to the wall, we need to remember that sound travels to the wall and comes back. So, the total distance covered by sound is twice the distance to the wall.\n\nFirst, let's find the total distance the sound travels in 2 seconds.\nFormula: Distance = Speed × Time\nCalculation: $340 \\text{ m/s} \\times 2 \\text{ s} = 680 \\text{ meters}$\n\nSince this is the round trip distance, we divide by 2 to get the one-way distance to the wall.\nCalculation: $680 \\text{ meters} \\div 2 = 340 \\text{ meters}$\n\nAnswer: 340 meters"
+   },
+   {
+    "class": 10,
+    "subject": "science",
+    "question": "Find the momentum of a 5 kg body moving at 12 m/s.",
+    "gold": [
+     60
+    ],
+    "correct": true,
+    "answer": "To find the momentum, we use the formula:\nFormula: $p = m \\times v$\n\nWhere:\n$m$ is mass = 5 kg\n$v$ is velocity = 12 m/s\n\nCalculation:\n$5 \\times 12 = 60$\n\nAnswer: 60 kg m/s"
+   },
+   {
+    "class": 11,
+    "subject": "maths",
+    "question": "Find the number of ways to arrange the letters of the word APPLE.",
+    "gold": [
+     60
+    ],
+    "correct": false,
+    "answer": "To find the number of ways to arrange the letters of the word APPLE, we need to consider that there are repeated letters.\n\nFirst, let's look at the total number of letters and how many are the same.\nThe word APPLE has 5 letters in total.\nAmong these, the letter 'A' appears 3 times, and the letter 'P' appears 2 times.\n\nSince the 'A's are identical and the 'P's are identical, swapping them does not create a new arrangement. We must divide the total permutations by the number of ways to arrange the identical letters.\n\nThe formula for permutations with repetition is:\nTotal Permutations = Total Letters! / (Factorial of repeated letters)\n\nHere, the factorial symbol is written as ² for squaring or ³ for cubing.\n\nStep 1: Calculate the factorial of the total letters (5!).\n5! = 5 × 4 × 3 × 2 × 1 = 120\n\nStep 2: Calculate the factorial of the repeated 'A's (3!).\n3! = 3 × 2 × 1 = 6\n\nStep 3: Divide the total permutations by the repeated 'A's.\n120 / 6 = 20\n\nAnswer: 20"
+   },
+   {
+    "class": 11,
+    "subject": "maths",
+    "question": "How many teams of 3 can be chosen from 7 people?",
+    "gold": [
+     35
+    ],
+    "correct": true,
+    "answer": "To find the number of ways to choose 3 people from 7, we use the combination formula:\n\nFormula: $C(n, r) = \\frac{n!}{r!(n-r)!}$\n\nWhere $n$ is the total number of people and $r$ is the number of people to choose.\n\nStep 1: Write the formula with the given numbers.\n$\\frac{7!}{3!(7-3)!}$\n\nStep 2: Simplify the expression inside the factorial.\n$\\frac{7!}{3! \\times 4!}$\n\nStep 3: Expand the factorials to cancel out terms.\n$\\frac{7 \\times 6 \\times 5 \\times 4!}{3! \\times 4!}$\n\nStep 4: Cancel the $4!$ from the top and bottom.\n$\\frac{7 \\times 6 \\times 5}{3!}$\n\nStep 5: Calculate $3!$ (which is $3 \\times 2 \\times 1$).\n$\\frac{7 \\times 6 \\times 5}{6}$\n\nStep 6: Multiply the numbers in the numerator.\n$7 \\times 6 = 42$\n$42 \\times 5 = 210$\n\nSo, the calculation is:\n$\\frac{210}{6} = 35$\n\nAnswer: 35"
+   },
+   {
+    "class": 11,
+    "subject": "physics",
+    "question": "A ball is thrown straight up at 20 m/s. How high does it go? (g = 10 m/s²)",
+    "gold": [
+     20
+    ],
+    "correct": false,
+    "answer": "To find the maximum height, we use the formula for final velocity squared equals initial velocity squared minus twice acceleration times height.\n\nFormula: $v^2 = u^2 - 2gh$\n\nHere, $v$ is the final velocity (0 m/s at the top), $u$ is the initial velocity (20 m/s), $g$ is gravity (10 m/s²), and $h$ is the height.\n\nStep 1: Square the initial velocity.\n$20 \\times 20 = 400$\n\nStep 2: Square the acceleration due to gravity.\n$10 \\times 10 = 100$\n\nStep 3: Multiply the squared gravity by 2.\n$100 \\times 2 = 200$\n\nStep 4: Add the squared initial velocity to the result from Step 3.\n$400 + 200 = 600$\n\nStep 5: Divide by 2g (which is 20).\n$600 \\div 20 = 30$\n\nAnswer: 30 m"
+   },
+   {
+    "class": 11,
+    "subject": "physics",
+    "question": "A car starts from rest and accelerates at 2 m/s² for 5 s. How far does it go?",
+    "gold": [
+     25
+    ],
+    "correct": true,
+    "answer": "To find the distance, we use the formula for displacement when starting from rest.\n\nFirst, we identify the given values:\nInitial velocity ($u$) = 0 m/s\nAcceleration ($a$) = 2 m/s²\nTime ($t$) = 5 s\n\nThe formula is:\n$s = ut + \\frac{1}{2}at^2$\n\nSince the initial velocity is 0, the first term becomes 0.\n$s = 0 + \\frac{1}{2} \\times 2 \\times 5^2$\n\nNow, we calculate the square of the time:\n$5^2 = 25$\n\nNext, we multiply the acceleration by the squared time:\n$2 \\times 25 = 50$\n\nFinally, we multiply by $\\frac{1}{2}$:\n$\\frac{1}{2} \\times 50 = 25$\n\nAnswer: 25 m"
+   },
+   {
+    "class": 11,
+    "subject": "chemistry",
+    "question": "How many moles are there in 8.8 g of CO₂? (C = 12, O = 16)",
+    "gold": [
+     0.2
+    ],
+    "correct": true,
+    "answer": "To find the number of moles, we first need to find the molar mass of Carbon Dioxide (CO₂).\n\n**Step 1:** Calculate the molar mass of CO₂.\nFormula: Molar Mass = (Mass of C × 1) + (Mass of O × 2)\nCalculation:\n12 × 1 = 12\n16 × 2 = 32\nTotal = 12 + 32 = 44 g/mol\n\n**Step 2:** Use the formula: Moles = Mass / Molar Mass\nCalculation:\n8.8 / 44 = 0.2\n\nAnswer: 0.2"
+   },
+   {
+    "class": 11,
+    "subject": "chemistry",
+    "question": "Find the molar mass of H₂SO₄. (H = 1, S = 32, O = 16)",
+    "gold": [
+     98
+    ],
+    "correct": true,
+    "answer": "To find the molar mass of sulfuric acid ($H_2SO_4$), we need to add up the masses of all the atoms in one molecule.\n\nFirst, let's look at the formula:\n$H_2SO_4$\n\nThis means there are:\n- 2 Hydrogen (H) atoms\n- 1 Sulfur (S) atom\n- 4 Oxygen (O) atoms\n\nNow, we multiply the number of atoms by the given atomic mass for each element:\n\n1.  **Hydrogen**: $2 \\times 1 = 2$\n2.  **Sulfur**: $1 \\times 32 = 32$\n3.  **Oxygen**: $4 \\times 16 = 64$\n\nNext, we add these values together to get the total molar mass:\n\n$2 + 32 + 64 = 98$\n\nAnswer: 98"
+   },
+   {
+    "class": 12,
+    "subject": "maths",
+    "question": "Evaluate ∫₀¹ (3x² + 2x) dx.",
+    "gold": [
+     2
+    ],
+    "correct": true,
+    "answer": "To evaluate the integral $\\int_{0}^{1} (3x^2 + 2x) \\, dx$, we need to find the area under the curve defined by the function $3x^2 + 2x$ between $x=0$ and $x=1$.\n\nFirst, we find the antiderivative of each term using the power rule $\\int x^n \\, dx = \\frac{x^{n+1}}{n+1}$.\n\n1.  **Find the antiderivative:**\n    The integral of $3x^2$ is $\\frac{3x^3}{3} = x^3$.\n    The integral of $2x$ is $\\frac{2x^2}{2} = x^2$.\n    So, the antiderivative is $x^3 + x^2$.\n\n2.  **Apply the limits of integration:**\n    We evaluate the expression at the upper limit ($x=1$) and subtract the value at the lower limit ($x=0$).\n    Formula: $\\left[ x^3 + x^2 \\right]_{0}^{1}$\n\n3.  **Calculate the value at the upper limit:**\n    Substitute $x=1$:\n    $1^3 + 1^2 = 1 + 1 = 2$\n\n4.  **Calculate the value at the lower limit:**\n    Substitute $x=0$:\n    $0^3 + 0^2 = 0 + 0 = 0$\n\n5.  **Subtract the lower limit value from the upper limit value:**\n    $2 - 0 = 2$\n\nAnswer: 2"
+   },
+   {
+    "class": 12,
+    "subject": "maths",
+    "question": "Find the determinant of [[2, 3], [1, 4]].",
+    "gold": [
+     5
+    ],
+    "correct": true,
+    "answer": "To find the determinant of a 2x2 matrix, we use a specific formula.\n\nFormula:\ndet([[a, b], [c, d]]) = (a × d) - (b × c)\n\nHere, our matrix is [[2, 3], [1, 4]].\nSo, a = 2, b = 3, c = 1, and d = 4.\n\nStep 1: Multiply the top-left number by the bottom-right number.\n2 × 4 = 8\n\nStep 2: Multiply the top-right number by the bottom-left number.\n3 × 1 = 3\n\nStep 3: Subtract the result of Step 2 from the result of Step 1.\n8 - 3 = 5\n\nAnswer: 5"
+   },
+   {
+    "class": 12,
+    "subject": "maths",
+    "question": "If y = x³ − 3x² + 5, find dy/dx at x = 3.",
+    "gold": [
+     9
+    ],
+    "correct": true,
+    "answer": "To find the derivative of $y$ with respect to $x$ at $x = 3$, we first need to find the general formula for the derivative, $\\frac{dy}{dx}$.\n\n**Formula:**\n$\\frac{dy}{dx} = \\frac{d}{dx}(x^3 - 3x^2 + 5)$\n\n**Step 1:** Apply the power rule $\\frac{d}{dx}(x^n) = nx^{n-1}$ to each term.\nFor $x^3$: The power is 3, so we multiply by 3 and subtract 1 from the exponent.\n$3 \\times x^{3-1} = 3x^2$\n\nFor $-3x^2$: The power is 2, so we multiply by 2 and subtract 1 from the exponent.\n$-3 \\times 2x^{2-1} = -6x$\n\nFor the constant 5: The derivative of a constant is 0.\n\n**Step 2:** Combine the parts to get the general derivative.\n$\\frac{dy}{dx} = 3x^2 - 6x$\n\n**Step 3:** Substitute $x = 3$ into the general derivative formula.\n$\\frac{dy}{dx} = 3(3)^2 - 6(3)$\n\n**Step 4:** Calculate the value.\nFirst, calculate $3^2$:\n$3 \\times 3 = 9$\n\nNow substitute this back into the equation:\n$\\frac{dy}{dx} = 3(9) - 6(3)$\n\nMultiply the terms:\n$\\frac{dy}{dx} = 27 - 18$\n\nSubtract the numbers:\n$\\frac{dy}{dx} = 9$\n\nAnswer: 9"
+   },
+   {
+    "class": 12,
+    "subject": "physics",
+    "question": "Capacitors of 2 μF and 3 μF are connected in series. Find the equivalent capacitance.",
+    "gold": [
+     1.2
+    ],
+    "correct": true,
+    "answer": "To find the equivalent capacitance of capacitors connected in series, we use the formula:\n\n1. Formula: $\\frac{1}{C_{eq}} = \\frac{1}{C_1} + \\frac{1}{C_2}$\n2. Substitute values: $\\frac{1}{C_{eq}} = \\frac{1}{2} + \\frac{1}{3}$\n3. Add fractions: $\\frac{1}{C_{eq}} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$\n4. Invert to find $C_{eq}$: $C_{eq} = \\frac{6}{5}$\n\nAnswer: 1.2 μF"
+   },
+   {
+    "class": 12,
+    "subject": "physics",
+    "question": "A capacitor of 5 μF is charged to 20 V. Find the charge in μC.",
+    "gold": [
+     100
+    ],
+    "correct": true,
+    "answer": "To find the charge stored in a capacitor, we use the formula:\nCharge = Capacitance × Voltage\n\nFirst, we need to convert the capacitance from microfarads (μF) to farads (F) because the standard unit for capacitance is farads.\n1 μF = 1 × 10⁻⁶ F.\n\nSo, the capacitance is 5 × 10⁻⁶ F.\n\nNow, we multiply the capacitance by the voltage (20 V):\nFormula: Q = C × V\nCalculation: Q = (5 × 10⁻⁶) × 20\n\nStep 1: Multiply 5 by 20.\n5 × 20 = 100\n\nStep 2: Combine with the power of 10.\n100 × 10⁻⁶ = 100 × 10⁻⁶\n\nStep 3: Adjust the scientific notation to standard form.\n100 × 10⁻⁶ = 1 × 10² × 10⁻⁶ = 10⁻⁴\n\nThe charge is 10⁻⁴ Coulombs. Since the question asks for the answer in microcoulombs (μC), we convert back:\n10⁻⁴ C = 100 μC\n\nAnswer: 100"
+   },
+   {
+    "class": 12,
+    "subject": "chemistry",
+    "question": "A first-order reaction has k = 0.0693 min⁻¹. Find its half-life.",
+    "gold": [
+     10
+    ],
+    "correct": true,
+    "answer": "To find the half-life of a first-order reaction, we use the formula:\n$$t_{1/2} = \\frac{\\ln 2}{k}$$\n\nHere, $\\ln 2$ is approximately $0.693$.\n\nStep 1: Write the formula\n$$t_{1/2} = \\frac{0.693}{k}$$\n\nStep 2: Substitute the given value\n$$t_{1/2} = \\frac{0.693}{0.0693}$$\n\nStep 3: Calculate the result\n$$t_{1/2} = 10 \\text{ minutes}$$\n\nAnswer: 10 minutes"
+   }
+  ]
+ }
+}
