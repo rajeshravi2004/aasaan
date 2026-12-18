@@ -21,6 +21,16 @@ class FakeServer(Server):
 
 
 class ServingTest(unittest.TestCase):
+    def test_picks_a_free_port_when_another_program_has_8080(self):
+        # Colab runs its own server on 8080; a fixed port made every model fail to start there.
+        with tempfile.TemporaryDirectory() as tmp:
+            server = FakeServer("fake", "no-model", parallel=1, log_path=str(Path(tmp) / "s.log")).start(timeout=60)
+            try:
+                self.assertNotIn(server.port, (0, 8080))
+                self.assertEqual(server.chat([{"role": "user", "content": "hi"}]).error, "")
+            finally:
+                server.stop()
+
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()

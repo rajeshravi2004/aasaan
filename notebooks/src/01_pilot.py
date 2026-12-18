@@ -61,8 +61,8 @@ def run_model(spec):
     path = hf_hub_download(spec["repo"], spec["file"], local_dir=MODELS_DIR)
     server = Server(LLAMA_SERVER, path, parallel=PARALLEL, log_path=f"{WORK}/server-{spec['name']}.log")
     started = time.time()
-    server.start(timeout=1800)
     try:
+        server.start(timeout=1800)
         rows, summary = pilot.run(server, spec["name"], spec["role"])
     finally:
         server.stop()

@@ -8,6 +8,7 @@ weights in normal memory.
 """
 import json
 import os
+import socket
 import subprocess
 import time
 import urllib.error
@@ -78,13 +79,19 @@ class Reply:
     error: str = ""
 
 
+def free_port() -> int:
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        return probe.getsockname()[1]
+
+
 @dataclass
 class Server:
     binary: str
     model_path: str
     parallel: int = 8
     context_per_slot: int = 4096
-    port: int = 8080
+    port: int = 0   # 0: pick a free port (Colab itself uses 8080)
     gpu_layers: int | str = "auto"   # "auto": --fit decides what stays on the GPU
     extra_args: list = field(default_factory=list)
     log_path: str = "llama-server.log"
@@ -101,6 +108,7 @@ class Server:
                 "--host", "127.0.0.1", "--port", str(self.port), "--jinja", *self.extra_args]
 
     def start(self, timeout: int = 1200) -> "Server":
+        self.port = self.port or free_port()
         self._log = open(self.log_path, "w", encoding="utf-8")
         self.process = subprocess.Popen(self.command(), stdout=self._log, stderr=subprocess.STDOUT)
         deadline = time.time() + timeout
